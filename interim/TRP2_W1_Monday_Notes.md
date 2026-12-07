@@ -69,6 +69,7 @@ Nothing in this file contains a key. Log paths are relative to ~/trp2-w1/jobs/.
 4. Ask tutors: which dataset the held-out draw uses; where Week 1 model credits come from.
 5. Sim Hours Monday sitting is not open yet on the platform. Check again tomorrow morning; do it by hand, no agent.
 6. Private repo created on GitHub (skeleton and version pins, first commit 2399a9f, 14 files). Commit these notes under interim/ next. Share or submit access for graders later in the week.
-6b. Retry of the Pi-through-Harbor run on `jpadilla__pyjwt-1040` started about 20:35 (same flags, `--agent-setup-timeout-multiplier 3`). Result still to be read: reward, turns, and whether any 503s recur.
+6b. [observed] Retry job 2026-12-07__20-34-03 (`jpadilla__pyjwt-1040`, same flags) finished 20:40 after about 6 min: 1 trial, 0 exceptions, reward 0.0. `agent/pi.txt` contains "high demand" 28 times, the last six `stopReason` values are all `error`, and the file ends with a 503 UNAVAILABLE and `auto_retry_end` (attempt 3, success false). Second run in a row ended by a Gemini outage, not a task attempt. Excluded from any pass rate. The run had already finished before the VS Code window restart closed its terminal.
+6c. [open] Decide a rule for re-running trials that end on provider errors, and set up a second provider so one outage does not block all work.
 7. Delivery: Task 1 text (max 180 words), Task 2.1 initial journey map (from the scenario text only). Calculation sheet for Task 1 is built.
 8. Key hygiene: a key was pasted into a chat earlier. Confirm it is deleted in AI Studio and that only the replacement is in use.
