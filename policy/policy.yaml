@@ -1,0 +1,53 @@
+# Routing policy, version 0.1 (draft, 8 Dec 2026)
+# Plain-language explanation of every rule: POLICY.md
+version: "0.1"
+
+# Models and tiers are filled in when the model pool is chosen.
+tiers:
+  cheap: []
+  mid: []
+  strong: []
+
+allowed_models: []   # [open] one entry per model: provider, id, tier, prices
+
+cost_ceiling_per_task_usd: null   # [open] set after the first priced runs
+latency_target_seconds: null      # [open] set after measuring
+
+# Floors are applied AFTER the engine answers. The engine cannot go below them.
+floors:
+  - path_prefix: "payments/"
+    minimum_tier: strong
+  - path_prefix: "auth/"
+    minimum_tier: strong
+
+signals:
+  - failed_command
+  - failing_tests
+  - same_file_edited_repeatedly
+  - no_progress_turn
+# Provider errors (for example HTTP 503) are NOT signals.
+provider_errors_are_signals: false
+
+step_up:
+  window_turns: 3          # starting value, tune on the tuning set only
+  signals_needed: 2        # starting value
+  tiers_up: 1
+
+step_down:
+  progress_turns_needed: 3 # starting value
+  tiers_down: 1
+
+no_switch:
+  horizon_calls: 5         # starting value: compare saving over the next N calls
+  rule: "stay if cache is warm and saving over the horizon is below switch cost"
+  cheap_moments:
+    - cache_cold_after_idle
+    - after_compaction
+    - start_of_subtask
+
+after_failed_switch:
+  revert_to_previous_model: true
+  block_switching_turns: 3
+
+off_switch:
+  command: "/route off"    # name not final
