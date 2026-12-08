@@ -1,0 +1,142 @@
+id: software/copperline-mosisa
+version: '0.4.0'
+domain: software
+title: 'Copperline: a routed LLM coding-assistant platform'
+components:
+- id: bots
+  use: builtin/ui_app@1
+  title: Review and planning bots
+  props:
+    ports:
+    - id: out
+      direction: out
+    team: platform
+    label: BOTS
+    stat: 4 processes
+    layout:
+      col: 0
+      row: 0
+- id: task-queue
+  use: builtin/queue@1
+  title: Task queue
+  props:
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    team: platform
+    label: QUEUE
+    stat: pending 3
+    layout:
+      col: 1
+      row: 0
+    rate_per_min: 12
+    first_id: 50100
+    max_attempts: 3
+    retry_after_min: 1
+    backoff: linear
+- id: router
+  use: builtin/worker@1
+  title: Model router (the routing plugin)
+  props:
+    ports:
+    - id: in
+      direction: in
+    - id: out
+      direction: out
+    team: platform
+    label: WORKER
+    stat: 4 processes
+    layout:
+      col: 2
+      row: 0
+    source: task-queue
+    target: provider
+    batch_per_min: 60
+- id: provider
+  use: builtin/external_api@1
+  title: Hosted LLM provider API
+  props:
+    ports:
+    - id: in
+      direction: in
+    team: integrations
+    label: EXTERNAL API \u00b7 LLM
+    stat: 99.9% ok
+    layout:
+      col: 3
+      row: 0
+    key_version: 1
+- id: change-log
+  use: builtin/audit_log@1
+  title: Platform change log
+  props:
+    team: platform
+    label: AUDIT LOG
+    stat: releases and config changes
+    layout:
+      col: 2
+      row: 1
+- id: ops-board
+  use: builtin/stats_board@1
+  title: Routing operations board
+  props:
+    sources:
+    - task-queue
+    - provider
+    window_hours: 4
+    team: platform
+    label: STATS BOARD
+    stat: tasks per hour
+    layout:
+      col: 3
+      row: 1
+- id: meter
+  use: software/usage-meter@1.0.0
+  title: Cost and usage meter
+  props:
+    daily_budget_minor: 5000
+    cached_field: cached_tokens
+- id: route-flag
+  use: software/feature-flag-service@1.0.0
+  title: Routing kill switch (route-off)
+  props:
+    flag: smart-routing
+    target_bp: 10000
+- id: deploys
+  use: software/deploy-controller@1.0.0
+  title: Release pipeline
+  props: {}
+- id: policy-svc
+  use: builtin/service@1
+  title: Review policy service
+  props:
+    ports:
+    - id: out
+      direction: out
+    team: platform
+    label: SERVICE
+    stat: review policy
+    layout:
+      col: 0
+      row: 2
+connectors:
+- id: c1
+  from: bots.out
+  to: task-queue.in
+  kind: query
+- id: c2
+  from: task-queue.out
+  to: router.in
+  kind: query
+- id: c3
+  from: router.out
+  to: provider.in
+  kind: query
+- id: c4
+  from: policy-svc.out
+  to: task-queue.in
+  kind: query
+context:
+  summary: Copperline runs automated code-review and planning bots. Each task goes through a routing layer that picks a model before calling a hosted LLM provider.

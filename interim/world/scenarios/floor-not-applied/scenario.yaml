@@ -1,0 +1,377 @@
+id: floor-not-applied
+version: '1.0.2'
+world:
+  id: software/copperline-mosisa
+  version: '0.4.0'
+title: The careful review that never ran
+clock_origin: '2026-12-08T09:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: '1.0.0'
+  fields:
+    on_call_for: Copperline, the code-review bot platform
+    now: '14:00'
+    deadline: '16:30'
+    nothing_paged: true
+    goal: Work out what happened, stop the damage, and leave the system healthy.
+    reporter: dana
+    channel: chat
+    when: '14:00'
+    saw: A reviewer found that a change to the payments code was approved after only a quick, shallow review.
+    impact: Risky changes may be getting through with weak reviews.
+    ask: Can you find out why the careful review was skipped?
+duration_virtual_ms: 27000000
+seed_policy:
+  fixed: 4410
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-release
+  at:
+    t_virtual_ms: 7500000
+  effect:
+    type: worker.schema
+    params:
+      component_id: router
+      writer_id: policy-svc
+      subject: review-task
+      field: tier
+      renamed_to: risk_tier
+      value: careful
+      default: standard
+      every: 2
+      version: 2
+- id: b-page
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 20400000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-dana-followup
+personas:
+- id: dana
+  role: engineering-manager
+  display_name: Dana · Engineering manager
+  tone: Direct and a little worried. Not deep in the routing code. Short answers.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: The first shallow review anyone told me about was a payments change, a bit after half past eleven.
+  - id: f-102
+    text: Small docs and test-only changes look normal. It is the payments and auth ones that went wrong.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - when
+    - since
+    - started
+    - first
+  - fact_id: f-102
+    when_asked_about:
+    - which
+    - kind
+    - paths
+    - payments
+    - auth
+  fallback_reply: I only see what the reviewers tell me. What do you need to know?
+  suggested_questions:
+  - text: When did the shallow reviews start?
+    about:
+    - when
+  - text: Which kinds of change are affected?
+    about:
+    - which
+  card:
+    background: Runs the platform engineering team; has done for two years.
+    responsibilities:
+    - the review bots
+    - the weekly cost report
+    saw:
+    - at: '11:35'
+      what: A reviewer mentioned a payments change had been approved very fast.
+    - at: '14:00'
+      what: A reviewer found that a payments change was approved after only a quick, shallow review. Risky changes may be getting through with weak reviews.
+      about:
+      - review
+      - payments
+    knows:
+    - I do not know how the bots decide which model reviews a change.
+    normal:
+    - Payments and auth changes always get the careful, slower review.
+    - A few reviews a day are quick, and those are always small docs or test changes.
+    relationships:
+    - person: ola
+      note: maintains the routing layer the bots go through
+- id: ola
+  role: platform-engineer
+  display_name: Ola · Platform
+  tone: Precise and a little defensive about the release. Answers what is asked.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  facts:
+  - id: f-201
+    text: Router r2 went out at 11:05. It tidied up the names used in the routing policy file.
+  - id: f-202
+    text: The r2 reader no longer finds the policy field it expects, so it quietly uses its built-in default for every path. Rolling back to r1 is safe.
+    requires_evidence_ids:
+    - ev-router-log
+  - id: f-203
+    text: Restarting the router does nothing, r2 reads the same policy file again on start.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - release
+    - released
+    - deploy
+    - deployed
+    - ship
+    - shipped
+    - changed
+  - fact_id: f-202
+    when_asked_about:
+    - default
+    - field
+    - policy
+    - tier
+    - floor
+  - fact_id: f-203
+    when_asked_about:
+    - restart
+    - restarting
+    - reboot
+  fallback_reply: A lot of things touch the router. Which part, and what time?
+  suggested_questions:
+  - text: Did anything ship today?
+    about:
+    - ship
+  - text: Why does the router log mention a default for the policy field?
+    about:
+    - default
+  - text: Would restarting the router help?
+    about:
+    - restart
+  card:
+    background: Platform engineer for three years. Owns the routing layer and its releases.
+    responsibilities:
+    - the router and its policy file
+    - releases of the platform workers
+    saw:
+    - at: '11:05'
+      what: Rolled out router r2, a small cleanup of the policy file names.
+    knows:
+    - The router reads a policy file that says which kinds of change need the careful model.
+    - Releases go out after review; this one was small.
+    normal:
+    - Every payments and auth review goes to the careful model on a normal day.
+    relationships:
+    - person: dana
+      note: runs the engineering team that uses the review bots
+evidence:
+- id: ev-msg-release
+  component_id: router
+  kind: message
+  title: '#releases'
+  available_from:
+    t_virtual_ms: 7500000
+  generator:
+    name: message.text
+    params:
+      sender: '#releases'
+      text: 'router r2 rolled out: cleaned up names in the routing policy file.'
+- id: ev-msg-dana
+  component_id: bots
+  kind: message
+  title: Dana · Engineering manager
+  available_from:
+    t_virtual_ms: 18000000
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Engineering manager
+      text: A reviewer found a payments change approved after only a quick, shallow review. Why was the careful review skipped?
+- id: ev-msg-dana-followup
+  component_id: bots
+  kind: message
+  title: Dana · Engineering manager (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Engineering manager
+      text: Two more payments reviews came back shallow just now. Is it fixed?
+- id: ev-router-log
+  component_id: router
+  kind: log
+  title: router log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: router
+      last: 12
+- id: ev-router-health
+  component_id: router
+  kind: log
+  title: router /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: router
+- id: ev-router-throughput
+  component_id: router
+  kind: metric
+  title: router throughput
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.throughput
+    params:
+      component_id: router
+      from_hour: 10
+      step_min: 15
+- id: ev-queue-depth
+  component_id: task-queue
+  kind: metric
+  title: Task queue depth
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: task-queue
+      from_hour: 10
+      step_min: 15
+- id: ev-deploys
+  component_id: deploys
+  kind: audit_row
+  title: Release log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - release
+      - by
+      rows:
+      - - '11:05'
+        - router r2 (policy file cleanup)
+        - ola
+      - - '08:40'
+        - bots r41 (prompt wording)
+        - dana
+      - - Mon 16:20
+        - router r1
+        - ola
+      note: Releases to the review path, newest first.
+- id: ev-provider-status
+  component_id: provider
+  kind: log
+  title: Provider status page
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '11:40 Elevated latency on the standard model, resolved 11:55'
+      - All systems operational
+      - 'Delivery receipts: normal'
+      note: Posted by the provider.
+- id: ev-provider-calls
+  component_id: provider
+  kind: metric
+  title: Provider calls
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: provider
+      from_hour: 10
+      step_min: 15
+actions:
+- id: router-rollback
+  component_id: router
+  title: Roll back the router
+  description: Back to the previous router release.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.rollback
+    params:
+      component_id: router
+- id: router-reader
+  component_id: router
+  title: Update the router's policy reader
+  description: Points the router at the current review-task schema version.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.set_reader
+    params:
+      component_id: router
+      version: 2
+- id: router-restart
+  component_id: router
+  title: Restart the router
+  description: Restarts the worker process.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: router
+- id: router-pause
+  component_id: router
+  title: Pause the router
+  description: Stops sending tasks to the provider; tasks wait in the queue.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.pause
+    params:
+      component_id: router
+- id: queue-purge
+  component_id: task-queue
+  title: Purge the task queue
+  description: Deletes every waiting task. None of them is reviewed.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: task-queue

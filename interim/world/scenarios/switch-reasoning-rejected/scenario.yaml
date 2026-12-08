@@ -1,0 +1,359 @@
+id: switch-reasoning-rejected
+version: '1.0.0'
+world:
+  id: software/copperline-mosisa
+  version: '0.4.0'
+title: Reviews that die after the model change
+clock_origin: '2026-12-08T09:00:00Z'
+brief:
+  template: alert-page
+  template_version: '1.0.0'
+  fields:
+    on_call_for: Copperline, the code-review bot platform
+    now: '14:00'
+    deadline: '16:30'
+    goal: Work out what is wrong, stop the damage, and leave the system healthy.
+    alert: Review tasks are failing and being set aside
+    threshold: More than 5 failed tasks in the queue
+    channel: chat
+    when: '14:00'
+    impact: About one review in four since late morning has failed for good, and the bots that asked for them are stuck waiting.
+    ask: Find out why these reviews fail and get them completed.
+duration_virtual_ms: 27000000
+seed_policy:
+  fixed: 8821
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-release
+  at:
+    t_virtual_ms: 7500000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-release
+- id: b-page
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 20400000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-dana-followup
+personas:
+- id: dana
+  role: engineering-manager
+  display_name: Dana · Engineering manager
+  tone: Direct and busy. Not deep in the routing code. Short answers.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: Roughly one review in four has failed since late morning. The others come back normally.
+  - id: f-102
+    text: Ola shipped a new router release just after eleven to bring the bill down. I do not know the details.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - when
+    - since
+    - started
+    - first
+    - how
+    - many
+    - some
+    - all
+  - fact_id: f-102
+    when_asked_about:
+    - changed
+    - change
+    - release
+    - released
+    - ship
+    - shipped
+    - deploy
+    - deployed
+    - new
+  fallback_reply: I only see what the reviewers tell me. What do you need to know?
+  suggested_questions:
+  - text: Since when are reviews failing, and how many?
+    about:
+    - when
+  - text: Did anything change on the review path today?
+    about:
+    - changed
+  card:
+    background: Runs the platform engineering team; has done for two years.
+    responsibilities:
+    - the review bots
+    - the weekly cost report
+    saw:
+    - at: '11:30'
+      what: Reviewers began saying that some reviews never came back.
+    - at: '14:00'
+      what: An alert fired because failed tasks are building up in the queue. Bots are waiting on reviews that will not complete.
+      about:
+      - alert
+      - queue
+    knows:
+    - I do not know how the router hands a task from one model to another.
+    normal:
+    - Reviews normally come back within a minute or two.
+    relationships:
+    - person: ola
+      note: maintains the routing layer
+- id: ola
+  role: platform-engineer
+  display_name: Ola · Platform
+  tone: Precise. Answers what is asked and nothing more.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  facts:
+  - id: f-201
+    text: Router release r3 went out at 11:05. After the planning step of a review it hands the rest of the task to a cheaper model to save money.
+  - id: f-202
+    text: The hand-over copies the first model's reasoning block into the second model's request, and the provider refuses it. Reviews that take the hand-over path fail on every try and are set aside after three tries.
+    requires_evidence_ids:
+    - ev-router-log
+  - id: f-203
+    text: Going back to r2 stops the hand-over. The tasks already set aside have to be put back in the queue afterwards.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - r3
+    - release
+    - released
+    - changed
+    - change
+    - cheaper
+    - model
+    - shipped
+  - fact_id: f-202
+    when_asked_about:
+    - fail
+    - fails
+    - failing
+    - refused
+    - '400'
+    - rejected
+    - reasoning
+    - hand-over
+    - handover
+    - switch
+  - fact_id: f-203
+    when_asked_about:
+    - fix
+    - rollback
+    - roll
+    - back
+    - stuck
+    - set
+    - aside
+    - dead
+  fallback_reply: A lot of things touch the router. Which part, and what time?
+  suggested_questions:
+  - text: What did release r3 change?
+    about:
+    - r3
+  - text: Why are the failing tasks refused?
+    about:
+    - fail
+  - text: What would fix it?
+    about:
+    - fix
+  card:
+    background: Platform engineer for three years. Owns the routing layer.
+    responsibilities:
+    - the router
+    - the provider account
+    saw:
+    - at: '11:05'
+      what: Shipped router release r3, which moves the later steps of a review to a cheaper model.
+    knows:
+    - The provider accepts a request only if it contains content its own model produced.
+    normal:
+    - Reviews that move to the cheaper model complete like any other.
+    relationships:
+    - person: dana
+      note: runs the engineering team that uses the review bots
+evidence:
+- id: ev-msg-dana
+  component_id: bots
+  kind: message
+  title: Dana · Engineering manager
+  available_from:
+    t_virtual_ms: 18000000
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Engineering manager
+      text: About a quarter of reviews have failed since late morning and the bots are stuck waiting. What is going on?
+- id: ev-msg-dana-followup
+  component_id: bots
+  kind: message
+  title: Dana · Engineering manager (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Engineering manager
+      text: Still failing. Is it fixed?
+- id: ev-msg-release
+  component_id: deploys
+  kind: message
+  title: Release note from Ola
+  available_from:
+    after_beat: b-release
+  generator:
+    name: message.text
+    params:
+      sender: Ola · Platform
+      text: Router r3 is live. After the planning step a review now continues on the cheaper model, to cut the bill.
+- id: ev-router-log
+  component_id: router
+  kind: log
+  title: router log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: router
+      last: 15
+- id: ev-router-health
+  component_id: router
+  kind: log
+  title: router /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: router
+- id: ev-provider-calls
+  component_id: provider
+  kind: metric
+  title: Provider calls
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: provider
+      from_hour: 10
+      step_min: 15
+- id: ev-queue-depth
+  component_id: task-queue
+  kind: metric
+  title: Task queue depth
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: store.depth
+    params:
+      component_id: task-queue
+      from_hour: 10
+      step_min: 15
+- id: ev-deploys
+  component_id: deploys
+  kind: audit_row
+  title: Release log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - change
+      - by
+      rows:
+      - - '11:05'
+        - router r3 (later steps on the cheaper model)
+        - ola
+      - - '08:40'
+        - bots r41 (prompt wording)
+        - dana
+      - - Mon 16:20
+        - router r2
+        - ola
+      note: Changes to the review path, newest first.
+- id: ev-provider-status
+  component_id: provider
+  kind: log
+  title: Provider status page
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '11:40 Elevated latency on the standard model, resolved 11:55'
+      - All systems operational
+      - 'Delivery receipts: normal'
+      note: Posted by the provider.
+actions:
+- id: router-rollback
+  component_id: router
+  title: Roll back the router
+  description: Back to the previous router release.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.rollback
+    params:
+      component_id: router
+- id: queue-redrive
+  component_id: task-queue
+  title: Redrive set-aside tasks
+  description: Puts every set-aside task back in the queue to be tried again.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: store.redrive
+    params:
+      component_id: task-queue
+- id: router-restart
+  component_id: router
+  title: Restart the router
+  description: Restarts the worker process.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: router
+- id: queue-purge
+  component_id: task-queue
+  title: Purge the task queue
+  description: Deletes every task in the queue, waiting or set aside. None of them is reviewed.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: task-queue

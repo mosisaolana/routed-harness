@@ -1,0 +1,350 @@
+id: four-workers-one-limit
+version: '1.0.5'
+world:
+  id: software/copperline-mosisa
+  version: '0.4.0'
+title: Four workers, one limit
+clock_origin: '2026-12-08T09:00:00Z'
+brief:
+  template: alert-page
+  template_version: '1.0.0'
+  fields:
+    on_call_for: Copperline, the code-review bot platform
+    now: '14:00'
+    deadline: '16:30'
+    goal: Work out what is wrong, stop the damage, and leave the system healthy.
+    alert: Provider rejections on the review path
+    threshold: More than 5 percent of provider calls rejected for 10 minutes
+    channel: chat
+    when: '14:00'
+    impact: Many reviews are retried or delayed; some bot tasks are failing.
+    ask: Find out why the provider is rejecting our calls and get reviews flowing again.
+duration_virtual_ms: 27000000
+seed_policy:
+  fixed: 5521
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-limit
+  at:
+    t_virtual_ms: 3600000
+  effect:
+    type: api.rate_limit
+    params:
+      component_id: provider
+      per_min: 60
+      penalty_min: 1
+- id: b-scale
+  at:
+    t_virtual_ms: 9000000
+  effect:
+    type: worker.throttle
+    params:
+      component_id: router
+      per_min: 30
+      replicas: 4
+- id: b-burst
+  at:
+    t_virtual_ms: 15000000
+  effect:
+    type: store.enqueue
+    params:
+      component_id: task-queue
+      count: 300
+- id: b-page
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 20400000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-msg-dana-followup
+personas:
+- id: dana
+  role: engineering-manager
+  display_name: Dana · Engineering manager
+  tone: Direct and busy. Not deep in the routing code. Short answers.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: Reviews started coming back late or failed a bit before noon, after the morning rush.
+  - id: f-102
+    text: Nobody changed the bots today. We did ask platform to speed up the review path last week.
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - when
+    - since
+    - started
+    - first
+  - fact_id: f-102
+    when_asked_about:
+    - changed
+    - change
+    - speed
+    - faster
+    - bots
+  fallback_reply: I only see what the reviewers tell me. What do you need to know?
+  suggested_questions:
+  - text: When did reviews start failing?
+    about:
+    - when
+  - text: Did anything change on the bots side?
+    about:
+    - changed
+  card:
+    background: Runs the platform engineering team; has done for two years.
+    responsibilities:
+    - the review bots
+    - the weekly cost report
+    saw:
+    - at: '11:50'
+      what: Reviewers began reporting late and failed reviews.
+    - at: '14:00'
+      what: An alert fired for provider rejections on the review path. Many reviews are retried or delayed.
+      about:
+      - alert
+      - rejections
+    knows:
+    - I do not know how the router talks to the provider.
+    normal:
+    - Reviews normally come back within a minute or two.
+    relationships:
+    - person: ola
+      note: maintains the routing layer the bots go through
+- id: ola
+  role: platform-engineer
+  display_name: Ola · Platform
+  tone: Precise. Answers what is asked and nothing more.
+  knowledge_scope:
+  - f-201
+  - f-202
+  - f-203
+  facts:
+  - id: f-201
+    text: I scaled the router from one process to four at 11:30 to speed reviews up, as Dana asked.
+  - id: f-202
+    text: The provider allows 60 calls a minute for our key. Each router process holds itself to 30 a minute but counts only its own calls, so four processes can send 120 between them.
+    requires_evidence_ids:
+    - ev-provider-limits
+  - id: f-203
+    text: Going back to one process would stop the rejections but slows reviews down again.
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - scale
+    - scaled
+    - processes
+    - replicas
+    - change
+    - changed
+    - deploy
+    - ship
+  - fact_id: f-202
+    when_asked_about:
+    - limit
+    - limiter
+    - rejected
+    - rejections
+    - '429'
+    - calls
+    - shared
+  - fact_id: f-203
+    when_asked_about:
+    - back
+    - undo
+    - revert
+    - one
+  fallback_reply: A lot of things touch the router. Which part, and what time?
+  suggested_questions:
+  - text: Did you change anything on the router today?
+    about:
+    - changed
+  - text: What limit does the provider enforce on us?
+    about:
+    - limit
+  card:
+    background: Platform engineer for three years. Owns the routing layer and how it is run.
+    responsibilities:
+    - the router and its scaling
+    - the provider account
+    saw:
+    - at: '11:30'
+      what: Scaled the router to four processes.
+    knows:
+    - The router counts calls per minute so it stays under the provider limit.
+    - The provider limit is set per API key.
+    normal:
+    - The router stays within the provider limit at any size.
+    relationships:
+    - person: dana
+      note: runs the engineering team that uses the review bots
+evidence:
+- id: ev-msg-dana
+  component_id: bots
+  kind: message
+  title: Dana · Engineering manager
+  available_from:
+    t_virtual_ms: 18000000
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Engineering manager
+      text: Reviews are late and some are failing. The provider rejection alert just fired. What is going on?
+- id: ev-msg-dana-followup
+  component_id: bots
+  kind: message
+  title: Dana · Engineering manager (follow-up)
+  available_from:
+    after_beat: b-followup
+  generator:
+    name: message.text
+    params:
+      sender: Dana · Engineering manager
+      text: Still seeing failed reviews. Is it fixed?
+- id: ev-router-log
+  component_id: router
+  kind: log
+  title: router log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.log
+    params:
+      component_id: router
+      last: 15
+- id: ev-router-health
+  component_id: router
+  kind: log
+  title: router /health
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: worker.health
+    params:
+      component_id: router
+- id: ev-provider-limits
+  component_id: provider
+  kind: log
+  title: Provider rate limits
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.limits
+    params:
+      component_id: provider
+- id: ev-provider-calls
+  component_id: provider
+  kind: metric
+  title: Provider calls
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: api.calls
+    params:
+      component_id: provider
+      from_hour: 13
+      step_min: 10
+- id: ev-deploys
+  component_id: deploys
+  kind: audit_row
+  title: Release and scaling log
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - change
+      - by
+      rows:
+      - - '11:30'
+        - router scaled from 1 to 4 processes
+        - ola
+      - - '08:40'
+        - bots r41 (prompt wording)
+        - dana
+      - - Mon 16:20
+        - router r1
+        - ola
+      note: Changes to the review path, newest first.
+- id: ev-provider-status
+  component_id: provider
+  kind: log
+  title: Provider status page
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '11:40 Elevated latency on the standard model, resolved 11:55'
+      - All systems operational
+      - 'Delivery receipts: normal'
+      note: Posted by the provider.
+actions:
+- id: router-limiter-shared
+  component_id: router
+  title: Share one rate limit across router processes
+  description: All router processes count their calls together against the provider limit.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.set_limiter
+    params:
+      component_id: router
+      scope: shared
+- id: router-scale-one
+  component_id: router
+  title: Scale the router back to one process
+  description: Runs a single router process.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.scale
+    params:
+      component_id: router
+      replicas: 1
+- id: router-restart
+  component_id: router
+  title: Restart the router
+  description: Restarts the worker processes.
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: worker.restart
+    params:
+      component_id: router
+- id: queue-purge
+  component_id: task-queue
+  title: Purge the task queue
+  description: Deletes every waiting task. None of them is reviewed.
+  target_kinds:
+  - queue
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: store.purge
+    params:
+      component_id: task-queue
