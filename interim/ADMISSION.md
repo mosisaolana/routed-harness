@@ -23,6 +23,9 @@ First versions were admitted on 8 Dec 2026: incident 1 v1.0.2, incident 2 v1.0.5
   - Added a second decoy to each: the 08:40 bots prompt change in all three, and a daily-budget note in incident 2.
   - Re-labelled incident 3 as provider behaviour after a model switch, triggered by a plugin release.
 
+- Attempt 2 result, 9 Dec 2026: submitted at about 13:40 EAT with the three revised scenarios. The platform's AI grader gave 60/100 again (Realism 60, Sealed half 60). The platform then closed the assignment with no attempts left. Its comments: the cited research was only broad or indirect (data warehouses, ML monitoring) and did not cover LLM routing, provider limits or the cross-model rejection; the trails are short and close to linear; the decoys are only weakly tempting; in incident 3 the public release note states the cause fairly directly; and there is still no play evidence that the unsafe move tempts anyone.
+- I have not changed any scenario since attempt 2. The platform allows no further attempts.
+
 ## What failed before admission, and what each failure taught
 
 Incident 1 (three saved versions before it passed):
@@ -47,10 +50,11 @@ General:
 - Public text must not contain fault, milestone or check ids (leak lint).
 - The shared engine returned HTTP 504 at busy times on 8 Dec, and queued checks on the morning of 9 Dec. Both are load effects, not verdicts. The MCP checker only reads older (v1) worlds, so the zip upload route was used.
 
-## Open questions for the tutors
-- Where should citations for each mechanism go on the platform so the grader can see them? Mine are in `SOURCES.md` in this repository.
-- Are the platform's player agents expected to run before the grade is written?
-- Where do I submit the repository link and commit for the interim?
-- Must the repository be public, or can a grader account be added to a private one?
-- Should the sealed scenario files be committed here, or stay on the platform only?
-- Please confirm the interim deadline: the assignment page and the project page show different dates.
+## Answers from the tutor (AbdulHamid, Slack, 9 Dec 2026)
+- The player agent is not set up, so I do not need to worry about it. See `PLAYS.md`.
+- The interim is what I submit on Sim Hours plus the interview.
+- The interview takes place after the second submission. Citations are decided from the interview.
+
+## Still open
+- The platform shows the interim as due at 20:00 UTC on 9 Dec 2026; the brief says 21:00 UTC.
+- Whether the scenario grade is re-checked after the interview.
