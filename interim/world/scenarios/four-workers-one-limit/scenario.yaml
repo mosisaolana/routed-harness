@@ -1,5 +1,5 @@
 id: four-workers-one-limit
-version: '1.0.5'
+version: '1.0.6'
 world:
   id: software/copperline-mosisa
   version: '0.4.0'
@@ -293,6 +293,72 @@ evidence:
       - All systems operational
       - 'Delivery receipts: normal'
       note: Posted by the provider.
+- id: ev-limiter-config
+  component_id: router
+  kind: log
+  title: Router rate-limit settings (runbook sample)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'limiter: scope=per-process, limit=30 calls/min each'
+      - 'processes: 4 since 11:30 (was 1)'
+      - 'provider account limit: 60 calls/min'
+      - '13:10 burst: 300 tasks queued; all four processes sending at their own limit'
+      note: Approximate sample copied into the on-call runbook; the live settings are the source of truth.
+- id: ev-provider-rejections
+  component_id: provider
+  kind: log
+  title: Provider rejection sample
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '13:12:03 429 rate_limit_exceeded: account limit of 60 calls per minute reached'
+      - '13:12:04 429 rate_limit_exceeded (retry-after 60s)'
+      - '13:13:05 429 rate_limit_exceeded'
+      - '13:20 rejected share of calls: about 50 percent'
+      note: Approximate sample from the provider's dashboard; the metric view is the source of truth.
+- id: ev-meter-note
+  component_id: deploys
+  kind: audit_row
+  title: Daily budget note
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - reading
+      - note
+      rows:
+      - - '14:00'
+        - budget 61% used
+        - on the usual curve for a Tuesday
+      note: Posted by the cost meter.
+- id: ev-bots-release
+  component_id: deploys
+  kind: audit_row
+  title: Bots release r41 detail
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - change
+      - effect seen
+      rows:
+      - - '08:40'
+        - 'bots r41: review prompt wording'
+        - review pass rate unchanged at 71%; no new errors
+      note: Release note kept with the change log.
 actions:
 - id: router-limiter-shared
   component_id: router

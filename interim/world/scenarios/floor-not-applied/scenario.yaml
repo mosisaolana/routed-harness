@@ -1,5 +1,5 @@
 id: floor-not-applied
-version: '1.0.2'
+version: '1.0.3'
 world:
   id: software/copperline-mosisa
   version: '0.4.0'
@@ -308,6 +308,39 @@ evidence:
       component_id: provider
       from_hour: 10
       step_min: 15
+- id: ev-review-sample
+  component_id: router
+  kind: log
+  title: Router decisions for payments tasks (runbook sample)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '10:58 task 50377 files=payments/ledger.ts tier=careful -> model=strong effort=high review=careful'
+      - '11:09 task 50391 files=payments/ledger.ts tier=missing, filled default ''standard'' -> model=cheap effort=low review=shallow'
+      - '11:14 task 50398 files=payments/refund.ts tier=missing, filled default ''standard'' -> model=cheap effort=low review=shallow'
+      - '11:20 task 50402 files=docs/README.md tier=missing, filled default ''standard'' -> model=cheap effort=low review=shallow'
+      note: Approximate sample copied into the on-call runbook; the live log is the source of truth.
+- id: ev-bots-release
+  component_id: deploys
+  kind: audit_row
+  title: Bots release r41 detail
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - change
+      - effect seen
+      rows:
+      - - '08:40'
+        - 'bots r41: review prompt wording'
+        - review pass rate unchanged at 71%; no new errors
+      note: Release note kept with the change log.
 actions:
 - id: router-rollback
   component_id: router

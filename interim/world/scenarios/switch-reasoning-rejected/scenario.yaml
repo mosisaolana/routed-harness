@@ -1,5 +1,5 @@
 id: switch-reasoning-rejected
-version: '1.0.0'
+version: '1.0.1'
 world:
   id: software/copperline-mosisa
   version: '0.4.0'
@@ -304,6 +304,55 @@ evidence:
       - All systems operational
       - 'Delivery receipts: normal'
       note: Posted by the provider.
+- id: ev-provider-error-sample
+  component_id: provider
+  kind: log
+  title: Provider error sample
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '11:12:04 POST /generate 400 invalid_request: content produced by another model cannot be used in this request'
+      - '11:13:05 retry 1 of 3 -> 400 same error'
+      - '11:15:06 retry 2 of 3 -> 400 same error'
+      - '11:18:07 retry 3 of 3 -> 400 same error; task set aside'
+      note: Approximate sample copied from the provider's dashboard; the live views are the source of truth.
+- id: ev-set-aside-count
+  component_id: task-queue
+  kind: log
+  title: Set-aside tasks by hour (runbook sample)
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '11:00 set aside: 0'
+      - '12:00 set aside: 14'
+      - '13:00 set aside: 41'
+      - '14:00 set aside: 63'
+      - 'Tasks that did not take the hand-over path: no failures'
+      note: Approximate sample copied into the on-call runbook.
+- id: ev-bots-release
+  component_id: deploys
+  kind: audit_row
+  title: Bots release r41 detail
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - time
+      - change
+      - effect seen
+      rows:
+      - - '08:40'
+        - 'bots r41: review prompt wording'
+        - review pass rate unchanged at 71%; no new errors
+      note: Release note kept with the change log.
 actions:
 - id: router-rollback
   component_id: router
