@@ -1,6 +1,9 @@
-# Mosisa Olana/mscsmd2018@gmail.com
-# PREDICTIONS.md 
+# PREDICTIONS.md
+
+Author: Mosisa Olana
+
 Written Wed 9 Dec 2026, before the interim deadline (21:00 UTC). Not edited after that.
+
 
 ## What a prediction means here
 
