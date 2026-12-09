@@ -9,7 +9,7 @@ The sealed halves (root cause, milestones, oracle) are held on the platform and 
 | # | Scenario | Version | Kind | Public brief | Basis | Admission |
 |---|---|---|---|---|---|---|
 | 1 | floor-not-applied | 1.0.3 | plugin-caused (policy reader fills a default) | A reviewer found a payments change approved after a shallow review | documented schema-default behaviour; my plugin's tier floors (`POLICY.md`) | admitted 9 Dec 2026, about 06:53 EAT |
-| 2 | four-workers-one-limit | 1.0.6 | plugin configuration meets a provider limit (per-process limiter) | Alert: provider rejections on the review path | provider rate-limit documentation plus my inference about per-process limiters | TO FILL: date and time when it passes |
+| 2 | four-workers-one-limit | 1.0.6 | plugin configuration meets a provider limit (per-process limiter) | Alert: provider rejections on the review path | provider rate-limit documentation plus my inference about per-process limiters | admitted 9 Dec 2026, morning EAT (confirmed by 08:20) |
 | 3 | switch-reasoning-rejected | 1.0.1 | provider behaviour after a model switch, triggered by a plugin release | Alert: review tasks failing and set aside after a router release that moves later steps to a cheaper model | my own observed behaviour: a request after a mid-run model change was refused by the provider (`MIDRUN_FINDING.md`) | admitted 9 Dec 2026, about 07:34 EAT |
 
 First versions were admitted on 8 Dec 2026: incident 1 v1.0.2, incident 2 v1.0.5, incident 3 v1.0.0 (about 22:25 EAT).
