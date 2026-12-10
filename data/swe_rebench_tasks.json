@@ -1,0 +1,8602 @@
+{
+ "ASPP__pelita-863": {
+  "instruction_chars": 1517,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ASPP__pelita-875": {
+  "instruction_chars": 624,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "AbsaOSS__generate-release-notes-207": {
+  "instruction_chars": 149,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "All-Hands-AI__OpenHands-10628": {
+  "instruction_chars": 514,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "All-Hands-AI__OpenHands-10867": {
+  "instruction_chars": 1832,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "All-Hands-AI__OpenHands-11914": {
+  "instruction_chars": 1756,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "All-Hands-AI__openhands-aci-157": {
+  "instruction_chars": 676,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "All-Hands-AI__openhands-aci-55": {
+  "instruction_chars": 948,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Aunsiels__pyformlang-32": {
+  "instruction_chars": 647,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Aunsiels__pyformlang-35": {
+  "instruction_chars": 633,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "AzureAD__microsoft-authentication-library-for-python-795": {
+  "instruction_chars": 359,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BQSKit__bqskit-337": {
+  "instruction_chars": 976,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-13868": {
+  "instruction_chars": 448,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-14715": {
+  "instruction_chars": 1935,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-15753": {
+  "instruction_chars": 3004,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16275": {
+  "instruction_chars": 1831,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16315": {
+  "instruction_chars": 2066,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16320": {
+  "instruction_chars": 780,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16429": {
+  "instruction_chars": 1208,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16487": {
+  "instruction_chars": 2884,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16526": {
+  "instruction_chars": 1773,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16550": {
+  "instruction_chars": 2796,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16852": {
+  "instruction_chars": 1169,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16864": {
+  "instruction_chars": 1428,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16899": {
+  "instruction_chars": 483,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16943": {
+  "instruction_chars": 8963,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-16997": {
+  "instruction_chars": 6250,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BerriAI__litellm-17027": {
+  "instruction_chars": 909,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Blaizzy__mlx-vlm-179": {
+  "instruction_chars": 2152,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BrianPugh__cyclopts-609": {
+  "instruction_chars": 369,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BrianPugh__cyclopts-633": {
+  "instruction_chars": 541,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "BrianPugh__cyclopts-701": {
+  "instruction_chars": 2750,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "CQCL__guppylang-1259": {
+  "instruction_chars": 119,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "CS-SI__eodag-1717": {
+  "instruction_chars": 11928,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "CWorthy-ocean__C-Star-227": {
+  "instruction_chars": 176,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Cambridge-ICCS__TCTrack-118": {
+  "instruction_chars": 73,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Cambridge-ICCS__TCTrack-119": {
+  "instruction_chars": 792,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Colin-b__httpx_auth-105": {
+  "instruction_chars": 9733,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "CrossGL__crosstl-257": {
+  "instruction_chars": 1141,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "DARMA-tasking__LB-analysis-framework-585": {
+  "instruction_chars": 185,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "DS4SD__docling-824": {
+  "instruction_chars": 2270,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Davidyz__VectorCode-27": {
+  "instruction_chars": 3113,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Delgan__loguru-1297": {
+  "instruction_chars": 917,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Delgan__loguru-1306": {
+  "instruction_chars": 566,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "DiamondLightSource__mx-bluesky-1519": {
+  "instruction_chars": 506,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "GenericMappingTools__pygmt-4104": {
+  "instruction_chars": 1594,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "GoogleCloudPlatform__cloud-sql-python-connector-1221": {
+  "instruction_chars": 374,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "IAMconsortium__nomenclature-456": {
+  "instruction_chars": 1296,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "IAMconsortium__nomenclature-460": {
+  "instruction_chars": 204,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ImperialCollegeLondon__proCAT-503": {
+  "instruction_chars": 151,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ImperialCollegeLondon__virtual_ecosystem-1232": {
+  "instruction_chars": 317,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Jc2k__aiohomekit-500": {
+  "instruction_chars": 1071,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "JonathonReinhart__scuba-269": {
+  "instruction_chars": 810,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Kozea__WeasyPrint-2494": {
+  "instruction_chars": 1283,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Lightning-AI__litdata-461": {
+  "instruction_chars": 2947,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Lightning-AI__litdata-499": {
+  "instruction_chars": 6006,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Ljzd-PRO__KToolBox-302": {
+  "instruction_chars": 632,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "MAIF__arta-50": {
+  "instruction_chars": 1294,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "MahjongRepository__mahjong-62": {
+  "instruction_chars": 453,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Marker-Inc-Korea__AutoRAG-1147": {
+  "instruction_chars": 1494,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Marker-Inc-Korea__AutoRAG-1150": {
+  "instruction_chars": 159,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Materials-Consortia__optimade-python-tools-2250": {
+  "instruction_chars": 832,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "MatterMiners__tardis-361": {
+  "instruction_chars": 4188,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "MindscapeHQ__raygun4py-119": {
+  "instruction_chars": 525,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "NeurodataWithoutBorders__pynwb-2052": {
+  "instruction_chars": 1095,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "NeurodataWithoutBorders__pynwb-2056": {
+  "instruction_chars": 3688,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "NeurodataWithoutBorders__pynwb-2060": {
+  "instruction_chars": 1673,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "OpenFreeEnergy__openfe-1186": {
+  "instruction_chars": 984,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "OpenMDAO__dymos-1204": {
+  "instruction_chars": 1119,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Ouranosinc__xclim-2225": {
+  "instruction_chars": 1141,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PennLINC__CuBIDS-438": {
+  "instruction_chars": 627,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PennLINC__xcp_d-1433": {
+  "instruction_chars": 663,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PennyLaneAI__pennylane-6939": {
+  "instruction_chars": 2312,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PennyLaneAI__pennylane-7671": {
+  "instruction_chars": 869,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PlasmaControl__DESC-1901": {
+  "instruction_chars": 1961,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Point72__ccflow-24": {
+  "instruction_chars": 488,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PrefectHQ__prefect-17123": {
+  "instruction_chars": 1177,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PyPSA__PyPSA-1404": {
+  "instruction_chars": 1416,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PyPSA__PyPSA-1414": {
+  "instruction_chars": 3963,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PyPSA__PyPSA-1498": {
+  "instruction_chars": 2161,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PyPSA__linopy-412": {
+  "instruction_chars": 2361,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PyPSA__linopy-438": {
+  "instruction_chars": 2697,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "PyPSA__linopy-494": {
+  "instruction_chars": 1382,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "RDFLib__pySHACL-285": {
+  "instruction_chars": 3298,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SciTools__iris-6719": {
+  "instruction_chars": 1713,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SciTools__iris-6754": {
+  "instruction_chars": 764,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SciTools__iris-6772": {
+  "instruction_chars": 1256,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Spenhouet__confluence-markdown-exporter-92": {
+  "instruction_chars": 1075,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SpikeInterface__spikeinterface-3670": {
+  "instruction_chars": 3166,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SpikeInterface__spikeinterface-3737": {
+  "instruction_chars": 394,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SpikeInterface__spikeinterface-3778": {
+  "instruction_chars": 1264,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SpikeInterface__spikeinterface-3829": {
+  "instruction_chars": 10720,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "SpikeInterface__spikeinterface-3934": {
+  "instruction_chars": 1296,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Toloka__crowd-kit-128": {
+  "instruction_chars": 2807,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "USNavalResearchLaboratory__eispac-124": {
+  "instruction_chars": 3845,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "UXARRAY__uxarray-1369": {
+  "instruction_chars": 2521,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "UXARRAY__uxarray-1423": {
+  "instruction_chars": 162,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Ultraplot__UltraPlot-325": {
+  "instruction_chars": 1249,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Ultraplot__UltraPlot-346": {
+  "instruction_chars": 7212,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "Ultraplot__UltraPlot-357": {
+  "instruction_chars": 986,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "VRSEN__agency-swarm-468": {
+  "instruction_chars": 386,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "XKNX__xknx-1663": {
+  "instruction_chars": 452,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "a2aproject__a2a-python-472": {
+  "instruction_chars": 3056,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "a2aproject__a2a-python-576": {
+  "instruction_chars": 3685,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "a2aproject__a2a-python-682_interface": {
+  "instruction_chars": 2502,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "aallan__vera-662_interface": {
+  "instruction_chars": 983,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "adrn__gala-495": {
+  "instruction_chars": 151,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "aeye-lab__pymovements-1408": {
+  "instruction_chars": 596,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ag2ai__faststream-2701": {
+  "instruction_chars": 821,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agentscope-ai__qwenpaw-3278": {
+  "instruction_chars": 1774,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__anyio-1121": {
+  "instruction_chars": 2063,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__anyio-1134": {
+  "instruction_chars": 1285,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__anyio-935": {
+  "instruction_chars": 3087,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__anyio-975": {
+  "instruction_chars": 1209,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__sqlacodegen-368": {
+  "instruction_chars": 1794,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__sqlacodegen-370": {
+  "instruction_chars": 1699,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__sqlacodegen-371": {
+  "instruction_chars": 1136,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__sqlacodegen-375": {
+  "instruction_chars": 1999,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__sqlacodegen-391": {
+  "instruction_chars": 820,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "agronholm__sqlacodegen-419": {
+  "instruction_chars": 3235,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "aiidateam__aiida-quantumespresso-1136": {
+  "instruction_chars": 796,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "aiidateam__aiida-quantumespresso-1142": {
+  "instruction_chars": 967,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "alibaba__opensandbox-426": {
+  "instruction_chars": 4049,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "alibaba__opensandbox-816": {
+  "instruction_chars": 1397,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "allenai__rslearn-142": {
+  "instruction_chars": 552,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "allenneuraldynamics__aind-data-schema-1677": {
+  "instruction_chars": 1045,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "angr__claripy-603": {
+  "instruction_chars": 565,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "apache__iceberg-python-2797": {
+  "instruction_chars": 1541,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "apache__iceberg-python-3295": {
+  "instruction_chars": 3642,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ardupilot__methodicconfigurator-1201": {
+  "instruction_chars": 1154,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "asottile__dead-204": {
+  "instruction_chars": 267,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astronomer__astronomer-cosmos-2332": {
+  "instruction_chars": 2154,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astronomy-commons__hats-648": {
+  "instruction_chars": 1195,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astronomy-commons__lsdb-1349": {
+  "instruction_chars": 1009,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-17642": {
+  "instruction_chars": 1224,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-17705": {
+  "instruction_chars": 3349,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-17748": {
+  "instruction_chars": 3335,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-17800": {
+  "instruction_chars": 1815,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-17822": {
+  "instruction_chars": 1461,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-17984": {
+  "instruction_chars": 206,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18005": {
+  "instruction_chars": 1415,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18424": {
+  "instruction_chars": 4860,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18627": {
+  "instruction_chars": 2934,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18681": {
+  "instruction_chars": 1888,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18752": {
+  "instruction_chars": 9692,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18818": {
+  "instruction_chars": 1533,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18868": {
+  "instruction_chars": 1428,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18911": {
+  "instruction_chars": 2027,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-18958": {
+  "instruction_chars": 808,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-19055": {
+  "instruction_chars": 1274,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astropy-19438": {
+  "instruction_chars": 7205,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astroquery-3168": {
+  "instruction_chars": 1779,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astroquery-3199": {
+  "instruction_chars": 318,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astroquery-3224": {
+  "instruction_chars": 228,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__astroquery-3275": {
+  "instruction_chars": 845,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "astropy__ccdproc-901": {
+  "instruction_chars": 515,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "autrainer__autrainer-105": {
+  "instruction_chars": 669,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "autrainer__autrainer-115": {
+  "instruction_chars": 618,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "avaiga__taipy-2797": {
+  "instruction_chars": 3654,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "aws-cloudformation__cfn-python-lint-4368": {
+  "instruction_chars": 1981,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "aws-powertools__powertools-lambda-python-7315": {
+  "instruction_chars": 2647,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "aws__bedrock-agentcore-sdk-python-279_interface": {
+  "instruction_chars": 2024,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "azure-samples__azure-search-openai-demo-3025": {
+  "instruction_chars": 2260,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "bas-amop__PolarRoute-server-159": {
+  "instruction_chars": 458,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "basicmachines-co__basic-memory-295": {
+  "instruction_chars": 639,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "basicmachines-co__basic-memory-334": {
+  "instruction_chars": 3414,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "basicmachines-co__basic-memory-341": {
+  "instruction_chars": 1573,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "basicmachines-co__basic-memory-484": {
+  "instruction_chars": 1686,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "beever-ai__beever-atlas-102": {
+  "instruction_chars": 2433,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "beeware__briefcase-2114": {
+  "instruction_chars": 495,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "beeware__briefcase-2241": {
+  "instruction_chars": 933,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "beeware__briefcase-2302": {
+  "instruction_chars": 484,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "beeware__briefcase-2401": {
+  "instruction_chars": 1246,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "beeware__briefcase-2546": {
+  "instruction_chars": 1392,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "beeware__briefcase-2651": {
+  "instruction_chars": 2354,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "biopragmatics__bioregistry-1644": {
+  "instruction_chars": 151,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "biopython__biopython-5005": {
+  "instruction_chars": 4501,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "biopython__biopython-5041": {
+  "instruction_chars": 1993,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "bluesky__ophyd-async-1164": {
+  "instruction_chars": 379,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "bluesky__ophyd-async-1165": {
+  "instruction_chars": 2097,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "bodo-ai__PyDough-368": {
+  "instruction_chars": 661,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "boxed__mutmut-363": {
+  "instruction_chars": 7154,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "boxed__mutmut-403": {
+  "instruction_chars": 1106,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "brightway-lca__brightway2-data-235": {
+  "instruction_chars": 2329,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "brightway-lca__brightway2-io-294": {
+  "instruction_chars": 5818,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "bvanelli__actualpy-117": {
+  "instruction_chars": 2961,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "bvanelli__actualpy-120": {
+  "instruction_chars": 167,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cal-itp__benefits-3198": {
+  "instruction_chars": 1975,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cal-itp__benefits-3330": {
+  "instruction_chars": 1139,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "calliope-project__calliope-854": {
+  "instruction_chars": 3219,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "canonical__charmcraft-2084": {
+  "instruction_chars": 4697,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "canonical__charmcraft-2106": {
+  "instruction_chars": 862,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "canopen-python__canopen-613": {
+  "instruction_chars": 1303,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "careamics__careamics-688": {
+  "instruction_chars": 417,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "carsdotcom__skelebot-280": {
+  "instruction_chars": 507,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "catalystneuro__neuroconv-1406": {
+  "instruction_chars": 697,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cdent__gabbi-342": {
+  "instruction_chars": 575,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cea-hpc__clustershell-592": {
+  "instruction_chars": 263,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "celestoai__smolvm-172": {
+  "instruction_chars": 8003,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "chaoss__augur-3512": {
+  "instruction_chars": 4753,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cneud__alto-tools-29": {
+  "instruction_chars": 1090,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "collective__icalendar-878": {
+  "instruction_chars": 1760,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "collective__icalendar-880": {
+  "instruction_chars": 1755,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "collective__icalendar-921": {
+  "instruction_chars": 1166,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "con__nwb2bids-347_interface": {
+  "instruction_chars": 1049,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "conan-io__conan-18005": {
+  "instruction_chars": 1430,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "conan-io__conan-18327": {
+  "instruction_chars": 497,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "conan-io__conan-18444": {
+  "instruction_chars": 2091,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "conan-io__conan-19393": {
+  "instruction_chars": 1442,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "conan-io__conan-19604": {
+  "instruction_chars": 4580,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "conan-io__conan-19735_interface": {
+  "instruction_chars": 374,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "conan-io__conan-19750": {
+  "instruction_chars": 5102,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "containers__ramalama-2487": {
+  "instruction_chars": 4980,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "copier-org__copier-2646": {
+  "instruction_chars": 968,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cpp-linter__cpp-linter-hooks-142": {
+  "instruction_chars": 898,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cpp-linter__cpp-linter-hooks-206_interface": {
+  "instruction_chars": 1218,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cs-si__eodag-2176": {
+  "instruction_chars": 4709,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "cubed-dev__cubed-799": {
+  "instruction_chars": 229,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dag-hammarskjold-library__dlx-512": {
+  "instruction_chars": 311,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dag-hammarskjold-library__dlx-534": {
+  "instruction_chars": 304,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dag-hammarskjold-library__dlx-564": {
+  "instruction_chars": 197,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dagster-io__dagster-33605": {
+  "instruction_chars": 1337,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dandi__dandi-cli-1584": {
+  "instruction_chars": 1396,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dask__dask-11698": {
+  "instruction_chars": 1912,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dask__dask-11723": {
+  "instruction_chars": 994,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dask__dask-11727": {
+  "instruction_chars": 8246,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dask__dask-11803": {
+  "instruction_chars": 2635,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dask__dask-12096": {
+  "instruction_chars": 745,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dask__dask-12119": {
+  "instruction_chars": 2681,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dask__fastparquet-961": {
+  "instruction_chars": 2026,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "databricks__dbt-databricks-1131": {
+  "instruction_chars": 1646,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "databricks__dbt-databricks-1428": {
+  "instruction_chars": 2989,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "davep__braindrop-96": {
+  "instruction_chars": 202,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-10029": {
+  "instruction_chars": 2769,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-10171": {
+  "instruction_chars": 3610,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-10189": {
+  "instruction_chars": 1611,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-10547": {
+  "instruction_chars": 1801,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-8879": {
+  "instruction_chars": 1715,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-9033": {
+  "instruction_chars": 625,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-9242": {
+  "instruction_chars": 696,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-9322": {
+  "instruction_chars": 858,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deepset-ai__haystack-9527": {
+  "instruction_chars": 1063,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "delgan__loguru-1425": {
+  "instruction_chars": 246,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "delgan__loguru-1451": {
+  "instruction_chars": 2715,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "deltares__hydrolib-core-1049_interface": {
+  "instruction_chars": 1068,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "destine-climate-dt__aqua-2768": {
+  "instruction_chars": 1774,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "discos__srt-single-dish-tools-268": {
+  "instruction_chars": 234,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "django-guardian__django-guardian-904": {
+  "instruction_chars": 352,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "docling-project__docling-2983": {
+  "instruction_chars": 1571,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "docling-project__docling-2998": {
+  "instruction_chars": 1818,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dpkp__kafka-python-2548": {
+  "instruction_chars": 3376,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dstackai__gpuhunt-197": {
+  "instruction_chars": 463,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "dstl__Stone-Soup-1167": {
+  "instruction_chars": 1758,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "duo-labs__py_webauthn-241": {
+  "instruction_chars": 1191,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ej2__python-quickbooks-381": {
+  "instruction_chars": 560,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "elementsinteractive__twyn-317": {
+  "instruction_chars": 275,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "equinor__ert-11988": {
+  "instruction_chars": 931,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "equinor__ert-12275": {
+  "instruction_chars": 352,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "equinor__ert-12491": {
+  "instruction_chars": 289,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ethereum__eth-account-317": {
+  "instruction_chars": 1943,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ethereum__web3.py-3584": {
+  "instruction_chars": 2015,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ethereum__web3.py-3594": {
+  "instruction_chars": 550,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ethereum__web3.py-3604": {
+  "instruction_chars": 1166,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ethereum__web3.py-3690": {
+  "instruction_chars": 1956,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ethereum__web3.py-3800": {
+  "instruction_chars": 10169,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ets-labs__python-dependency-injector-852": {
+  "instruction_chars": 3866,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ets-labs__python-dependency-injector-886": {
+  "instruction_chars": 972,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "expectedparrot__edsl-2151": {
+  "instruction_chars": 1462,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "fabfuel__circuitbreaker-67": {
+  "instruction_chars": 816,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "facelessuser__pymdown-extensions-2576": {
+  "instruction_chars": 2137,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "facelessuser__pymdown-extensions-2651": {
+  "instruction_chars": 2625,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "facelessuser__pymdown-extensions-2807": {
+  "instruction_chars": 1178,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "feder-observatory__stellarphot-519": {
+  "instruction_chars": 423,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "feder-observatory__stellarphot-526": {
+  "instruction_chars": 176,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "fjosw__pyerrors-253": {
+  "instruction_chars": 353,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "fox-it__dissect.cstruct-120": {
+  "instruction_chars": 1827,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "fsspec__universal_pathlib-395": {
+  "instruction_chars": 1699,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "fsspec__universal_pathlib-495": {
+  "instruction_chars": 724,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "fsspec__universal_pathlib-529": {
+  "instruction_chars": 474,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "gammapy__gammapy-6409": {
+  "instruction_chars": 906,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "genericmappingtools__pygmt-4342": {
+  "instruction_chars": 2139,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "genericmappingtools__pygmt-4371": {
+  "instruction_chars": 1939,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "genericmappingtools__pygmt-4463": {
+  "instruction_chars": 2910,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "geopandas__geopandas-3591": {
+  "instruction_chars": 951,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "geopython__pygeoapi-1923": {
+  "instruction_chars": 774,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "geopython__pygeoapi-2338": {
+  "instruction_chars": 5057,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "gerlero__foamlib-315": {
+  "instruction_chars": 378,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "gerlero__foamlib-329": {
+  "instruction_chars": 1290,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9207": {
+  "instruction_chars": 1436,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9350": {
+  "instruction_chars": 1077,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9356": {
+  "instruction_chars": 1257,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9440": {
+  "instruction_chars": 282,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9549": {
+  "instruction_chars": 4884,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9590": {
+  "instruction_chars": 2039,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9727": {
+  "instruction_chars": 1271,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9841": {
+  "instruction_chars": 1817,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getmoto__moto-9903": {
+  "instruction_chars": 1500,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getsentry__sentry-python-3942": {
+  "instruction_chars": 4281,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getsentry__sentry-python-4179": {
+  "instruction_chars": 1203,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "getsentry__sentry-python-4231": {
+  "instruction_chars": 3424,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "gidgethub__gidgethub-225": {
+  "instruction_chars": 1784,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "gitpython-developers__GitPython-2051": {
+  "instruction_chars": 1049,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "gitpython-developers__GitPython-2075": {
+  "instruction_chars": 350,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "google__adk-python-2478": {
+  "instruction_chars": 679,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "google__adk-python-3088": {
+  "instruction_chars": 511,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "google__flax-4580": {
+  "instruction_chars": 1022,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "google__flax-4681": {
+  "instruction_chars": 1540,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "google__flax-4705": {
+  "instruction_chars": 784,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "google__flax-5171": {
+  "instruction_chars": 546,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "google__secops-wrapper-119": {
+  "instruction_chars": 2196,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "googleapis__python-api-core-821": {
+  "instruction_chars": 1303,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "googleapis__python-pubsub-1318": {
+  "instruction_chars": 5520,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "googlefonts__glyphsLib-1060": {
+  "instruction_chars": 621,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "graphistry__pygraphistry-1107_interface": {
+  "instruction_chars": 1654,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "graphistry__pygraphistry-1277": {
+  "instruction_chars": 918,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "harumiweb__exstruct-113": {
+  "instruction_chars": 2617,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "hdmf-dev__hdmf-1374": {
+  "instruction_chars": 3657,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "hgrecco__pint-pandas-287": {
+  "instruction_chars": 3533,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "hiero-ledger__hiero-sdk-python-1914_interface": {
+  "instruction_chars": 2795,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "hiero-ledger__hiero-sdk-python-2007_interface": {
+  "instruction_chars": 1361,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "hkuds__openharness-217": {
+  "instruction_chars": 3065,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "holoviz__holoviews-6783": {
+  "instruction_chars": 15868,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "holoviz__param-1073": {
+  "instruction_chars": 925,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "holoviz__param-1117": {
+  "instruction_chars": 4404,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "home-assistant__core-134506": {
+  "instruction_chars": 1292,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "huggingface__huggingface_hub-4056": {
+  "instruction_chars": 2652,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "huggingface__smolagents-285": {
+  "instruction_chars": 1102,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "huggingface__transformers-43721_interface": {
+  "instruction_chars": 3167,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "huggingface__transformers-44080": {
+  "instruction_chars": 4336,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "huggingface__trl-5135": {
+  "instruction_chars": 5122,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "hynek__svcs-140": {
+  "instruction_chars": 2242,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "icloud-photos-downloader__icloud_photos_downloader-1060": {
+  "instruction_chars": 3138,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "idaholab__MontePy-723": {
+  "instruction_chars": 6505,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "idaholab__MontePy-850": {
+  "instruction_chars": 3551,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "idaholab__montepy-882": {
+  "instruction_chars": 1555,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "idaholab__montepy-933_interface": {
+  "instruction_chars": 2487,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "iluvcapra__pycmx-12": {
+  "instruction_chars": 253,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "iluvcapra__pycmx-15": {
+  "instruction_chars": 1255,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "imperialcollegelondon__pyrealm-593": {
+  "instruction_chars": 1019,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "instructlab__sdg-461": {
+  "instruction_chars": 271,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "instructlab__sdg-484": {
+  "instruction_chars": 1197,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "intel__code-base-investigator-178": {
+  "instruction_chars": 1270,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ipython__ipython-14693": {
+  "instruction_chars": 1902,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ipython__ipython-14695": {
+  "instruction_chars": 1038,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ipython__ipython-14982": {
+  "instruction_chars": 1890,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "iris-hep__func_adl-184": {
+  "instruction_chars": 339,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "iris-hep__func_adl-185": {
+  "instruction_chars": 1714,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "iris-hep__func_adl-199": {
+  "instruction_chars": 13050,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "isledecomp__reccmp-142": {
+  "instruction_chars": 1578,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "isledecomp__reccmp-166": {
+  "instruction_chars": 890,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "iterative__dvc-10711": {
+  "instruction_chars": 144,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "iterative__dvc-10844": {
+  "instruction_chars": 573,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "itsdnns__docsight-437": {
+  "instruction_chars": 2390,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jawah__niquests-277": {
+  "instruction_chars": 4636,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jlowin__fastmcp-1011": {
+  "instruction_chars": 2049,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jlowin__fastmcp-1425": {
+  "instruction_chars": 5158,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jlowin__fastmcp-3235": {
+  "instruction_chars": 2066,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jlowin__fastmcp-3237_interface": {
+  "instruction_chars": 1727,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jmcgeheeiv__pyfakefs-1286": {
+  "instruction_chars": 1725,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "joke2k__django-environ-592": {
+  "instruction_chars": 1364,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "joke2k__faker-2309": {
+  "instruction_chars": 967,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "joshuadavidthomas__django-bird-239": {
+  "instruction_chars": 1494,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jpadilla__pyjwt-1040": {
+  "instruction_chars": 2786,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jsonpickle__jsonpickle-587": {
+  "instruction_chars": 930,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "jsonpickle__jsonpickle-588": {
+  "instruction_chars": 5968,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "juaAI__stationbench-41": {
+  "instruction_chars": 216,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "kaste__mockito-python-93": {
+  "instruction_chars": 339,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "kedro-org__kedro-4570": {
+  "instruction_chars": 273,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "keras-team__keras-22138": {
+  "instruction_chars": 2751,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "keras-team__keras-22316": {
+  "instruction_chars": 1113,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "keras-team__keras-22330": {
+  "instruction_chars": 4765,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "keras-team__keras-22642": {
+  "instruction_chars": 1309,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "koxudaxi__datamodel-code-generator-2389": {
+  "instruction_chars": 1553,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "koxudaxi__datamodel-code-generator-2993": {
+  "instruction_chars": 2447,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "koxudaxi__datamodel-code-generator-2996": {
+  "instruction_chars": 2952,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "koxudaxi__datamodel-code-generator-2998": {
+  "instruction_chars": 5643,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "koxudaxi__datamodel-code-generator-3046": {
+  "instruction_chars": 2172,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "koxudaxi__datamodel-code-generator-3070": {
+  "instruction_chars": 2612,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "koxudaxi__datamodel-code-generator-3071": {
+  "instruction_chars": 1836,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "kubeflow__pipelines-13112": {
+  "instruction_chars": 28630,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "libp2p__py-libp2p-533": {
+  "instruction_chars": 258,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "libp2p__py-libp2p-750": {
+  "instruction_chars": 823,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-190": {
+  "instruction_chars": 3809,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-221": {
+  "instruction_chars": 2499,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-236": {
+  "instruction_chars": 2720,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-247": {
+  "instruction_chars": 1437,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-261": {
+  "instruction_chars": 690,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-302": {
+  "instruction_chars": 976,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-303": {
+  "instruction_chars": 4550,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincc-frameworks__nested-pandas-425": {
+  "instruction_chars": 1353,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lincolnloop__goodconf-51": {
+  "instruction_chars": 464,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "line__line-bot-sdk-python-981_interface": {
+  "instruction_chars": 2198,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "linkml__linkml-3098": {
+  "instruction_chars": 3531,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "litestar-org__advanced-alchemy-673_interface": {
+  "instruction_chars": 1891,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lmfit__lmfit-py-989": {
+  "instruction_chars": 4100,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lmstudio-ai__lmstudio-python-110": {
+  "instruction_chars": 2544,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "lmstudio-ai__venvstacks-197": {
+  "instruction_chars": 975,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "luolingchun__flask-openapi3-232": {
+  "instruction_chars": 2351,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "macbre__sql-metadata-552": {
+  "instruction_chars": 959,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "macbre__sql-metadata-553": {
+  "instruction_chars": 346,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "macbre__sql-metadata-583": {
+  "instruction_chars": 796,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "macbre__sql-metadata-625_interface": {
+  "instruction_chars": 413,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marcosschroh__dataclasses-avroschema-835": {
+  "instruction_chars": 1527,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marcosschroh__dataclasses-avroschema-870": {
+  "instruction_chars": 1432,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marimo-team__marimo-6629": {
+  "instruction_chars": 2257,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marimo-team__marimo-6819": {
+  "instruction_chars": 4450,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marimo-team__marimo-8387_interface": {
+  "instruction_chars": 2505,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marimo-team__marimo-8401": {
+  "instruction_chars": 1586,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marshmallow-code__marshmallow-2800": {
+  "instruction_chars": 1265,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marshmallow-code__marshmallow-2925_interface": {
+  "instruction_chars": 676,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marshmallow-code__marshmallow-sqlalchemy-640": {
+  "instruction_chars": 1474,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marshmallow-code__marshmallow-sqlalchemy-645": {
+  "instruction_chars": 1120,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "marshmallow-code__marshmallow-sqlalchemy-648": {
+  "instruction_chars": 1299,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "materialsproject__custodian-379": {
+  "instruction_chars": 955,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "materialsproject__custodian-381": {
+  "instruction_chars": 674,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "materialsproject__fireworks-548": {
+  "instruction_chars": 2537,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "matplotlib__matplotlib-29411": {
+  "instruction_chars": 1590,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "matthewwithanm__python-markdownify-200": {
+  "instruction_chars": 649,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "matthewwithanm__python-markdownify-230": {
+  "instruction_chars": 644,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "meilisearch__meilisearch-mcp-39": {
+  "instruction_chars": 347,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "meltano__meltano-9929": {
+  "instruction_chars": 6896,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "meltano__meltano-9950": {
+  "instruction_chars": 2901,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mempalace__mempalace-1004": {
+  "instruction_chars": 1333,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mesonbuild__meson-14291": {
+  "instruction_chars": 425,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "microsoft__Agents-for-python-264": {
+  "instruction_chars": 4910,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "microsoft__fabric-cicd-394": {
+  "instruction_chars": 460,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "microsoft__fabric-cicd-465": {
+  "instruction_chars": 1295,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "microsoft__fabric-cicd-670": {
+  "instruction_chars": 1455,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "microsoft__qcodes-8039": {
+  "instruction_chars": 1272,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "milvus-io__pymilvus-3273": {
+  "instruction_chars": 1636,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mitmproxy__mitmproxy-7827": {
+  "instruction_chars": 749,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mitmproxy__pdoc-806": {
+  "instruction_chars": 723,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mlte-team__mlte-809": {
+  "instruction_chars": 227,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mmcdermott__MEDS_transforms-242": {
+  "instruction_chars": 234,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mmornati__home-assistant-csnet-home-132": {
+  "instruction_chars": 2270,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mne-tools__mne-bids-1388": {
+  "instruction_chars": 3048,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "model-bakers__model_bakery-520": {
+  "instruction_chars": 1049,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "modelcontextprotocol__python-sdk-1864": {
+  "instruction_chars": 1666,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "modelcontextprotocol__python-sdk-222": {
+  "instruction_chars": 195,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "modelcontextprotocol__python-sdk-384": {
+  "instruction_chars": 2353,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "modin-project__modin-7434": {
+  "instruction_chars": 296,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "modin-project__modin-7560": {
+  "instruction_chars": 292,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "movingpandas__movingpandas-444": {
+  "instruction_chars": 124,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "movingpandas__movingpandas-447": {
+  "instruction_chars": 864,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "movingpandas__movingpandas-469": {
+  "instruction_chars": 179,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mpmath__mpmath-992": {
+  "instruction_chars": 1349,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mwouts__itables-391": {
+  "instruction_chars": 1856,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mwouts__jupytext-1366": {
+  "instruction_chars": 148,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "mwouts__jupytext-1443": {
+  "instruction_chars": 977,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "narwhals-dev__narwhals-3251": {
+  "instruction_chars": 9491,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "narwhals-dev__narwhals-3478": {
+  "instruction_chars": 4126,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "narwhals-dev__narwhals-3480": {
+  "instruction_chars": 8171,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ncar__geocat-comp-807": {
+  "instruction_chars": 1189,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ncar__geocat-comp-811": {
+  "instruction_chars": 48641,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nesquena__hermes-webui-1818": {
+  "instruction_chars": 5770,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nesquena__hermes-webui-2056": {
+  "instruction_chars": 4989,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nesquena__hermes-webui-330_interface": {
+  "instruction_chars": 508,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "networkx__networkx-7804": {
+  "instruction_chars": 410,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "networkx__networkx-8055": {
+  "instruction_chars": 1062,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "networkx__networkx-8369": {
+  "instruction_chars": 1167,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "neuroinformatics-unit__movement-432": {
+  "instruction_chars": 6741,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "neurostuff__NiMARE-939": {
+  "instruction_chars": 522,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "newton-physics__newton-1582": {
+  "instruction_chars": 1126,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "newton-physics__newton-1653": {
+  "instruction_chars": 242,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nhairs__python-json-logger-39": {
+  "instruction_chars": 1493,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "niconoe__pyinaturalist-643": {
+  "instruction_chars": 2950,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nilearn__nilearn-5739": {
+  "instruction_chars": 6929,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nilearn__nilearn-5741": {
+  "instruction_chars": 1101,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nilearn__nilearn-6031_interface": {
+  "instruction_chars": 1504,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nipreps__smriprep-487": {
+  "instruction_chars": 3897,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "nolar__kopf-1225": {
+  "instruction_chars": 4566,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "noppanut15__depthviz-55": {
+  "instruction_chars": 455,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "noppanut15__depthviz-56": {
+  "instruction_chars": 364,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "oOo0oOo__leanclient-24": {
+  "instruction_chars": 643,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "octodns__octodns-1300": {
+  "instruction_chars": 735,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "oemof__oemof-solph-1180": {
+  "instruction_chars": 1046,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "oemof__tespy-653": {
+  "instruction_chars": 1567,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "oemof__tespy-921": {
+  "instruction_chars": 1133,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "olofk__fusesoc-724": {
+  "instruction_chars": 1366,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "olofk__fusesoc-776_interface": {
+  "instruction_chars": 1990,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ome-zarr-models__ome-zarr-models-py-206": {
+  "instruction_chars": 7665,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "omni-us__jsonargparse-667": {
+  "instruction_chars": 1821,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "omni-us__jsonargparse-707": {
+  "instruction_chars": 2734,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "omni-us__jsonargparse-711": {
+  "instruction_chars": 1992,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "omni-us__jsonargparse-770": {
+  "instruction_chars": 678,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "omni-us__jsonargparse-781": {
+  "instruction_chars": 919,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "omni-us__jsonargparse-827": {
+  "instruction_chars": 1272,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "omni-us__jsonargparse-839": {
+  "instruction_chars": 12371,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "open-spaced-repetition__py-fsrs-127": {
+  "instruction_chars": 376,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "open-telemetry__opentelemetry-python-4614": {
+  "instruction_chars": 1066,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "open-telemetry__opentelemetry-python-4891": {
+  "instruction_chars": 1452,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openai__openai-agents-python-1782": {
+  "instruction_chars": 244,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openai__openai-agents-python-1965": {
+  "instruction_chars": 1175,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openai__openai-agents-python-1984": {
+  "instruction_chars": 1420,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openai__openai-agents-python-2144": {
+  "instruction_chars": 4127,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openatx__adbutils-188": {
+  "instruction_chars": 230,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openforcefield__openff-toolkit-2026": {
+  "instruction_chars": 2015,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openlawlibrary__pygls-524": {
+  "instruction_chars": 261,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "openmrslab__suspect-183": {
+  "instruction_chars": 1783,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "opsmill__infrahub-8407": {
+  "instruction_chars": 4593,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "opsmill__infrahub-8423": {
+  "instruction_chars": 4525,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "opsmill__infrahub-sdk-python-476": {
+  "instruction_chars": 642,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "optuna__optuna-6428": {
+  "instruction_chars": 2929,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "oracle__macaron-1136": {
+  "instruction_chars": 25512,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "owkin__PyDESeq2-356": {
+  "instruction_chars": 570,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pab1it0__prometheus-mcp-server-76": {
+  "instruction_chars": 1377,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "package-url__packageurl-python-178": {
+  "instruction_chars": 1746,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "packit__packit-2684": {
+  "instruction_chars": 1089,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pallets-eco__wtforms-892_interface": {
+  "instruction_chars": 1909,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pallets__click-3239": {
+  "instruction_chars": 3300,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-60691": {
+  "instruction_chars": 3318,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-60736": {
+  "instruction_chars": 5495,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-60791": {
+  "instruction_chars": 3118,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-60896": {
+  "instruction_chars": 3515,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-61017": {
+  "instruction_chars": 5028,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-61105": {
+  "instruction_chars": 2873,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-61183": {
+  "instruction_chars": 3845,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-63945": {
+  "instruction_chars": 2678,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-64092": {
+  "instruction_chars": 6264,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-64104": {
+  "instruction_chars": 3719,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-64796": {
+  "instruction_chars": 2682,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-64797": {
+  "instruction_chars": 688,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pandas-dev__pandas-64816": {
+  "instruction_chars": 4254,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pasqal-io__Pulser-865": {
+  "instruction_chars": 486,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pasqal-io__Pulser-936": {
+  "instruction_chars": 547,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pasteurlabs__tesseract-core-302": {
+  "instruction_chars": 270,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pasteurlabs__tesseract-core-67": {
+  "instruction_chars": 691,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pdm-project__pdm-3575": {
+  "instruction_chars": 1388,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pdm-project__pdm-3759": {
+  "instruction_chars": 1855,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pennylaneai__pennylane-9298": {
+  "instruction_chars": 1907,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pgmpy__pgmpy-1905": {
+  "instruction_chars": 1966,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pgmpy__pgmpy-1906": {
+  "instruction_chars": 1734,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pgmpy__pgmpy-2034": {
+  "instruction_chars": 391,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pgmpy__pgmpy-2098": {
+  "instruction_chars": 1198,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pgmpy__pgmpy-2111": {
+  "instruction_chars": 505,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pgmpy__pgmpy-2271": {
+  "instruction_chars": 1855,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pgmpy__pgmpy-3137": {
+  "instruction_chars": 4204,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pipecat-ai__pipecat-2413": {
+  "instruction_chars": 705,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pipecat-ai__pipecat-4283": {
+  "instruction_chars": 2401,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "piskvorky__smart_open-889": {
+  "instruction_chars": 3695,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "piskvorky__smart_open-892": {
+  "instruction_chars": 1083,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "plone__cookieplone-templates-308": {
+  "instruction_chars": 625,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "plone__cookieplone-templates-322": {
+  "instruction_chars": 565,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "prjemian__spec2nexus-315": {
+  "instruction_chars": 460,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1056": {
+  "instruction_chars": 804,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1063": {
+  "instruction_chars": 604,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1064": {
+  "instruction_chars": 515,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1085": {
+  "instruction_chars": 1022,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1133": {
+  "instruction_chars": 1390,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1136": {
+  "instruction_chars": 612,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1154": {
+  "instruction_chars": 1066,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1229": {
+  "instruction_chars": 370,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1287": {
+  "instruction_chars": 719,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "probabl-ai__skore-1335": {
+  "instruction_chars": 1628,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "prometheus__client_python-1134": {
+  "instruction_chars": 1494,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "psd-tools__psd-tools-551": {
+  "instruction_chars": 597,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "psd-tools__psd-tools-593": {
+  "instruction_chars": 1297,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "psf__black-4676": {
+  "instruction_chars": 1308,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "psf__black-4952": {
+  "instruction_chars": 939,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "py-pdf__pdfly-219": {
+  "instruction_chars": 461,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pybamm-team__PyBaMM-4871": {
+  "instruction_chars": 873,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pybamm-team__PyBaMM-5061": {
+  "instruction_chars": 2724,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyccel__pyccel-2418": {
+  "instruction_chars": 788,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyccel__pyccel-2454": {
+  "instruction_chars": 1126,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyccel__pyccel-2512": {
+  "instruction_chars": 1760,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pycqa__isort-2491": {
+  "instruction_chars": 832,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydap__pydap-624": {
+  "instruction_chars": 1559,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydata__sparse-870": {
+  "instruction_chars": 3415,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydata__xarray-10035": {
+  "instruction_chars": 3047,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydata__xarray-10723": {
+  "instruction_chars": 6512,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydata__xarray-10838": {
+  "instruction_chars": 4094,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydata__xarray-10863": {
+  "instruction_chars": 6305,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydata__xarray-9974": {
+  "instruction_chars": 4237,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydicom__pydicom-2251": {
+  "instruction_chars": 3097,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pydy__pydy-525": {
+  "instruction_chars": 1031,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyfar__pyrato-113": {
+  "instruction_chars": 4025,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyinfra-dev__pyinfra-1630": {
+  "instruction_chars": 2567,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyinfra-dev__pyinfra-1665": {
+  "instruction_chars": 5138,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyinfra-dev__pyinfra-1679_interface": {
+  "instruction_chars": 2958,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyjanitor-devs__pyjanitor-1593": {
+  "instruction_chars": 308,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pymc-devs__pymc-7658": {
+  "instruction_chars": 6657,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pymc-devs__pymc-7809": {
+  "instruction_chars": 2541,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pymc-devs__pymc-7858": {
+  "instruction_chars": 522,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pymc-devs__pytensor-1668": {
+  "instruction_chars": 988,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pymc-devs__pytensor-1701": {
+  "instruction_chars": 5479,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__auditwheel-568": {
+  "instruction_chars": 3118,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__build-1027": {
+  "instruction_chars": 2463,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__twine-1225": {
+  "instruction_chars": 1855,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__twine-1309": {
+  "instruction_chars": 3980,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__virtualenv-2821": {
+  "instruction_chars": 3002,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__virtualenv-2921": {
+  "instruction_chars": 28736,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__virtualenv-2940": {
+  "instruction_chars": 3626,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypa__virtualenv-3015": {
+  "instruction_chars": 1327,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypest__pyemu-588": {
+  "instruction_chars": 1136,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pypsa__pypsa-1653": {
+  "instruction_chars": 809,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pytest-dev__pyfakefs-1269": {
+  "instruction_chars": 1873,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pytest-dev__pyfakefs-1286": {
+  "instruction_chars": 1725,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-babel__babel-1163": {
+  "instruction_chars": 664,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-babel__babel-1179": {
+  "instruction_chars": 645,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-control__python-control-1138": {
+  "instruction_chars": 837,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-markdown__markdown-1587": {
+  "instruction_chars": 1892,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-pillow__Pillow-8852": {
+  "instruction_chars": 3474,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-pillow__Pillow-8938": {
+  "instruction_chars": 1221,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-pillow__Pillow-9023": {
+  "instruction_chars": 3282,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-scim__scim2-models-120": {
+  "instruction_chars": 326,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-scim__scim2-models-126": {
+  "instruction_chars": 828,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-scim__scim2-models-139_interface": {
+  "instruction_chars": 2471,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-scim__scim2-models-90": {
+  "instruction_chars": 749,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-trio__trio-3280": {
+  "instruction_chars": 985,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-trio__trio-3334": {
+  "instruction_chars": 348,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-wheel-build__fromager-1106": {
+  "instruction_chars": 1218,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-wheel-build__fromager-1124": {
+  "instruction_chars": 1213,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-wheel-build__fromager-626": {
+  "instruction_chars": 866,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "python-wheel-build__fromager-653": {
+  "instruction_chars": 313,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pytorch__ignite-3532_interface": {
+  "instruction_chars": 1270,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pytransitions__transitions-694": {
+  "instruction_chars": 4155,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyvista__pyvista-7258": {
+  "instruction_chars": 1456,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "pyvista__pyvista-7455": {
+  "instruction_chars": 2087,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "qBraid__pyqasm-120": {
+  "instruction_chars": 4293,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "qBraid__pyqasm-168": {
+  "instruction_chars": 826,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "quantumlib__ReCirq-410": {
+  "instruction_chars": 780,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "qutech__qupulse-900": {
+  "instruction_chars": 190,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "radiasoft__pykern-578": {
+  "instruction_chars": 76,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "raullenchai__rapid-mlx-227": {
+  "instruction_chars": 1616,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "raullenchai__rapid-mlx-228": {
+  "instruction_chars": 778,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "raullenchai__rapid-mlx-289": {
+  "instruction_chars": 15701,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "raullenchai__rapid-mlx-341_interface": {
+  "instruction_chars": 965,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "rayokota__jsonata-python-14": {
+  "instruction_chars": 5536,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "reagento__dishka-512": {
+  "instruction_chars": 1513,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "reata__sqllineage-723": {
+  "instruction_chars": 1896,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "reata__sqllineage-743": {
+  "instruction_chars": 3018,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "reframe-hpc__reframe-3449": {
+  "instruction_chars": 216,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "reframe-hpc__reframe-3553": {
+  "instruction_chars": 524,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "reframe-hpc__reframe-3660_interface": {
+  "instruction_chars": 399,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "researchobject__ro-crate-py-248": {
+  "instruction_chars": 1367,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "rollbar__pyrollbar-468": {
+  "instruction_chars": 234,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "run-llama__llama_index-20748_interface": {
+  "instruction_chars": 1211,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "rwth-i6__returnn-1764": {
+  "instruction_chars": 2009,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ryanhiebert__django-cmd-19": {
+  "instruction_chars": 655,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-2985": {
+  "instruction_chars": 2279,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3195": {
+  "instruction_chars": 6490,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3270": {
+  "instruction_chars": 4092,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3291": {
+  "instruction_chars": 5072,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3334": {
+  "instruction_chars": 4167,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3388": {
+  "instruction_chars": 4510,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3405": {
+  "instruction_chars": 1361,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3778": {
+  "instruction_chars": 1965,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-3933": {
+  "instruction_chars": 2726,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "schemathesis__schemathesis-4087": {
+  "instruction_chars": 1739,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scientific-python__docstub-123": {
+  "instruction_chars": 275,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scikit-hep__cabinetry-506": {
+  "instruction_chars": 720,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scikit-learn__scikit-learn-33168": {
+  "instruction_chars": 1972,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scikit-learn__scikit-learn-33565": {
+  "instruction_chars": 11054,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scikit-rf__scikit-rf-1256": {
+  "instruction_chars": 672,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scikit-rf__scikit-rf-1336": {
+  "instruction_chars": 1796,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipp__plopp-422": {
+  "instruction_chars": 2521,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipp__plopp-428": {
+  "instruction_chars": 989,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipp__plopp-435": {
+  "instruction_chars": 697,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipp__plopp-437": {
+  "instruction_chars": 247,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipp__plopp-445": {
+  "instruction_chars": 384,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipp__plopp-459": {
+  "instruction_chars": 335,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipp__plopp-513": {
+  "instruction_chars": 781,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipy__scipy-24282": {
+  "instruction_chars": 4535,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scipy__scipy-24454": {
+  "instruction_chars": 12957,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scitokens__scitokens-202": {
+  "instruction_chars": 188,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sciunto-org__python-bibtexparser-515": {
+  "instruction_chars": 3467,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scott-huberty__eyelinkio-22": {
+  "instruction_chars": 945,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scrapy__scrapy-6671": {
+  "instruction_chars": 712,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scrapy__scrapy-7255": {
+  "instruction_chars": 1188,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scrapy__scrapy-7351_interface": {
+  "instruction_chars": 1125,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "scverse__spatialdata-822": {
+  "instruction_chars": 10780,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sdv-dev__SDMetrics-723": {
+  "instruction_chars": 1422,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sdv-dev__SDMetrics-749": {
+  "instruction_chars": 905,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sdv-dev__SDV-2706": {
+  "instruction_chars": 665,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sdv-dev__SDV-2709": {
+  "instruction_chars": 812,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "serge-sans-paille__beniget-121": {
+  "instruction_chars": 666,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sigma67__ytmusicapi-909_interface": {
+  "instruction_chars": 2483,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sigstore__sigstore-python-1652": {
+  "instruction_chars": 899,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "simonw__files-to-prompt-44": {
+  "instruction_chars": 393,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sissbruecker__linkding-1291": {
+  "instruction_chars": 688,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "skrub-data__skrub-1899": {
+  "instruction_chars": 17012,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sktime__skpro-574": {
+  "instruction_chars": 458,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sktime__sktime-8723": {
+  "instruction_chars": 3329,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sktime__sktime-8921": {
+  "instruction_chars": 2009,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sktime__sktime-8937": {
+  "instruction_chars": 652,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 2,
+   "memory": "16G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "skypilot-org__skypilot-8908": {
+  "instruction_chars": 1445,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sloria__sphinx-issues-175": {
+  "instruction_chars": 289,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "smarr__ReBench-278": {
+  "instruction_chars": 272,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sopel-irc__sopel-2653": {
+  "instruction_chars": 646,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "spacetelescope__jwst-9967": {
+  "instruction_chars": 1568,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "spack__spack-51723": {
+  "instruction_chars": 2723,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "spack__spack-52244": {
+  "instruction_chars": 1541,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "spdx__tools-python-855": {
+  "instruction_chars": 885,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sphinx-doc__sphinx-13261": {
+  "instruction_chars": 1569,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sphinx-doc__sphinx-13318": {
+  "instruction_chars": 1097,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sphinx-doc__sphinx-13382": {
+  "instruction_chars": 1449,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "spulec__freezegun-582": {
+  "instruction_chars": 1459,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sqlfluff__sqlfluff-7615": {
+  "instruction_chars": 1624,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sqlfluff__sqlfluff-7617": {
+  "instruction_chars": 3329,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sqlfluff__sqlfluff-7622": {
+  "instruction_chars": 2116,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stan-dev__cmdstanpy-801": {
+  "instruction_chars": 494,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stanfordnlp__dspy-8607": {
+  "instruction_chars": 1612,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stanfordnlp__dspy-8890": {
+  "instruction_chars": 4222,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stanfordnlp__dspy-9478_interface": {
+  "instruction_chars": 1664,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "statsmodels__statsmodels-9468": {
+  "instruction_chars": 3060,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stefmolin__data-morph-265": {
+  "instruction_chars": 179,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stellarmesh__stellarmesh-51": {
+  "instruction_chars": 820,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stfc__PSyclone-2983": {
+  "instruction_chars": 497,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stfc__PSyclone-2999": {
+  "instruction_chars": 280,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stfc__PSyclone-3000": {
+  "instruction_chars": 257,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stfc__PSyclone-3053": {
+  "instruction_chars": 217,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stfc__PSyclone-3093": {
+  "instruction_chars": 546,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "strands-agents__sdk-python-1719": {
+  "instruction_chars": 4988,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "strands-agents__sdk-python-1734": {
+  "instruction_chars": 4344,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "strands-agents__sdk-python-994": {
+  "instruction_chars": 2159,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stravalib__stravalib-709_interface": {
+  "instruction_chars": 1636,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "streamlink__streamlink-6420": {
+  "instruction_chars": 2940,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "streamlink__streamlink-6439": {
+  "instruction_chars": 2883,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "streamlink__streamlink-6455": {
+  "instruction_chars": 1703,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "stuartmaxwell__djpress-117": {
+  "instruction_chars": 181,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sunpy__sunpy-8316": {
+  "instruction_chars": 657,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sunpy__sunpy-8548_interface": {
+  "instruction_chars": 1027,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27462": {
+  "instruction_chars": 520,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27489": {
+  "instruction_chars": 318,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27510": {
+  "instruction_chars": 762,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27512": {
+  "instruction_chars": 471,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27524": {
+  "instruction_chars": 389,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27559": {
+  "instruction_chars": 405,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27593": {
+  "instruction_chars": 390,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27650": {
+  "instruction_chars": 1962,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27685": {
+  "instruction_chars": 1666,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27708": {
+  "instruction_chars": 605,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27741": {
+  "instruction_chars": 656,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27809": {
+  "instruction_chars": 1031,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-27904": {
+  "instruction_chars": 302,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28075": {
+  "instruction_chars": 505,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28122": {
+  "instruction_chars": 465,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28137": {
+  "instruction_chars": 388,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28183": {
+  "instruction_chars": 566,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28207": {
+  "instruction_chars": 1850,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28382": {
+  "instruction_chars": 144,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28454": {
+  "instruction_chars": 236,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28467": {
+  "instruction_chars": 2672,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28564": {
+  "instruction_chars": 1208,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28570": {
+  "instruction_chars": 1042,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28639": {
+  "instruction_chars": 1276,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28660": {
+  "instruction_chars": 1955,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28714": {
+  "instruction_chars": 469,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28738": {
+  "instruction_chars": 549,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "sympy__sympy-28790": {
+  "instruction_chars": 420,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tefra__xsdata-1126": {
+  "instruction_chars": 2584,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tefra__xsdata-1132": {
+  "instruction_chars": 1744,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "terrapower__armi-2068": {
+  "instruction_chars": 1017,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "terrapower__armi-2245": {
+  "instruction_chars": 227,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "terrapower__armi-2285": {
+  "instruction_chars": 1597,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tianocore__edk2-pytool-library-698": {
+  "instruction_chars": 1503,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tlsfuzzer__python-ecdsa-358": {
+  "instruction_chars": 2346,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4563": {
+  "instruction_chars": 667,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4569": {
+  "instruction_chars": 3750,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4618": {
+  "instruction_chars": 1481,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4643": {
+  "instruction_chars": 1230,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4661": {
+  "instruction_chars": 3276,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4683": {
+  "instruction_chars": 1420,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4696": {
+  "instruction_chars": 894,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4935": {
+  "instruction_chars": 522,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4941": {
+  "instruction_chars": 1476,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-4987": {
+  "instruction_chars": 730,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5015": {
+  "instruction_chars": 1569,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5037": {
+  "instruction_chars": 643,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5075": {
+  "instruction_chars": 3595,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5189": {
+  "instruction_chars": 503,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5233": {
+  "instruction_chars": 668,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5253": {
+  "instruction_chars": 2987,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5256": {
+  "instruction_chars": 455,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5352": {
+  "instruction_chars": 1858,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5359": {
+  "instruction_chars": 506,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5431": {
+  "instruction_chars": 612,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5438": {
+  "instruction_chars": 591,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-5566": {
+  "instruction_chars": 455,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6067": {
+  "instruction_chars": 493,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6174": {
+  "instruction_chars": 1855,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6314": {
+  "instruction_chars": 443,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6346": {
+  "instruction_chars": 2021,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6374": {
+  "instruction_chars": 552,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6383": {
+  "instruction_chars": 675,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6385": {
+  "instruction_chars": 779,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6389": {
+  "instruction_chars": 705,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6409": {
+  "instruction_chars": 1195,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6413": {
+  "instruction_chars": 1026,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6556": {
+  "instruction_chars": 1550,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6563": {
+  "instruction_chars": 270,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6573": {
+  "instruction_chars": 961,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6610": {
+  "instruction_chars": 875,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6632": {
+  "instruction_chars": 2548,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-6991": {
+  "instruction_chars": 4798,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-7187": {
+  "instruction_chars": 904,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-7457": {
+  "instruction_chars": 1733,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tobymao__sqlglot-7479": {
+  "instruction_chars": 1591,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__sphinx-autodoc-typehints-606": {
+  "instruction_chars": 2679,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__sphinx-autodoc-typehints-607": {
+  "instruction_chars": 1796,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__tox-3666": {
+  "instruction_chars": 17125,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__tox-3683": {
+  "instruction_chars": 1664,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__tox-3759": {
+  "instruction_chars": 1093,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__tox-3810": {
+  "instruction_chars": 837,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__tox-3846": {
+  "instruction_chars": 1999,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__tox-3904": {
+  "instruction_chars": 47930,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tox-dev__tox-3931": {
+  "instruction_chars": 1291,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "travisghansen__hass-opnsense-433": {
+  "instruction_chars": 852,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "trinodb__trino-python-client-564": {
+  "instruction_chars": 4422,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "tskit-dev__tskit-3274": {
+  "instruction_chars": 378,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "twisted__towncrier-687": {
+  "instruction_chars": 331,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ua-parser__uap-python-255": {
+  "instruction_chars": 1058,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ucfopen__canvasapi-716": {
+  "instruction_chars": 1042,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ultrabug__py3status-2286": {
+  "instruction_chars": 322,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "ultraplot__ultraplot-696": {
+  "instruction_chars": 1313,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "unionai-oss__pandera-1898": {
+  "instruction_chars": 1751,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "unit8co__darts-2811": {
+  "instruction_chars": 20312,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "unit8co__darts-2985": {
+  "instruction_chars": 1723,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "unit8co__darts-3065": {
+  "instruction_chars": 4267,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "usnistgov__mass-330": {
+  "instruction_chars": 508,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "valohai__valohai-cli-321": {
+  "instruction_chars": 275,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vitalik__django-ninja-1427": {
+  "instruction_chars": 273,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vndee__llm-sandbox-101": {
+  "instruction_chars": 778,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vprusso__toqito-1298": {
+  "instruction_chars": 683,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vprusso__toqito-1484_interface": {
+  "instruction_chars": 2681,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vprusso__toqito-1538": {
+  "instruction_chars": 1973,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vyperlang__vyper-4462": {
+  "instruction_chars": 943,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vyperlang__vyper-4677": {
+  "instruction_chars": 1281,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "vyperlang__vyper-4801": {
+  "instruction_chars": 2470,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "wemake-services__wemake-python-styleguide-3382": {
+  "instruction_chars": 1379,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "wireservice__csvkit-1274": {
+  "instruction_chars": 571,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "youssofal__mtplx-21": {
+  "instruction_chars": 4579,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "yt-dlp__yt-dlp-13403": {
+  "instruction_chars": 2154,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "yt-project__unyt-560": {
+  "instruction_chars": 1831,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "yt-project__unyt-593": {
+  "instruction_chars": 1695,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "yt-project__unyt-628": {
+  "instruction_chars": 275,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "yukinarit__pyserde-657": {
+  "instruction_chars": 609,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "yukinarit__pyserde-682": {
+  "instruction_chars": 2620,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__VirtualiZarr-395": {
+  "instruction_chars": 1463,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__VirtualiZarr-410": {
+  "instruction_chars": 1116,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__virtualizarr-979": {
+  "instruction_chars": 1623,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2629": {
+  "instruction_chars": 1075,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2638": {
+  "instruction_chars": 2493,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2655": {
+  "instruction_chars": 2353,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2661": {
+  "instruction_chars": 2289,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2668": {
+  "instruction_chars": 2391,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2679": {
+  "instruction_chars": 1123,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2709": {
+  "instruction_chars": 945,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2758": {
+  "instruction_chars": 1462,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2817": {
+  "instruction_chars": 3092,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2851": {
+  "instruction_chars": 1702,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-2996": {
+  "instruction_chars": 1339,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zarr-developers__zarr-python-3015": {
+  "instruction_chars": 4440,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zauberzeug__nicegui-5858": {
+  "instruction_chars": 2601,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zauberzeug__nicegui-5914": {
+  "instruction_chars": 3386,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zopefoundation__Zope-1243": {
+  "instruction_chars": 2014,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zopefoundation__persistent-220": {
+  "instruction_chars": 1649,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zwicker-group__py-pde-683": {
+  "instruction_chars": 3040,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zwicker-group__py-pde-712": {
+  "instruction_chars": 413,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ },
+ "zwicker-group__py-pde-733": {
+  "instruction_chars": 337,
+  "environment": {
+   "build_timeout_sec": 1800.0,
+   "cpus": 1,
+   "memory": "8G",
+   "storage": "16G"
+  },
+  "agent_timeout": 3000
+ }
+}

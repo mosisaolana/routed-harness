@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Run any configuration through Harbor on a list of tasks.
+#
+#   scripts/run_config.sh <A|B|D|E|F> <task-list-file> [samples] [label]
+#
+#   A  Pi pinned to the strongest pool model (mistral/mistral-medium-latest), default effort
+#   B  Pi pinned to the cheapest pool model (google/gemini-3.5-flash-lite)
+#   C  not run: pi-jev-router needs Jev, which is not reachable without credits (KNOWN_GAPS.md)
+#   D  Pi with the routing plugin, engine 1 (rules)
+#   E  Pi with the routing plugin, engine 2 (score)
+#   F  A's model in Harbor's mini-swe-agent (harness comparison)
+#
+# The task list has one task per line ("swe-rebench/<name>"); lines starting with # are skipped.
+# samples = trials per task (Harbor -k). label goes into the job name.
+# Env: DATASET (default swe-rebench/swe-rebench-leaderboard), N_CONCURRENT (default 1),
+#      KEYS_FILE (default ~/.trp2_keys).
+# Keys are read from the shell, never written to the command line or the job config.
+set -euo pipefail
+
+CFG=${1:?config A|B|D|E|F}
+LIST=${2:?task list file}
+K=${3:-1}
+LABEL=${4:-tuning}
+REPO=$(cd "$(dirname "$0")/.." && pwd)
+DATASET=${DATASET:-swe-rebench/swe-rebench-leaderboard}
+N=${N_CONCURRENT:-1}
+STRONG=mistral/mistral-medium-latest
+CHEAP=google/gemini-3.5-flash-lite
+PI_VERSION=1.8.0
+
+# shellcheck disable=SC1090
+source "${KEYS_FILE:-$HOME/.trp2_keys}"
+[ -s "$REPO/plugin/dist/router.js" ] || { echo "plugin/dist/router.js missing: build the plugin first (README)"; exit 1; }
+
+INCLUDES=()
+while IFS= read -r line; do
+  line=${line%%#*}; line=$(echo "$line" | xargs)
+  [ -z "$line" ] && continue
+  INCLUDES+=(-i "*${line#swe-rebench/}")   # glob: matches the name with or without the swe-rebench/ prefix
+done < "$LIST"
+[ ${#INCLUDES[@]} -gt 0 ] || { echo "no tasks in $LIST"; exit 1; }
+
+ROUTED=(-a harbor_agent.routed_pi:RoutedPi --ak "version=$PI_VERSION")
+case "$CFG" in
+  A) AGENT=("${ROUTED[@]}" -m "$STRONG" --api-key-name MISTRAL_API_KEY --ak routing=off) ;;
+  B) AGENT=("${ROUTED[@]}" -m "$CHEAP" --api-key-name GEMINI_API_KEY --ak routing=off) ;;
+  D) AGENT=("${ROUTED[@]}" -m "$CHEAP" --api-key-name GEMINI_API_KEY --ak routing=on --ak engine=rules --ak extra_key_names=MISTRAL_API_KEY) ;;
+  E) AGENT=("${ROUTED[@]}" -m "$CHEAP" --api-key-name GEMINI_API_KEY --ak routing=on --ak engine=score --ak extra_key_names=MISTRAL_API_KEY) ;;
+  F) AGENT=(-a mini-swe-agent -m "$STRONG" --api-key-name MISTRAL_API_KEY) ;;
+  *) echo "unknown configuration $CFG (A, B, D, E or F)"; exit 1 ;;
+esac
+
+JOB="${CFG}-${LABEL}-$(date -u +%Y%m%d-%H%M)"
+mkdir -p "$REPO/jobs"
+echo "job $JOB: config $CFG, $((${#INCLUDES[@]} / 2)) tasks x $K samples, dataset $DATASET"
+cd "$REPO"
+PYTHONPATH="$REPO" harbor run "${AGENT[@]}" \
+  -d "$DATASET" "${INCLUDES[@]}" -k "$K" -n "$N" \
+  --agent-setup-timeout-multiplier 3 --no-delete \
+  --job-name "$JOB" 2>&1 | tee "$REPO/jobs/$JOB.log"
+echo "done: collect with  python3 scripts/collect_job.py jobs/$JOB --config $CFG"

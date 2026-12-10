@@ -61,7 +61,7 @@ python3 scripts/collect_job.py jobs/<job> --config <label>
 `scripts/collect_job.py`:
 - checks the job folder for key values first, and stops if it finds one;
 - sorts each trial into pass, fail, provider_error (the run ended on a provider error, so it is excluded from pass rates) or harness_error;
-- writes `runs/<config>/<job>/summary.csv` and `traces/<config>/<task>.jsonl`, with the task outcome joined into every decision record.
+- writes `runs/<config>/<job>/summary.csv` and `traces/<config>/<job>/<task>.jsonl`, with the task outcome joined into every decision record.
 
 ## Replaying a policy change
 

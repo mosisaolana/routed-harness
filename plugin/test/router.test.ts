@@ -38,7 +38,7 @@ const baseInput = (over: Partial<DecideInput>): DecideInput => ({
 });
 
 test("policy file passes its own checks and has two usable tiers", () => {
-  assert.equal(policy.version, "0.3");
+  assert.equal(policy.version, "0.4");
   assert.equal(snapUp(policy, "mid"), "strong"); // mid is empty in the test pool
   assert.equal(moveTier(policy, "cheap", 1), "strong");
   assert.equal(moveTier(policy, "strong", -1), "cheap");

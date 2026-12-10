@@ -1,6 +1,6 @@
 # Policy
 
-Version: 0.3 (draft, Thu 10 Dec 2026)
+Version: 0.4 (draft, Thu 10 Dec 2026)
 File that the plugin reads: `policy/policy.yaml`
 Written for a non-engineer at Copperline. If this page and the file disagree, the file is what runs, and that is a bug to report.
 
@@ -10,7 +10,7 @@ The router has two parts. An **engine** suggests a model tier, with a confidence
 
 ## Tiers
 
-Models are grouped into three tiers: **cheap**, **mid** and **strong**. In v0.2 the test pool is gemini-3.5-flash-lite (cheap) and gemini-3.5-flash (strong); mid is empty. This is a test pool only: the final pool needs a second provider. [open]
+Models are grouped into three tiers: **cheap**, **mid** and **strong**. In v0.4 the pool is gemini-3.5-flash-lite from Google (cheap) and mistral-medium-latest from Mistral (strong); mid is empty. The strong model costs 5 times the cheap one per input token and 3 times per output token (Pi's catalog prices). Configuration A, the baseline every result is compared with, is mistral-medium-latest pinned. The pool was chosen to fit free tiers: Mistral's free plan allows large requests, while Gemini's free limit on its larger Flash model is 5 requests a minute.
 
 When a tier is empty, a step moves to the next tier that has a model.
 
@@ -28,7 +28,7 @@ When a tier is empty, a step moves to the next tier that has a model.
 | 8 | Cheap moments | A switch is allowed without the saving test when the cache is already cold: after an idle gap longer than the cache lifetime, after a compaction, or at the start of a sub-task | The cache is lost anyway, so switching costs nothing extra |
 | 9 | Provider errors | A provider error (such as a 503 "high demand") is **not** a sign that the task is hard. It is logged separately and never causes a step up. A retry stays on the model that failed | We saw outages end runs on Monday. Treating them as difficulty would raise cost for no gain |
 | 10 | Failed switch | If the call right after a switch fails, go back to the previous model, log the failure, and do not switch again for 3 calls | On 8 Dec a switch from gemini-3.5-flash-lite to gemini-3.5-flash failed with a 400 error (see `tests/midrun/MIDRUN_FINDING.md`) |
-| 11 | Thought signatures | When the router switches between two Gemini models in the middle of a task, Pi removes the "thought signature" from the earlier tool calls, and Gemini then refuses the next request. With the **bridge** on (the default), the router fills each missing signature with the placeholder Google documents for this case, so the switch can go ahead. Each use is counted in the decision record. With the bridge off, the **guard** holds such a switch | Seen twice: 8 Dec in the mid-run test, and 10 Dec in the first Harbor run, where a step up at call 7 ended the task with this error. Google warns the placeholder can lower model quality, so whether it costs pass rate is measured, not assumed |
+| 11 | Thought signatures | When the router switches between two Gemini models in the middle of a task, Pi removes the "thought signature" from the earlier tool calls, and Gemini then refuses the next request. With the bridge off (the default since v0.4), the **guard** holds a mid-task switch onto a Gemini model from another model, until a safe point (a new task, a sub-task, after a compaction or an idle gap). Leaving Gemini mid-task, for example to Mistral, is allowed. The **bridge**, an option, would instead fill each missing signature with the placeholder Google documents for this case; it is off because it changes the outgoing request | Seen twice: 8 Dec in the mid-run test, and 10 Dec in the first Harbor run, where a step up at call 7 ended the task with this error. Google warns the placeholder can lower model quality, so whether it costs pass rate is measured, not assumed |
 | 12 | Off-switch | `/route off` (or `ROUTER_OFF=1` for non-interactive runs) returns Pi to a single pinned model: `baseline_model` | Engineers must be able to stop it |
 
 ## What the engine can and cannot do
@@ -46,6 +46,7 @@ Every change gets a new version number and a line here saying what changed and w
 | Version | Date | Change | Evidence |
 |---|---|---|---|
 | 0.1 | 8 Dec | First draft, rules 1–11 | Design only |
+| 0.4 | 10 Dec | Pool: gemini-3.5-flash-lite (cheap) and mistral-medium-latest (strong, configuration A); baseline_model mistral-medium-latest; signature bridge off by default | Free tiers only: Gemini Flash is limited to 5 requests a minute on the free tier (AI Studio, 10 Dec); the bridge rewrites the outgoing request outside sub-tasks |
 | 0.3 | 10 Dec | Rule 11 rewritten: guard now tests for tool calls written by another model (the real cause, read in Pi's Google provider); signature bridge added and on by default | Harbor smoke run `jobs/smoke-routed-pyjwt`, call 7: HTTP 400 missing thought_signature after a step up; the v0.2 guard did not fire |
 | 0.2 | 9 Dec | Test pool filled (one provider); `baseline_model`, `start_tier`, `same_file_edit_limit`, `cache_lifetime_seconds_default`; rule 7 limited to step downs; rule 11 signature guard added; floors also read from the task text; off-switch env var | 8 Dec mid-run finding; plugin unit and mock tests. No tuning-set runs yet |
 

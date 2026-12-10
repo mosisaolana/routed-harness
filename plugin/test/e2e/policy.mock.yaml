@@ -1,12 +1,12 @@
-# Routing policy, version 0.3 (draft, 10 Dec 2026)
+# Routing policy, version 0.4 (draft, 10 Dec 2026)
 # Plain-language explanation of every rule: POLICY.md
 # The plugin (plugin/router.ts) reads this file at start-up. A file it cannot
 # read or that fails a check stops routing and pins the baseline model.
-version: "0.3"
+version: "0.4"
 
 # Tiers, cheapest first. Every model named here must also be in allowed_models.
-# TEST POOL ONLY (one provider). The brief needs 2+ providers with the
-# priciest model at least 3x the cheapest; the second provider is still open.
+# Pool (chosen 10 Dec for free tiers only): two providers; the strongest model
+# costs 5x the cheapest per input token and 3x per output token (Pi catalog prices).
 tiers:
   cheap: ["mock/cheap"]
   mid: []
@@ -20,8 +20,8 @@ allowed_models:
   - model: "mock/strong"
     thinking: "off"
 
-# Configuration A: the single pinned model used for the receipt's
-# "cost if pinned" estimate and by the off-switch.
+# Configuration A: the strongest model in the pool, pinned. Used for the receipt's
+# "cost if pinned to A" estimate and by the off-switch.
 baseline_model: "mock/strong"
 
 # Tier used for the first call of a task.
@@ -82,10 +82,11 @@ after_failed_switch:
 #     ("skip_thought_signature_validator") for the missing signatures, so the
 #     switch can happen. Google warns this can lower model quality; every use is
 #     counted in the decision record (signature_bridge_added).
-# With the bridge off and a Google-only pool, no switch can happen after the
-# first tool call of a task, so routing would do nothing in a Harbor run.
+# With the bridge off, a mid-task switch ONTO a Gemini model from another model
+# is held; leaving Gemini mid-task (to Mistral) is allowed, because Mistral needs
+# no signatures and Pi rewrites tool-call ids to Mistral's format.
 signature_guard: true
-signature_bridge: true
+signature_bridge: false   # off: the bridge rewrites the request outside sub-tasks (context-integrity rule)
 
 off_switch:
   command: "/route off"
