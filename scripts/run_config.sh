@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Run any configuration through Harbor on a list of tasks.
 #
-#   scripts/run_config.sh <A|B|D|E|F> <task-list-file> [samples] [label]
+#   scripts/run_config.sh <O|A|B|D|E|F> <task-list-file> [samples] [label]
 #
+#   O  Harbor's oracle agent (reference solution, no model): builds and caches each task's
+#      image and checks the task passes in this environment. Run once per task list first.
 #   A  Pi pinned to the strongest pool model (mistral/mistral-medium-latest), default effort
 #   B  Pi pinned to the cheapest pool model (google/gemini-3.5-flash-lite)
 #   C  not run: pi-jev-router needs Jev, which is not reachable without credits (KNOWN_GAPS.md)
@@ -17,7 +19,7 @@
 # Keys are read from the shell, never written to the command line or the job config.
 set -euo pipefail
 
-CFG=${1:?config A|B|D|E|F}
+CFG=${1:?config O|A|B|D|E|F}
 LIST=${2:?task list file}
 K=${3:-1}
 LABEL=${4:-tuning}
@@ -29,7 +31,7 @@ CHEAP=google/gemini-3.5-flash-lite
 PI_VERSION=1.8.0
 
 # shellcheck disable=SC1090
-source "${KEYS_FILE:-$HOME/.trp2_keys}"
+[ "$CFG" = O ] || source "${KEYS_FILE:-$HOME/.trp2_keys}"
 [ -s "$REPO/plugin/dist/router.js" ] || { echo "plugin/dist/router.js missing: build the plugin first (README)"; exit 1; }
 
 INCLUDES=()
@@ -42,12 +44,13 @@ done < "$LIST"
 
 ROUTED=(-a harbor_agent.routed_pi:RoutedPi --ak "version=$PI_VERSION")
 case "$CFG" in
+  O) AGENT=(-a oracle) ;;
   A) AGENT=("${ROUTED[@]}" -m "$STRONG" --api-key-name MISTRAL_API_KEY --ak routing=off) ;;
   B) AGENT=("${ROUTED[@]}" -m "$CHEAP" --api-key-name GEMINI_API_KEY --ak routing=off) ;;
   D) AGENT=("${ROUTED[@]}" -m "$CHEAP" --api-key-name GEMINI_API_KEY --ak routing=on --ak engine=rules --ak extra_key_names=MISTRAL_API_KEY) ;;
   E) AGENT=("${ROUTED[@]}" -m "$CHEAP" --api-key-name GEMINI_API_KEY --ak routing=on --ak engine=score --ak extra_key_names=MISTRAL_API_KEY) ;;
   F) AGENT=(-a mini-swe-agent -m "$STRONG" --api-key-name MISTRAL_API_KEY) ;;
-  *) echo "unknown configuration $CFG (A, B, D, E or F)"; exit 1 ;;
+  *) echo "unknown configuration $CFG (O, A, B, D, E or F)"; exit 1 ;;
 esac
 
 JOB="${CFG}-${LABEL}-$(date -u +%Y%m%d-%H%M)"
@@ -56,6 +59,6 @@ echo "job $JOB: config $CFG, $((${#INCLUDES[@]} / 2)) tasks x $K samples, datase
 cd "$REPO"
 PYTHONPATH="$REPO" harbor run "${AGENT[@]}" \
   -d "$DATASET" "${INCLUDES[@]}" -k "$K" -n "$N" \
-  --agent-setup-timeout-multiplier 3 --no-delete \
+  --agent-setup-timeout-multiplier 3 --environment-build-timeout-multiplier 3 --no-delete \
   --job-name "$JOB" 2>&1 | tee "$REPO/jobs/$JOB.log"
 echo "done: collect with  python3 scripts/collect_job.py jobs/$JOB --config $CFG"
