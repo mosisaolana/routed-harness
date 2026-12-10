@@ -5,7 +5,7 @@ For every trial in jobs/<job>/:
   - classify the outcome: pass, fail, provider_error (the run ended on a
     provider error, so it says nothing about the model), or harness_error
     (Harbor raised an exception, e.g. a setup timeout);
-  - copy the plugin's decision records to traces/<config>/<task>.jsonl, adding
+  - copy the plugin's decision records to traces/<config>/<job>/<task>.jsonl, adding
     the task outcome to every record and a final task_outcome record;
   - write runs/<config>/<job>/summary.csv and summary.json (one row per trial).
 
@@ -162,7 +162,8 @@ def main() -> int:
         }
         rows.append(row)
         if not a.dry_run and recs:
-            out = a.repo / "traces" / a.config / f"{task.replace('/', '__')}.jsonl"
+            # one folder per job, so two jobs on the same task never overwrite each other
+            out = a.repo / "traces" / a.config / a.job_dir.name / f"{task.replace('/', '__')}.jsonl"
             out.parent.mkdir(parents=True, exist_ok=True)
             with out.open("w") as fh:
                 for r in recs:
@@ -193,7 +194,7 @@ def main() -> int:
         dst = rd / "trials" / rf.parent.name
         dst.mkdir(parents=True, exist_ok=True)
         (dst / "result.json").write_text(rf.read_text())
-    print(f"wrote {rd}/summary.csv, summary.json, trials/*/result.json and traces/{a.config}/")
+    print(f"wrote {rd}/summary.csv, summary.json, trials/*/result.json and traces/{a.config}/{a.job_dir.name}/")
     return 0
 
 
