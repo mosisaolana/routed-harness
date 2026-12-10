@@ -1,0 +1,17 @@
+{
+  "name": "routed-harness-router",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "description": "Policy-driven model router for Pi 1.8.0",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

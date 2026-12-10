@@ -1,0 +1,15 @@
+{
+  "version": "0.1-handset",
+  "note": "Hand-set starting weights, not fitted. Replace with weights fitted on the tuning set only, and bump the version.",
+  "bias": -2.2,
+  "weights": {
+    "failed_command": 0.6,
+    "failing_tests": 1.0,
+    "same_file_edited_repeatedly": 0.8,
+    "no_progress_turn": 0.7,
+    "progress_streak": -0.5,
+    "log_turns": 0.25,
+    "log_prompt_chars": 0.05
+  },
+  "thresholds": { "mid": 0.45, "strong": 0.65 }
+}

@@ -1,0 +1,34 @@
+{
+  "config": "smoke",
+  "job": "smoke-routed-pyjwt",
+  "counts": {
+    "pass": 0,
+    "fail": 0,
+    "provider_error": 1,
+    "harness_error": 0
+  },
+  "trials": [
+    {
+      "task": "swe-rebench/jpadilla__pyjwt-1040",
+      "classification": "provider_error",
+      "reward": 0.0,
+      "why": "run ended on model API error (check): {\"error\":{\"message\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Function call is missing a thought_signature in functionCall parts. This is requi",
+      "cost_usd_receipt": 0.01451417,
+      "cost_usd_harbor": 0.01451417,
+      "pinned_cost_usd_estimate": 0.07187085,
+      "calls": 7,
+      "switches": 0,
+      "provider_errors": 1,
+      "cache_hit_rate": 0.6855959993441548,
+      "input_tokens": 121980,
+      "cache_tokens": 83629,
+      "output_tokens": 200,
+      "call_latency_median_s": 8.669,
+      "call_latency_p90_s": 10.39,
+      "agent_seconds": 82.443747,
+      "model_mix": "{\"google/gemini-3.5-flash-lite\": {\"calls\": 7, \"cost_usd\": 0.01451417, \"input\": 38351, \"cache_read\": 83629, \"output\": 200}}",
+      "decision_records": 8,
+      "trial": "jpadilla__pyjwt-1040__yHPmzKW"
+    }
+  ]
+}

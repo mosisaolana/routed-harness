@@ -1,0 +1,92 @@
+# Routing policy, version 0.3 (draft, 10 Dec 2026)
+# Plain-language explanation of every rule: POLICY.md
+# The plugin (plugin/router.ts) reads this file at start-up. A file it cannot
+# read or that fails a check stops routing and pins the baseline model.
+version: "0.3"
+
+# Tiers, cheapest first. Every model named here must also be in allowed_models.
+# TEST POOL ONLY (one provider). The brief needs 2+ providers with the
+# priciest model at least 3x the cheapest; the second provider is still open.
+tiers:
+  cheap: ["mock/cheap"]
+  mid: []
+  strong: ["mock/strong"]
+
+# One entry per model. Prices are NOT written here: the plugin reads them from
+# Pi's model catalog and copies them into every decision record.
+allowed_models:
+  - model: "mock/cheap"
+    thinking: "off"
+  - model: "mock/strong"
+    thinking: "off"
+
+# Configuration A: the single pinned model used for the receipt's
+# "cost if pinned" estimate and by the off-switch.
+baseline_model: "mock/strong"
+
+# Tier used for the first call of a task.
+start_tier: cheap
+
+cost_ceiling_per_task_usd: null   # [open] set after the first priced runs; null = no ceiling
+latency_target_seconds: null      # [open] set after measuring; null = not checked
+
+# Floors are applied AFTER the engine answers. The engine cannot go below them.
+# A floor is triggered when a tool call touches the path, or the task text names it.
+floors:
+  - path_prefix: "payments/"
+    minimum_tier: strong
+  - path_prefix: "auth/"
+    minimum_tier: strong
+
+signals:
+  - failed_command
+  - failing_tests
+  - same_file_edited_repeatedly
+  - no_progress_turn
+# Provider errors (for example HTTP 503) are NOT signals.
+provider_errors_are_signals: false
+same_file_edit_limit: 3          # edits to one file in the window that count as "repeatedly"
+
+step_up:
+  window_turns: 3          # starting value, tune on the tuning set only
+  signals_needed: 2        # starting value
+  tiers_up: 1
+
+step_down:
+  progress_turns_needed: 3 # starting value
+  tiers_down: 1
+
+no_switch:
+  horizon_calls: 5         # starting value: compare saving over the next N calls
+  rule: "stay if cache is warm and saving over the horizon is below switch cost"
+  applies_to: step_down    # a step up is about quality, not saving, so it is not blocked by this rule
+  cheap_moments:
+    - cache_cold_after_idle
+    - after_compaction
+    - start_of_subtask
+
+# Used when Pi's catalog has no cache lifetime for a model. [open] Gemini's
+# implicit cache lifetime is not documented in my sources; 300 s is a guess.
+cache_lifetime_seconds_default: 300
+
+after_failed_switch:
+  revert_to_previous_model: true
+  block_switching_turns: 3
+
+# Thought signatures (rule 11). Pi drops the thought signature of tool calls
+# written by another model; Gemini 3 rejects a request whose current turn has a
+# function call without one (HTTP 400). Seen 8 Dec (tests/midrun, run A) and
+# 10 Dec (jobs/smoke-routed-pyjwt, call 7, after a step up).
+#   signature_guard: hold a mid-chain switch onto a Google model that would fail.
+#   signature_bridge: instead, supply Google's documented last-resort value
+#     ("skip_thought_signature_validator") for the missing signatures, so the
+#     switch can happen. Google warns this can lower model quality; every use is
+#     counted in the decision record (signature_bridge_added).
+# With the bridge off and a Google-only pool, no switch can happen after the
+# first tool call of a task, so routing would do nothing in a Harbor run.
+signature_guard: true
+signature_bridge: true
+
+off_switch:
+  command: "/route off"
+  env_var: "ROUTER_OFF"      # ROUTER_OFF=1 pins the baseline model for non-interactive runs
