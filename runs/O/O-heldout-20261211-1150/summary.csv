@@ -1,0 +1,6 @@
+task,classification,reward,why,cost_usd_receipt,cost_usd_parent_only,subtasks,switch_attempts,cost_usd_harbor,pinned_cost_usd_estimate,calls,switches,provider_errors,cache_hit_rate,input_tokens,cache_tokens,output_tokens,call_latency_median_s,call_latency_p90_s,agent_seconds,model_mix,decision_records,call_latencies_s,pace_wait_s,trial
+swe-rebench/copier-org__copier-2646,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,4.607113,{},0,[],0.0,copier-org__copier-2646__8yfNYzp
+swe-rebench/nesquena__hermes-webui-330_interface,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,15.183719,{},0,[],0.0,nesquena__hermes-webui-330_inter__P4SgtQA
+swe-rebench/olofk__fusesoc-776_interface,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,17.702685,{},0,[],0.0,olofk__fusesoc-776_interface__owprRHR
+swe-rebench/pyinfra-dev__pyinfra-1679_interface,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,15.239215,{},0,[],0.0,pyinfra-dev__pyinfra-1679_interf__BpQppXk
+swe-rebench/sigma67__ytmusicapi-909_interface,fail,0.0,reward 0.0,,,0,{},,,,0,,,,,,,,5.392471,{},0,[],0.0,sigma67__ytmusicapi-909_interfac__xnWkVDL

@@ -1,0 +1,141 @@
+{
+    "schema_version": 1,
+    "id": "17f40d6c-f51c-4db0-8295-50072a9f1032",
+    "task_name": "swe-rebench/sigstore__sigstore-python-1652",
+    "trial_name": "sigstore__sigstore-python-1652__DC3Wk9X",
+    "trial_uri": "file:///home/mosisa/routed-harness/jobs/A-tuning-20261211-0543/sigstore__sigstore-python-1652__DC3Wk9X",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "sigstore__sigstore-python-1652",
+        "ref": "sha256:79e145594acc34eb0d3f6c77cd04f50dbce32a0d7e0973107bfa4f55dab43a46"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "cfb468af2c9559086c599a35ad59a639f1e5adc57ad4f50cc12c732c8cb014b6",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/sigstore__sigstore-python-1652",
+            "ref": "sha256:79e145594acc34eb0d3f6c77cd04f50dbce32a0d7e0973107bfa4f55dab43a46",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "sigstore__sigstore-python-1652__DC3Wk9X",
+        "trials_dir": "jobs/A-tuning-20261211-0543",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": 3.0,
+        "agent": {
+            "name": "harbor_agent.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "deepseek/deepseek-v4-pro",
+            "base_url": null,
+            "model_api_key_name": "DEEPSEEK_API_KEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "pace_share": 2,
+                "routing": "off"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "85d1dd9f-b56c-45b8-9275-9c5d4ece1d82",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "deepseek-v4-pro",
+            "provider": "deepseek"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1111286,
+        "n_cache_tokens": 1069056,
+        "n_output_tokens": 6323,
+        "cost_usd": 0.127821144,
+        "model_usage": {
+            "deepseek/deepseek-v4-pro": {
+                "n_input_tokens": 1111286,
+                "n_cache_tokens": 1069056,
+                "n_output_tokens": 6323,
+                "cost_usd": 0.12782114400000003
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-11T06:29:33.544260Z",
+    "finished_at": "2026-12-11T06:36:02.757566Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T06:29:33.557861Z",
+        "finished_at": "2026-12-11T06:29:44.724524Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T06:29:44.724573Z",
+        "finished_at": "2026-12-11T06:32:17.413077Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T06:32:17.413370Z",
+        "finished_at": "2026-12-11T06:34:42.054554Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T06:34:45.256697Z",
+        "finished_at": "2026-12-11T06:35:42.005174Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

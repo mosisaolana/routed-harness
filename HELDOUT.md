@@ -24,3 +24,7 @@ Dataset: `swe-rebench/swe-rebench-leaderboard` on Harbor.
 The list arrived before this repository's frozen tag was pushed. The tag `final-frozen` points to the last commit made before 11:35 UTC (its commit time is earlier than the list's arrival), so the plugin and policy that run on these tasks were fixed before the draw. Nothing under `plugin/` or `policy/` changes after that commit. Held-out runs start after this file is committed.
 
 Best configuration for the held-out runs: **D** (plugin, engine 1, rules). E had not been run on the tuning set when the list arrived, so the selection rule in RESULTS.md could only be applied to D. See KNOWN_GAPS.md.
+
+## Oracle check in this environment (11 Dec, job O-heldout-20261211-1150)
+
+Harbor's oracle agent (applies the reference fix, no model) passed 4 of 5. It **failed `sigma67__ytmusicapi-909_interface`**: 14 tests error with `KeyError: 'auth'` (they need YouTube Music credentials the task container does not have) and 3 fail on live YouTube Music responses (`logged_in: 0`, missing `contents`). The task's tests call the live service, so this task cannot pass here with any agent, and its result depends on the service on the day. It is still run for every configuration (it was drawn), and RESULTS.md reports the held-out set three ways: all 5 tasks; the 4 the oracle passes; and the 3 that are both oracle-passable and not in the tuning set.

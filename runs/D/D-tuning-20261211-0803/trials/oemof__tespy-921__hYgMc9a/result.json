@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "ffca215a-4761-4843-a71b-3c70bb262b36",
+    "task_name": "swe-rebench/oemof__tespy-921",
+    "trial_name": "oemof__tespy-921__hYgMc9a",
+    "trial_uri": "file:///home/mosisa/routed-harness/jobs/D-tuning-20261211-0803/oemof__tespy-921__hYgMc9a",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "oemof__tespy-921",
+        "ref": "sha256:a295898a0733f5a639d2657486986742537a818bc9fb22c35c8cec1f3de6b321"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "1b3016c224c04b2e7dd6285eb8108cab44115d31b15ae61a5539d4a1a16be3dd",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/oemof__tespy-921",
+            "ref": "sha256:a295898a0733f5a639d2657486986742537a818bc9fb22c35c8cec1f3de6b321",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "oemof__tespy-921__hYgMc9a",
+        "trials_dir": "jobs/D-tuning-20261211-0803",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": 3.0,
+        "agent": {
+            "name": "harbor_agent.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "google/gemini-3.5-flash-lite",
+            "base_url": null,
+            "model_api_key_name": "GEMINI_API_KEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "pace_share": 2,
+                "routing": "on",
+                "engine": "rules",
+                "extra_key_names": "DEEPSEEK_API_KEY"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "44858a3e-e025-47ed-8976-f80f587e9a9a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/gemini-3.5-flash-lite",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 4893120,
+        "n_cache_tokens": 4647268,
+        "n_output_tokens": 20438,
+        "cost_usd": 0.413661096,
+        "model_usage": {
+            "router/auto": {
+                "n_input_tokens": 4893120,
+                "n_cache_tokens": 4647268,
+                "n_output_tokens": 20438,
+                "cost_usd": 0.41366109600000006
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-11T09:30:11.878398Z",
+    "finished_at": "2026-12-11T10:06:30.439790Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T09:30:11.893499Z",
+        "finished_at": "2026-12-11T09:30:40.961456Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T09:30:40.961574Z",
+        "finished_at": "2026-12-11T09:35:14.920592Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T09:35:14.921764Z",
+        "finished_at": "2026-12-11T10:05:13.341158Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T10:05:18.519758Z",
+        "finished_at": "2026-12-11T10:06:06.308373Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
