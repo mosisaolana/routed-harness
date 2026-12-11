@@ -1,0 +1,15 @@
+Replay under policy 0.8: 634 decisions in 12 traces, 13 changed (0 up, 13 down); 0 old records skipped.
+Next-call cost, summed: live $1.90954, replay $1.84258 (estimate).
+  swe-rebench__aws__bedrock-agentcore-sdk-python-279_interface.jsonl call 9: mid -> cheap | replay rules: engine_advice:cheap | task pass
+  swe-rebench__aws__bedrock-agentcore-sdk-python-279_interface.jsonl call 10: strong -> mid | replay rules: engine_advice:mid | task pass
+  swe-rebench__modelcontextprotocol__python-sdk-1864.jsonl call 2: mid -> cheap | replay rules: engine_advice:cheap | task pass
+  swe-rebench__modelcontextprotocol__python-sdk-1864.jsonl call 3: strong -> mid | replay rules: engine_advice:mid | task pass
+  swe-rebench__olofk__fusesoc-776_interface.jsonl call 6: mid -> cheap | replay rules: engine_advice:cheap | task pass
+  swe-rebench__olofk__fusesoc-776_interface.jsonl call 7: strong -> mid | replay rules: engine_advice:mid | task pass
+  swe-rebench__researchobject__ro-crate-py-248.jsonl call 2: mid -> cheap | replay rules: engine_advice:cheap | task pass
+  swe-rebench__researchobject__ro-crate-py-248.jsonl call 3: strong -> mid | replay rules: engine_advice:mid | task pass
+  swe-rebench__sigstore__sigstore-python-1652.jsonl call 3: mid -> cheap | replay rules: engine_advice:cheap | task provider_error
+  swe-rebench__tox-dev__sphinx-autodoc-typehints-607.jsonl call 4: mid -> cheap | replay rules: engine_advice:cheap | task pass
+  swe-rebench__tox-dev__sphinx-autodoc-typehints-607.jsonl call 5: strong -> mid | replay rules: engine_advice:mid | task pass
+  swe-rebench__tox-dev__tox-3683.jsonl call 4: mid -> cheap | replay rules: engine_advice:cheap | task pass
+  swe-rebench__tox-dev__tox-3683.jsonl call 5: strong -> mid | replay rules: engine_advice:mid | task pass

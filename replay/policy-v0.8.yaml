@@ -1,0 +1,126 @@
+# Routing policy, version 0.8 (11 Dec 2026)
+# Plain-language explanation of every rule: POLICY.md
+# The plugin (plugin/router.ts) reads this file at start-up. A file it cannot
+# read or that fails a check stops routing and pins the baseline model.
+version: "0.8"
+
+# Tiers, cheapest first. Every model named here must also be in allowed_models.
+# Pool (11 Dec): two providers. Strong = DeepSeek V4 Pro (pay-as-you-go, $10 prepaid cap);
+# cheap = Gemini 3.5 Flash-Lite (free tier). Pi catalog prices per 1M tokens: strong input 1.32,
+# output 3.96, cached 0.044; cheap input 0.30, output 2.50, cached 0.03. The strong model costs
+# 4.4x the cheap one per input token (the larger part of an agent's bill); per output token 1.6x.
+# The mid tier is the cheap model at a higher reasoning effort: the first step up keeps the
+# model, so it keeps the prompt cache and the thought signatures (no switch cost expected;
+# checked against the cached tokens the provider reports).
+tiers:
+  cheap: ["lite-low"]
+  mid: ["lite-high"]
+  strong: ["pro"]
+
+# One entry per model and effort. Prices are NOT written here: the plugin reads them from
+# Pi's model catalog and copies them into every decision record.
+allowed_models:
+  - id: "lite-low"
+    model: "google/gemini-3.5-flash-lite"
+    thinking: "low"
+  - id: "lite-high"
+    model: "google/gemini-3.5-flash-lite"
+    thinking: "high"
+  - id: "pro"
+    model: "deepseek/deepseek-v4-pro"
+    thinking: "high"   # Pi's default effort ("medium") clamps to "high" on this model, so this is A's setting
+
+# Configuration A: the strongest model in the pool, pinned. Used for the receipt's
+# "cost if pinned to A" estimate and by the off-switch.
+baseline_model: "deepseek/deepseek-v4-pro"
+
+# Tier used for the first call of a task.
+start_tier: cheap
+
+# Starting values, to be checked against configuration A and B tuning runs before the freeze.
+cost_ceiling_per_task_usd: 0.50   # no step up once a task has cost this much (catalog prices)
+latency_target_seconds: 120       # median seconds per call; a step up onto a slower model is held
+
+# Pacing: stay under each model's per-minute limits before sending. Gemini's free tier answers
+# an over-limit request with a 429 whose text Pi 1.8.0 treats as permanent (no retry), which ends
+# the run. Values are 80% of the free-tier limits shown in AI Studio on 10 Dec 2026 (flash-lite:
+# 250,000 input tokens and 15 requests a minute; flash: 5 requests a minute). [open] flash's token
+# limit was not visible; 200,000 assumed. The budget is divided by the number of trials running
+# at once (ROUTER_PACE_SHARE), because the limit is shared by the whole project.
+pacing:
+  limits:
+    gemini-3.5-flash-lite: { tokens_per_minute: 200000, requests_per_minute: 12 }
+    gemini-3.5-flash: { tokens_per_minute: 200000, requests_per_minute: 4 }
+
+# Level 2: sub-tasks handed to a fresh Pi process with a written spec.
+subtask:
+  timeout_seconds: 900
+  max_result_chars: 6000
+
+# Floors are applied AFTER the engine answers. The engine cannot go below them.
+# A floor is triggered when a tool call touches the path, or the task text names it.
+floors:
+  - path_prefix: "payments/"
+    minimum_tier: strong
+  - path_prefix: "auth/"
+    minimum_tier: strong
+
+signals:
+  - failed_command
+  - failing_tests
+  - same_file_edited_repeatedly
+  - no_progress_turn
+# Provider errors (for example HTTP 503) are NOT signals.
+provider_errors_are_signals: false
+same_file_edit_limit: 3          # edits to one file in the window that count as "repeatedly"
+
+step_up:
+  window_turns: 3          # starting value, tune on the tuning set only
+  signals_needed: 2        # starting value
+  tiers_up: 1
+  # v0.8 (from D's v0.7 tuning traces): failure signals count only from the agent's first edit,
+  # or from turn 20 if it has not edited by then. In v0.7, 6 of 8 signal-driven step ups came at
+  # calls 3 to 10, before any edit, while the agent was reproducing the bug (failing tests expected).
+  count_signals_from:
+    first_edit: true
+    or_turn: 20
+
+step_down:
+  progress_turns_needed: 3 # starting value
+  tiers_down: 1
+
+no_switch:
+  horizon_calls: 5         # starting value: compare saving over the next N calls
+  rule: "stay if cache is warm and saving over the horizon is below switch cost"
+  applies_to: step_down    # a step up is about quality, not saving, so it is not blocked by this rule
+  cheap_moments:
+    - cache_cold_after_idle
+    - after_compaction
+    - start_of_subtask
+
+# Used when Pi's catalog has no cache lifetime for a model. [open] Gemini's
+# implicit cache lifetime is not documented in my sources; 300 s is a guess.
+cache_lifetime_seconds_default: 300
+
+after_failed_switch:
+  revert_to_previous_model: true
+  block_switching_turns: 3
+
+# Thought signatures (rule 11). Pi drops the thought signature of tool calls
+# written by another model; Gemini 3 rejects a request whose current turn has a
+# function call without one (HTTP 400). Seen 8 Dec (tests/midrun, run A) and
+# 10 Dec (jobs/smoke-routed-pyjwt, call 7, after a step up).
+#   signature_guard: hold a mid-chain switch onto a Google model that would fail.
+#   signature_bridge: instead, supply Google's documented last-resort value
+#     ("skip_thought_signature_validator") for the missing signatures, so the
+#     switch can happen. Google warns this can lower model quality; every use is
+#     counted in the decision record (signature_bridge_added).
+# With the bridge off, a mid-task switch ONTO a Gemini model from another model
+# is held; leaving Gemini mid-task (to DeepSeek) is allowed: Pi fills the
+# reasoning_content DeepSeek expects on other models' messages (openai-completions.js).
+signature_guard: true
+signature_bridge: false   # off: the bridge rewrites the request outside sub-tasks (context-integrity rule)
+
+off_switch:
+  command: "/route off"
+  env_var: "ROUTER_OFF"      # ROUTER_OFF=1 pins the baseline model for non-interactive runs
