@@ -128,8 +128,14 @@ def main() -> int:
         decisions = [r for r in recs if r.get("type") == "decision"]
         receipts = [r for r in recs if r.get("type") == "receipt"]
         receipt = receipts[-1] if receipts else {}
-        durs = [r["outcome"]["duration_ms"] / 1000 for r in decisions if isinstance(r.get("outcome"), dict) and r["outcome"].get("duration_ms")]
-        if not durs:  # routing off: take call latency from Pi's session
+        # Latency per call: plugin "call" records (every configuration since plugin 0.3.0), minus
+        # the pacer's wait, because Pi's call timer starts before the plugin's request hook.
+        calls = [r for r in recs if r.get("type") == "call" and r.get("stop_reason") not in ("error", "aborted") and r.get("duration_ms")]
+        durs = [max(0.0, (r["duration_ms"] - (r.get("pace_wait_ms") or 0)) / 1000) for r in calls]
+        pace_wait_s = round(sum((r.get("pace_wait_ms") or 0) for r in recs if r.get("type") == "call") / 1000, 1)
+        if not durs:
+            durs = [r["outcome"]["duration_ms"] / 1000 for r in decisions if isinstance(r.get("outcome"), dict) and r["outcome"].get("duration_ms")]
+        if not durs:  # older runs: take call latency from Pi's session
             for f in (agent_dir / "pi" / "sessions").glob("*.jsonl"):
                 for e in read_jsonl(f):
                     m = e.get("message") if e.get("type") == "message" else None
@@ -143,7 +149,10 @@ def main() -> int:
             "classification": cls,
             "reward": rewards.get("reward"),
             "why": why,
-            "cost_usd_receipt": receipt.get("cost_usd"),
+            "cost_usd_receipt": receipt.get("total_cost_usd", receipt.get("cost_usd")),
+            "cost_usd_parent_only": receipt.get("cost_usd"),
+            "subtasks": (receipt.get("subtasks") or {}).get("count", 0),
+            "switch_attempts": json.dumps(receipt.get("switch_attempts", {})),
             "cost_usd_harbor": ar.get("cost_usd"),
             "pinned_cost_usd_estimate": receipt.get("pinned_cost_usd_estimate"),
             "calls": receipt.get("calls", len(durs) or None),
@@ -158,6 +167,8 @@ def main() -> int:
             "agent_seconds": seconds(result.get("agent_execution")),
             "model_mix": json.dumps(receipt.get("model_mix", {})),
             "decision_records": len(decisions),
+            "call_latencies_s": json.dumps([round(x, 3) for x in durs]),
+            "pace_wait_s": pace_wait_s,
             "trial": trial.name,
         }
         rows.append(row)

@@ -3,7 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadPolicy, checkPolicy, moveTier, snapUp } from "../src/policy.ts";
+import { loadPolicy, checkPolicy, moveTier, snapUp, modelForTier, tierOf, snapDown } from "../src/policy.ts";
+import { writeSpec } from "../src/subtask.ts";
+import { Pacer, estimateTokens, payloadModel } from "../src/pacer.ts";
 import { analyse } from "../src/signals.ts";
 import { bridgeSignatures, foreignToolCallInChain, SKIP_SIGNATURE } from "../src/signature.ts";
 import { rulesEngine, scoreEngine, safeAdvise } from "../src/engines.ts";
@@ -38,10 +40,10 @@ const baseInput = (over: Partial<DecideInput>): DecideInput => ({
 });
 
 test("policy file passes its own checks and has two usable tiers", () => {
-  assert.equal(policy.version, "0.4");
-  assert.equal(snapUp(policy, "mid"), "strong"); // mid is empty in the test pool
-  assert.equal(moveTier(policy, "cheap", 1), "strong");
-  assert.equal(moveTier(policy, "strong", -1), "cheap");
+  assert.equal(policy.version, "0.7");
+  assert.equal(snapUp(policy, "mid"), "mid");
+  assert.equal(moveTier(policy, "cheap", 1), "mid");
+  assert.equal(moveTier(policy, "strong", -1), "mid");
 });
 
 test("policy checks reject a provider-errors-as-signals setting and unknown models", () => {
@@ -86,11 +88,11 @@ test("floors are found in tool arguments and in the task text", () => {
   assert.deepEqual(a.features.floors_touched.sort(), ["auth/", "payments/"]);
 });
 
-test("decide: two signals in the window step up from cheap to strong", () => {
+test("decide: two signals in the window step up one tier, cheap to mid", () => {
   const msgs = [user("x"), ...turn([{ name: "bash", arguments: { command: "make" } }], [[true, "err"]]), ...turn([{ name: "bash", arguments: { command: "pytest" } }], [[true, "1 failed"]])];
   const features = analyse(msgs, opts).features;
   const d = decide(baseInput({ features, advice: safeAdvise(rulesEngine, { features, currentTier: "cheap", stepUpSignalsNeeded: 2, stepDownProgressNeeded: 3 }) }));
-  assert.equal(d.tier, "strong");
+  assert.equal(d.tier, "mid");
   assert.ok(d.rules.includes("step_up"));
 });
 
@@ -110,7 +112,7 @@ test("decide: a step down is not allowed without a progress streak", () => {
 test("decide: an earned step down still has to pass the no-switch saving test", () => {
   const features = { ...analyse([user("x")], opts).features, progress_streak: 3 };
   const down = decide(baseInput({ currentTier: "strong", features, advice: { tier: "cheap", confidence: 0.9, reason: "" } }));
-  assert.equal(down.tier, "cheap"); // strong->cheap is 5x cheaper, saving covers the lost cache
+  assert.equal(down.tier, "mid"); // one tier down; strong->cheaper model saves more than the lost cache
   const noSaving = decide(baseInput({ currentTier: "strong", features, advice: { tier: "cheap", confidence: 0.9, reason: "" },
     estimate: () => estimateSwitch(20000, 0, { input: 1, output: 1, cacheRead: 0.1, cacheWrite: 0 }, { input: 0.9, output: 1, cacheRead: 0.09, cacheWrite: 0 }, true, 5) }));
   assert.equal(noSaving.tier, "strong");
@@ -121,7 +123,7 @@ test("decide: a cold cache is a cheap moment and skips the saving test", () => {
   const features = { ...analyse([user("x")], opts).features, progress_streak: 3 };
   const d = decide(baseInput({ currentTier: "strong", features, advice: { tier: "cheap", confidence: 0.9, reason: "" },
     cache: { warm: false, idle_seconds: 900, lifetime_seconds: 300, reason: "cache_cold_after_idle" }, estimate: () => undefined }));
-  assert.equal(d.tier, "cheap");
+  assert.equal(d.tier, "mid");
   assert.ok(d.rules.includes("cheap_moment:cache_cold_after_idle"));
 });
 
@@ -216,7 +218,7 @@ test("decide: with the bridge off, the guard holds a mid-chain step up; with it 
   const features = { ...analyse([user("x")], opts).features, signals_in_window: 2 };
   assert.ok(decide(baseInput({ features, signatureUnsafe: () => true })).rules.includes("signature_guard"));
   const on = decide(baseInput({ features, policy: { ...policy, signature_bridge: true }, signatureUnsafe: () => false }));
-  assert.equal(on.tier, "strong");
+  assert.equal(on.tier, "mid");
 });
 
 test("receipt: model mix, cache hit rate and pinned estimate", () => {
@@ -230,11 +232,115 @@ test("receipt: model mix, cache hit rate and pinned estimate", () => {
   assert.ok((r.pinned_cost_usd_estimate ?? 0) > 0);
 });
 
-test("decide: rules-engine advice of 'mid' with an empty mid tier steps down to cheap", () => {
+test("decide: rules-engine advice of 'mid' from strong steps down to mid", () => {
   const features = { ...analyse([user("x")], opts).features, progress_streak: 3 };
   const advice = rulesEngine.advise({ features, currentTier: "strong", stepUpSignalsNeeded: 2, stepDownProgressNeeded: 3 });
   assert.equal(advice.tier, "mid");
   const d = decide(baseInput({ currentTier: "strong", features, advice }));
-  assert.equal(d.tier, "cheap");
+  assert.equal(d.tier, "mid");
   assert.ok(d.rules.includes("step_down"));
+});
+
+test("policy v0.5: the mid tier is the cheap model at higher effort; tiers resolve by model and effort", () => {
+  assert.equal(modelForTier(policy, "cheap").model, modelForTier(policy, "mid").model);
+  assert.notEqual(modelForTier(policy, "cheap").thinking, modelForTier(policy, "mid").thinking);
+  assert.equal(tierOf(policy, "google/gemini-3.5-flash-lite", "high"), "mid");
+  assert.equal(tierOf(policy, "google/gemini-3.5-flash-lite", "low"), "cheap");
+  assert.equal(tierOf(policy, "deepseek/deepseek-v4-pro", "high"), "strong");
+  assert.equal(tierOf(policy, "google/gemini-3.5-flash-lite", "minimal"), "cheap"); // unknown effort: lowest tier with that model
+  assert.equal(snapDown(policy, "mid"), "mid");
+});
+
+test("policy checks: duplicate ids and a tier naming an unknown id are rejected", () => {
+  const dup = { ...policy, allowed_models: [...policy.allowed_models, policy.allowed_models[0]] };
+  assert.ok(checkPolicy(dup).some((e) => e.includes("unique id")));
+  const bad = { ...policy, tiers: { ...policy.tiers, mid: ["nope"] } };
+  assert.ok(checkPolicy(bad).some((e) => e.includes("nope")));
+});
+
+test("pricing: an effort change on the same model is priced as keeping the cache", () => {
+  const lite = { input: 0.3, output: 2.5, cacheRead: 0.03, cacheWrite: 0 };
+  const keep = estimateSwitch(50000, 100, lite, lite, true, 5, true);
+  assert.equal(keep.switch_cost_usd, 0);
+  assert.ok(Math.abs(keep.switch_next_call_usd - keep.stay_next_call_usd) < 1e-12);
+  assert.equal(keep.keeps_cache_assumed, true);
+  const lose = estimateSwitch(50000, 100, lite, lite, true, 5, false);
+  assert.ok(lose.switch_cost_usd > 0);
+});
+
+test("decide: the latency target holds a step up onto a model that has been slow in this session", () => {
+  const p = { ...policy, latency_target_seconds: 60 };
+  const features = { ...analyse([user("x")], opts).features, signals_in_window: 3 };
+  const slow = decide(baseInput({ policy: p, features, latencySeconds: (t) => (t === "mid" ? 95 : 10) }));
+  assert.equal(slow.tier, "cheap");
+  assert.ok(slow.rules.some((r) => r.startsWith("latency_target:")));
+  const unseen = decide(baseInput({ policy: p, features, latencySeconds: () => null }));
+  assert.equal(unseen.tier, "mid");
+});
+
+test("decide: a failed switch records whether the provider rejected it or was busy", () => {
+  const d = decide(baseInput({ reason: "retry", currentTier: "strong", retry: { failedIsFirstAfterSwitch: true, revertTier: "cheap", errorKind: "transient" } }));
+  assert.equal(d.rules[0], "failed_switch_revert:transient");
+});
+
+test("sub-task spec: the child gets the task, files and report instructions, and nothing else", () => {
+  const spec = writeSpec({ task: "Reproduce the failing test in tests/test_api.py", files: ["jwt/api_jwt.py"], done_when: "traceback captured" });
+  assert.ok(spec.includes("do not see the parent's conversation"));
+  assert.ok(spec.includes("jwt/api_jwt.py"));
+  assert.ok(spec.includes("traceback captured"));
+  assert.ok(spec.includes("## Report back"));
+});
+
+test("decide: a sub-task starts at a cold cache, so a step up is a cheap moment and floors still apply", () => {
+  const features = analyse([user(writeSpec({ task: "fix rounding in payments/fees.py" }))], opts).features;
+  const d = decide(baseInput({ reason: "user", features, startOfSubtask: true, cache: { warm: false, idle_seconds: null, lifetime_seconds: 300, reason: "start_of_subtask" } }));
+  assert.equal(d.tier, "strong");
+  assert.equal(d.rules.at(-1), "floor:payments/");
+});
+
+test("decide: an earned step down that only lowers effort (keeps the cache) is not held by the no-switch rule", () => {
+  const lite = { input: 0.3, output: 2.5, cacheRead: 0.03, cacheWrite: 0 };
+  const features = { ...analyse([user("x")], opts).features, progress_streak: 3 };
+  const d = decide(baseInput({ currentTier: "mid", features, advice: { tier: "cheap", confidence: 0.6, reason: "" },
+    estimate: () => estimateSwitch(40000, 100, lite, lite, true, 5, true) }));
+  assert.equal(d.tier, "cheap");
+  assert.ok(!d.rules.some((r) => r.startsWith("no_switch")));
+});
+
+function fakeClock() {
+  let now = 0;
+  return { now: () => now, sleep: async (ms: number) => { now += ms; }, advance: (ms: number) => { now += ms; } };
+}
+
+test("pacer: waits when the next request would go over the per-minute token budget", async () => {
+  const c = fakeClock();
+  const p = new Pacer({ m: { tokens_per_minute: 100 } }, 1, c.now, c.sleep);
+  assert.equal((await p.wait("m", 60)).wait_ms, 0);
+  c.advance(10_000);
+  const r = await p.wait("m", 60); // 60 + 60 > 100: wait until the first entry leaves the window
+  assert.ok(r.wait_ms >= 50_000 && r.wait_ms <= 50_100);
+  assert.equal(r.reason, "tokens_per_minute");
+});
+
+test("pacer: request limit, and the budget is divided among processes sharing it", async () => {
+  const c = fakeClock();
+  const p = new Pacer({ m: { requests_per_minute: 4 } }, 2, c.now, c.sleep); // 2 per process
+  assert.deepEqual(p.budget("m"), { tpm: undefined, rpm: 2 });
+  await p.wait("m", 1); await p.wait("m", 1);
+  const r = await p.wait("m", 1);
+  assert.equal(r.reason, "requests_per_minute");
+  assert.ok(r.wait_ms >= 60_000);
+});
+
+test("pacer: unknown models pass straight through; a single oversized request is not blocked forever", async () => {
+  const c = fakeClock();
+  const p = new Pacer({ m: { tokens_per_minute: 100 } }, 1, c.now, c.sleep);
+  assert.equal((await p.wait("other", 10_000)).wait_ms, 0);
+  assert.equal((await p.wait("m", 500)).wait_ms, 0); // empty window: send it
+  assert.equal(payloadModel({ model: "models/gemini-3.5-flash-lite" }), "gemini-3.5-flash-lite");
+  assert.ok(estimateTokens({ contents: "x".repeat(400) }) >= 100);
+});
+
+test("policy v0.6 has pacing limits for the Gemini models", () => {
+  assert.ok(policy.pacing?.limits["gemini-3.5-flash-lite"]?.tokens_per_minute);
 });

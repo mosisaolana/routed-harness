@@ -95,5 +95,8 @@ export function receiptText(r: Receipt): string {
     `  cache hit rate: ${r.cache_hit_rate === null ? "n/a" : (100 * r.cache_hit_rate).toFixed(1) + "%"}`,
     `  if pinned to ${r.pinned_model}: ${r.pinned_cost_usd_estimate === null ? "n/a" : "$" + r.pinned_cost_usd_estimate.toFixed(4)} (estimate)`,
   ];
+  const x = r as any;
+  if (x.switch_attempts) lines.splice(2, 0, `  switch attempts: ${x.switch_attempts.model} model, ${x.switch_attempts.effort} effort`);
+  if (x.subtasks?.count) lines.push(`  sub-tasks: ${x.subtasks.count}, $${x.subtasks.cost_usd.toFixed(4)}; total with sub-tasks $${x.total_cost_usd.toFixed(4)}`);
   return lines.join("\n");
 }

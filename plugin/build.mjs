@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync } from "node:fs"
 import { createHash } from "node:crypto";
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist/engines", { recursive: true });
-await build({ entryPoints: ["router.ts"], bundle: true, platform: "node", format: "esm", target: "node22", outfile: "dist/router.js", logLevel: "warning" });
+await build({ entryPoints: ["router.ts"], bundle: true, platform: "node", format: "esm", target: "node22", outfile: "dist/router.js", logLevel: "warning", external: ["typebox"] }); // typebox is supplied by Pi at load time
 cpSync("../policy/policy.yaml", "dist/policy.yaml");
 cpSync("engines/score-weights.json", "dist/engines/score-weights.json");
 const h = (f) => createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 12);

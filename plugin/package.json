@@ -1,6 +1,6 @@
 {
   "name": "routed-harness-router",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Policy-driven model router for Pi 1.8.0",

@@ -2116,8 +2116,8 @@ var require_YAMLMap = __commonJS({
        * @param {Class} Type - If set, forces the returned collection type
        * @returns Instance of Type, Map, or Object
        */
-      toJSON(_, ctx, Type) {
-        const map = Type ? new Type() : ctx?.mapAsMap ? /* @__PURE__ */ new Map() : {};
+      toJSON(_, ctx, Type2) {
+        const map = Type2 ? new Type2() : ctx?.mapAsMap ? /* @__PURE__ */ new Map() : {};
         if (ctx?.onCreate)
           ctx.onCreate(map);
         for (const item of this.items)
@@ -7361,7 +7361,7 @@ var require_dist = __commonJS({
 });
 
 // router.ts
-import { existsSync, readFileSync as readFileSync3 } from "node:fs";
+import { existsSync as existsSync2, readFileSync as readFileSync3 } from "node:fs";
 import { dirname as dirname2, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7385,7 +7385,13 @@ function checkPolicy(p) {
   need(typeof p.version === "string", "version must be a quoted string");
   need(typeof p.tiers === "object" && p.tiers !== null, "tiers missing");
   need(Array.isArray(p.allowed_models) && p.allowed_models.length > 0, "allowed_models is empty");
-  const allowed = new Set((p.allowed_models ?? []).map((m) => m?.model));
+  const ids = (p.allowed_models ?? []).map((m) => m?.id ?? m?.model);
+  need(new Set(ids).size === ids.length, "allowed_models: every entry needs a unique id (or a unique model when no id is given)");
+  for (const m of p.allowed_models ?? []) {
+    need(typeof m?.model === "string" && m.model.includes("/"), `allowed_models: model must be "provider/id" (${JSON.stringify(m?.model)})`);
+    need(typeof m?.thinking === "string", `allowed_models ${m?.id ?? m?.model}: thinking missing`);
+  }
+  const allowed = new Set(ids);
   for (const t of TIER_ORDER) {
     const list = p.tiers?.[t];
     need(Array.isArray(list), `tiers.${t} must be a list (can be empty)`);
@@ -7393,7 +7399,18 @@ function checkPolicy(p) {
   }
   const nonEmpty = TIER_ORDER.filter((t) => (p.tiers?.[t] ?? []).length > 0);
   need(nonEmpty.length > 0, "every tier is empty");
-  need(allowed.has(p.baseline_model), "baseline_model is not in allowed_models");
+  need(allowed.has(p.baseline_model) || (p.allowed_models ?? []).some((m) => m?.model === p.baseline_model), "baseline_model is not in allowed_models");
+  need(p.latency_target_seconds === null || typeof p.latency_target_seconds === "number" && p.latency_target_seconds > 0, "latency_target_seconds must be a positive number or null");
+  need(Number.isInteger(p.subtask?.timeout_seconds) && p.subtask.timeout_seconds > 0, "subtask.timeout_seconds must be a positive integer");
+  if (p.pacing !== void 0) {
+    need(typeof p.pacing?.limits === "object" && p.pacing.limits !== null, "pacing.limits must be a mapping of model id to limits");
+    for (const [m, l] of Object.entries(p.pacing?.limits ?? {})) {
+      for (const k of ["tokens_per_minute", "requests_per_minute"]) {
+        if (l?.[k] !== void 0) need(Number.isInteger(l[k]) && l[k] > 0, `pacing.limits.${m}.${k} must be a positive integer`);
+      }
+    }
+  }
+  need(Number.isInteger(p.subtask?.max_result_chars) && p.subtask.max_result_chars > 0, "subtask.max_result_chars must be a positive integer");
   need(isTier(p.start_tier), "start_tier must be cheap, mid or strong");
   for (const f of p.floors ?? []) {
     need(typeof f?.path_prefix === "string", "floor without path_prefix");
@@ -7418,6 +7435,7 @@ function loadPolicy(path) {
   const errs = checkPolicy(raw);
   if (errs.length) throw new Error(`policy ${path} failed checks:
 - ${errs.join("\n- ")}`);
+  for (const m of raw.allowed_models) m.id = m.id ?? m.model;
   return raw;
 }
 function usableTiers(p) {
@@ -7436,12 +7454,20 @@ function moveTier(p, t, n) {
   const i = u.indexOf(snapUp(p, t));
   return u[Math.max(0, Math.min(u.length - 1, i + n))];
 }
+function entryById(p, id) {
+  return p.allowed_models.find((m) => (m.id ?? m.model) === id);
+}
 function modelForTier(p, t) {
   const id = p.tiers[snapUp(p, t)][0];
-  return p.allowed_models.find((m) => m.model === id);
+  const e = entryById(p, id);
+  return { ...e, id: e.id ?? e.model };
 }
-function tierOfModel(p, model) {
-  return TIER_ORDER.find((t) => p.tiers[t].includes(model));
+function tierOf(p, model, thinking) {
+  const exact = TIER_ORDER.find((t) => p.tiers[t].some((id) => {
+    const e = entryById(p, id);
+    return e?.model === model && (thinking === void 0 || e?.thinking === thinking);
+  }));
+  return exact ?? TIER_ORDER.find((t) => p.tiers[t].some((id) => entryById(p, id)?.model === model));
 }
 
 // src/signals.ts
@@ -7679,10 +7705,10 @@ function cacheState(messages, now, lifetimeSeconds, compactedSinceLastCall) {
   return idle < lifetimeSeconds ? { warm: true, idle_seconds: idle, lifetime_seconds: lifetimeSeconds, reason: "within_lifetime" } : { warm: false, idle_seconds: idle, lifetime_seconds: lifetimeSeconds, reason: "cache_cold_after_idle" };
 }
 var M = 1e6;
-function estimateSwitch(prefix, out, cur, next, warm, horizon) {
+function estimateSwitch(prefix, out, cur, next, warm, horizon, keepsCache = false) {
   const stayFirst = (prefix * (warm ? cur.cacheRead : cur.input) + out * cur.output) / M;
   const stayLater = (prefix * cur.cacheRead + out * cur.output) / M;
-  const switchFirst = (prefix * (next.input + next.cacheWrite) + out * next.output) / M;
+  const switchFirst = keepsCache ? (prefix * (warm ? next.cacheRead : next.input) + out * next.output) / M : (prefix * (next.input + next.cacheWrite) + out * next.output) / M;
   const switchLater = (prefix * next.cacheRead + out * next.output) / M;
   const stayH = stayFirst + (horizon - 1) * stayLater;
   const switchH = switchFirst + (horizon - 1) * switchLater;
@@ -7695,7 +7721,8 @@ function estimateSwitch(prefix, out, cur, next, warm, horizon) {
     stay_horizon_usd: stayH,
     switch_horizon_usd: switchH,
     saving_over_horizon_usd: stayH - switchH,
-    horizon_calls: horizon
+    horizon_calls: horizon,
+    keeps_cache_assumed: keepsCache
   };
 }
 function spentSoFar(messages) {
@@ -7721,7 +7748,7 @@ function decide(i) {
       blocked = i.call + p.after_failed_switch.block_switching_turns;
       let t = snapUp(p, i.retry.revertTier);
       const f2 = applyFloors(p, i.features, t, rules);
-      rules.unshift("failed_switch_revert");
+      rules.unshift(`failed_switch_revert:${i.retry.errorKind ?? "unknown"}`);
       return { tier: f2, switched: f2 !== cur, rules, blockedUntilCall: blocked };
     }
     rules.push("retry_stay_on_failed_model");
@@ -7763,7 +7790,7 @@ function decide(i) {
       if (!estimate) {
         target = cur;
         rules.push("no_switch:prices_unknown");
-      } else if (estimate.saving_over_horizon_usd <= 0) {
+      } else if (estimate.switch_cost_usd > 0 && estimate.saving_over_horizon_usd <= 0) {
         target = cur;
         rules.push("no_switch:saving_below_switch_cost");
       }
@@ -7774,7 +7801,13 @@ function decide(i) {
     target = cur;
     rules.push("signature_guard");
   }
-  if (p.latency_target_seconds !== null) rules.push("latency_target_not_implemented");
+  if (p.latency_target_seconds !== null && tierIndex(target) > tierIndex(cur) && i.latencySeconds) {
+    const sec = i.latencySeconds(target);
+    if (sec !== null && sec > p.latency_target_seconds) {
+      target = cur;
+      rules.push(`latency_target:${sec.toFixed(1)}s>${p.latency_target_seconds}s`);
+    }
+  }
   target = applyFloors(p, i.features, target, rules);
   return { tier: target, switched: target !== cur, rules, blockedUntilCall: blocked, estimate, cheap_moment: cheap };
 }
@@ -7869,11 +7902,191 @@ function receiptText(r) {
     `  cache hit rate: ${r.cache_hit_rate === null ? "n/a" : (100 * r.cache_hit_rate).toFixed(1) + "%"}`,
     `  if pinned to ${r.pinned_model}: ${r.pinned_cost_usd_estimate === null ? "n/a" : "$" + r.pinned_cost_usd_estimate.toFixed(4)} (estimate)`
   ];
+  const x = r;
+  if (x.switch_attempts) lines.splice(2, 0, `  switch attempts: ${x.switch_attempts.model} model, ${x.switch_attempts.effort} effort`);
+  if (x.subtasks?.count) lines.push(`  sub-tasks: ${x.subtasks.count}, $${x.subtasks.cost_usd.toFixed(4)}; total with sub-tasks $${x.total_cost_usd.toFixed(4)}`);
   return lines.join("\n");
 }
 
+// src/subtask.ts
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { basename } from "node:path";
+function writeSpec(s) {
+  const lines = [
+    "You are a sub-agent working on one self-contained piece of a larger coding task.",
+    "You do not see the parent's conversation; everything you need is below.",
+    "",
+    "## Task",
+    s.task.trim()
+  ];
+  if (s.files?.length) lines.push("", "## Files to start from", ...s.files.map((f) => `- ${f}`));
+  if (s.done_when) lines.push("", "## Done when", s.done_when.trim());
+  lines.push(
+    "",
+    "## Report back",
+    "End with a short report: what you found or changed, the exact files and lines touched,",
+    "commands you ran and their result, and anything the parent must still check."
+  );
+  return lines.join("\n");
+}
+function piInvocation(args) {
+  const script = process.argv[1];
+  if (script && existsSync(script)) return { command: process.execPath, args: [script, ...args] };
+  const exec = basename(process.execPath).toLowerCase();
+  if (!/^(node|bun)(\.exe)?$/.test(exec)) return { command: process.execPath, args };
+  return { command: "pi", args };
+}
+function runSubtask(spec, opts) {
+  const started = Date.now();
+  const res = {
+    ok: false,
+    text: "",
+    turns: 0,
+    usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 },
+    durationMs: 0,
+    specChars: spec.length
+  };
+  const extra = (process.env.ROUTER_SUBTASK_ARGS ?? "").split(" ").filter(Boolean);
+  const args = ["--mode", "json", "-p", "--no-session", "--no-extensions", ...extra, "--model", opts.model, "--thinking", opts.thinking, spec];
+  return new Promise((resolve2) => {
+    const inv = piInvocation(args);
+    let buf = "";
+    let stderr = "";
+    let lastText = "";
+    let settled = false;
+    let timer;
+    const done = (err) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      res.durationMs = Date.now() - started;
+      res.text = lastText;
+      if (err) res.error = err;
+      res.ok = !err && res.stopReason !== "error" && res.stopReason !== "aborted";
+      if (!res.ok && !res.error) res.error = stderr.slice(-500) || `stop reason ${res.stopReason}`;
+      resolve2(res);
+    };
+    const line = (l) => {
+      if (!l.trim()) return;
+      let ev;
+      try {
+        ev = JSON.parse(l);
+      } catch {
+        return;
+      }
+      if (ev?.type !== "message_end" || ev.message?.role !== "assistant") return;
+      const m = ev.message;
+      res.turns++;
+      res.usage.input += m.usage?.input ?? 0;
+      res.usage.output += m.usage?.output ?? 0;
+      res.usage.cacheRead += m.usage?.cacheRead ?? 0;
+      res.usage.cacheWrite += m.usage?.cacheWrite ?? 0;
+      res.usage.cost += m.usage?.cost?.total ?? 0;
+      res.model = `${m.provider}/${m.model}`;
+      res.stopReason = m.stopReason;
+      const t = (m.content ?? []).filter((c) => c?.type === "text").map((c) => c.text).join("\n").trim();
+      if (t) lastText = t;
+      if (m.stopReason === "error") res.error = String(m.errorMessage ?? "").slice(0, 500);
+    };
+    let proc;
+    try {
+      proc = spawn(inv.command, inv.args, { cwd: opts.cwd, shell: false, stdio: ["ignore", "pipe", "pipe"], env: process.env });
+    } catch (e) {
+      return done(`spawn failed: ${e?.message ?? e}`);
+    }
+    timer = setTimeout(() => {
+      proc.kill("SIGTERM");
+      done(`timed out after ${opts.timeoutSeconds}s`);
+    }, opts.timeoutSeconds * 1e3);
+    opts.signal?.addEventListener("abort", () => {
+      proc.kill("SIGTERM");
+      done("aborted by parent");
+    }, { once: true });
+    proc.stdout?.on("data", (d) => {
+      const parts = (buf + d.toString()).split("\n");
+      buf = parts.pop() ?? "";
+      parts.forEach(line);
+    });
+    proc.stderr?.on("data", (d) => {
+      stderr += d.toString();
+      if (stderr.length > 2e4) stderr = stderr.slice(-2e4);
+    });
+    proc.on("error", (e) => done(`process error: ${e.message}`));
+    proc.on("close", (code) => {
+      if (buf.trim()) line(buf);
+      done(code === 0 ? void 0 : `exit code ${code}`);
+    });
+  });
+}
+
+// src/pacer.ts
+var WINDOW_MS = 6e4;
+function estimateTokens(payload) {
+  try {
+    return Math.ceil(JSON.stringify(payload ?? "").length / 4);
+  } catch {
+    return 0;
+  }
+}
+function payloadModel(payload) {
+  const m = payload?.model;
+  return typeof m === "string" ? m.replace(/^models\//, "") : void 0;
+}
+var Pacer = class {
+  log = /* @__PURE__ */ new Map();
+  limits;
+  share;
+  now;
+  sleep;
+  maxWaitMs;
+  constructor(limits, share = 1, now = Date.now, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), maxWaitMs = 5 * 6e4) {
+    this.limits = limits;
+    this.share = share;
+    this.now = now;
+    this.sleep = sleep;
+    this.maxWaitMs = maxWaitMs;
+  }
+  limitFor(model) {
+    return this.limits[model];
+  }
+  /** Budget per minute for this process (limit divided by the number of processes sharing it). */
+  budget(model) {
+    const l = this.limits[model];
+    if (!l) return {};
+    const s = Math.max(1, this.share);
+    return {
+      tpm: l.tokens_per_minute ? Math.floor(l.tokens_per_minute / s) : void 0,
+      rpm: l.requests_per_minute ? Math.max(1, Math.floor(l.requests_per_minute / s)) : void 0
+    };
+  }
+  async wait(model, tokens) {
+    const { tpm, rpm } = this.budget(model);
+    const res = { model, est_tokens: tokens, wait_ms: 0, reason: null };
+    if (!tpm && !rpm) return res;
+    const entries = this.log.get(model) ?? [];
+    this.log.set(model, entries);
+    const start = this.now();
+    for (; ; ) {
+      const t = this.now();
+      while (entries.length && t - entries[0].t >= WINDOW_MS) entries.shift();
+      const used = entries.reduce((s, e) => s + e.tokens, 0);
+      const overTokens = tpm !== void 0 && entries.length > 0 && used + tokens > tpm;
+      const overRequests = rpm !== void 0 && entries.length + 1 > rpm;
+      if (!overTokens && !overRequests || t - start >= this.maxWaitMs) break;
+      res.reason = overRequests ? "requests_per_minute" : "tokens_per_minute";
+      const until = entries[0].t + WINDOW_MS + 50;
+      await this.sleep(Math.max(50, until - t));
+    }
+    res.wait_ms = this.now() - start;
+    entries.push({ t: this.now(), tokens });
+    return res;
+  }
+};
+
 // router.ts
-var PLUGIN_VERSION = "0.1.2";
+import { Type } from "typebox";
+var PLUGIN_VERSION = "0.3.0";
 var VPROVIDER = "router";
 var VID = "auto";
 function here() {
@@ -7891,7 +8104,7 @@ var splitKey = (k) => {
 function readConfig() {
   const p = resolve(here(), "router.config.json");
   try {
-    return existsSync(p) ? JSON.parse(readFileSync3(p, "utf8")) : {};
+    return existsSync2(p) ? JSON.parse(readFileSync3(p, "utf8")) : {};
   } catch (e) {
     console.error(`[router] ignoring unreadable ${p}: ${e?.message ?? e}`);
     return {};
@@ -7900,7 +8113,7 @@ function readConfig() {
 function router_default(pi) {
   const cfg = readConfig();
   if (cfg.log && !process.env.ROUTER_LOG) process.env.ROUTER_LOG = String(cfg.log);
-  const defaultPolicy = existsSync(resolve(here(), "policy.yaml")) ? resolve(here(), "policy.yaml") : resolve(here(), "..", "policy", "policy.yaml");
+  const defaultPolicy = existsSync2(resolve(here(), "policy.yaml")) ? resolve(here(), "policy.yaml") : resolve(here(), "..", "policy", "policy.yaml");
   const policyPath = process.env.ROUTER_POLICY ?? cfg.policy ?? defaultPolicy;
   const takeover = (process.env.ROUTER_TAKEOVER ?? (cfg.takeover ? "1" : "")) === "1";
   let policy;
@@ -7928,6 +8141,12 @@ function router_default(pi) {
   let pending;
   const recent = [];
   let lastReceipt;
+  const paceShare = Math.max(1, Number(process.env.ROUTER_PACE_SHARE ?? cfg.pace_share ?? 1) || 1);
+  const pacer = new Pacer(policy?.pacing?.limits ?? {}, paceShare);
+  let lastPace;
+  const switchAttempts = { model: 0, effort: 0 };
+  const lastChosen = /* @__PURE__ */ new Map();
+  const subtasks = { count: 0, cost_usd: 0, by_model: {} };
   const flush = (outcome) => {
     if (!pending) return;
     const rec = { ...pending, outcome: outcome ?? { note: "no response recorded" } };
@@ -7958,22 +8177,26 @@ function router_default(pi) {
           const { provider, id } = splitKey(key);
           return ctx.modelRegistry.find(provider, id);
         };
-        const entryFor = (key) => p.allowed_models.find((m) => m.model === key);
+        const baseline = p.allowed_models.find((m) => m.id === p.baseline_model || m.model === p.baseline_model);
         if (request.reason === "direct") {
-          const m = sticky?.model ?? find(p.baseline_model);
-          return { model: m, thinkingLevel: sticky?.thinkingLevel ?? entryFor(p.baseline_model)?.thinking ?? "low" };
+          const m = sticky?.model ?? find(baseline.model);
+          return { model: m, thinkingLevel: sticky?.thinkingLevel ?? baseline.thinking };
         }
         flush();
         const messages = request.messages ?? [];
         const call = messages.filter((m) => m?.role === "assistant").length;
         const state = request.state ?? { blockedUntilCall: 0 };
         if (routingOff) {
-          const m = find(p.baseline_model);
-          pending = { type: "decision", id: ++decisionSeq, t: (/* @__PURE__ */ new Date()).toISOString(), call, reason: request.reason, rules: ["off_switch"], chosen: p.baseline_model, plugin: PLUGIN_VERSION, policy_version: p.version };
-          return { model: m, thinkingLevel: entryFor(p.baseline_model)?.thinking ?? "low" };
+          const m = find(baseline.model);
+          pending = { type: "decision", level: "call", id: ++decisionSeq, t: (/* @__PURE__ */ new Date()).toISOString(), call, reason: request.reason, rules: ["off_switch"], chosen: { model: baseline.model, tier: tierOf(p, baseline.model, baseline.thinking), thinking: baseline.thinking }, plugin: PLUGIN_VERSION, policy_version: p.version };
+          return { model: m, thinkingLevel: baseline.thinking };
         }
-        const prevKey = request.reason === "retry" && request.failed ? keyOf(request.failed.model) : request.previous ? keyOf(request.previous.model) : void 0;
-        const currentTier = prevKey && tierOfModel(p, prevKey) || p.start_tier;
+        const prevSel = request.reason === "retry" && request.failed ? request.failed : request.previous;
+        const prevKey = prevSel ? keyOf(prevSel.model) : void 0;
+        const prevThinking = prevSel?.thinkingLevel;
+        const ownEntry = prevKey ? lastChosen.get(prevKey) : void 0;
+        const ownTier = ownEntry ? ["cheap", "mid", "strong"].find((t) => p.tiers[t].includes(ownEntry)) : void 0;
+        const currentTier = ownTier || prevKey && tierOf(p, prevKey, prevThinking) || p.start_tier;
         const { features } = analyse(messages, {
           window: p.step_up.window_turns,
           editLimit: p.same_file_edit_limit,
@@ -7986,7 +8209,10 @@ function router_default(pi) {
           stepUpSignalsNeeded: p.step_up.signals_needed,
           stepDownProgressNeeded: p.step_down.progress_turns_needed
         });
-        const curKey = prevKey ?? modelForTier(p, currentTier).model;
+        const curEntry = modelForTier(p, currentTier);
+        const curKey = prevKey ?? curEntry.model;
+        const curThinking = ownEntry ? curEntry.thinking : prevThinking ?? curEntry.thinking;
+        const curEntryId = ownEntry ?? curEntry.id;
         const lifetime = find(curKey)?.promptCache?.short ?? p.cache_lifetime_seconds_default;
         const cache = cacheState(messages, Date.now(), lifetime, compactedSinceLastCall);
         const { prefix, out } = prefixTokens(messages);
@@ -7997,13 +8223,28 @@ function router_default(pi) {
           const google = !!m && (m.provider === "google" || String(m.api).startsWith("google"));
           return google && foreignToolCallInChain(messages, m.provider, m.id);
         };
+        const estimateTo = (t) => {
+          const target = modelForTier(p, t).model;
+          const a = pricesOf(ctx, curKey);
+          const b = pricesOf(ctx, target);
+          return a && b ? estimateSwitch(prefix, out, a, b, cache.warm, p.no_switch.horizon_calls, target === curKey) : void 0;
+        };
+        const latencyOf = (t) => {
+          const key = modelForTier(p, t).model;
+          const xs = messages.filter((m) => m?.role === "assistant" && `${m.provider}/${m.model}` === key && m.stopReason !== "error" && m.durationMs).map((m) => m.durationMs / 1e3).sort((x, y) => x - y);
+          return xs.length ? xs[Math.floor((xs.length - 1) / 2)] : null;
+        };
         let retry;
         if (request.reason === "retry") {
           const ls = state.lastSwitch;
+          const msg = String(request.failed?.message?.errorMessage ?? "");
           retry = {
             failedIsFirstAfterSwitch: !!(ls && prevKey === ls.to && ls.atCall === call),
-            revertTier: ls ? tierOfModel(p, ls.from) : void 0,
-            errorMessage: request.failed?.message?.errorMessage
+            revertTier: ls ? tierOf(p, ls.from, ls.fromThinking) : void 0,
+            errorMessage: msg.slice(0, 300),
+            // 4xx other than 429 points at the switch itself (for example a missing thought signature);
+            // timeouts, 429 and 5xx are the provider being busy.
+            errorKind: /\b(400|401|403|404|422)\b|INVALID_ARGUMENT|thought_signature/i.test(msg) && !/\b429\b/.test(msg) ? "rejected" : "transient"
           };
         }
         const d = decide({
@@ -8018,13 +8259,10 @@ function router_default(pi) {
           blockedUntilCall: state.blockedUntilCall,
           retry,
           startOfSubtask: false,
-          // level 2 (sub-tasks) is not wired yet; see KNOWN_GAPS.md
-          estimate: (to) => {
-            const a = pricesOf(ctx, curKey);
-            const b = pricesOf(ctx, modelForTier(p, to).model);
-            return a && b ? estimateSwitch(prefix, out, a, b, cache.warm, p.no_switch.horizon_calls) : void 0;
-          },
-          signatureUnsafe: (to) => sigUnsafe(modelForTier(p, to).model)
+          // a sub-task is routed by the subtask tool, at a fresh context
+          estimate: estimateTo,
+          signatureUnsafe: (to) => sigUnsafe(modelForTier(p, to).model),
+          latencySeconds: latencyOf
         });
         const chosen = modelForTier(p, d.tier);
         let model = find(chosen.model);
@@ -8035,15 +8273,20 @@ function router_default(pi) {
           model = sticky.model;
         }
         const chosenKey = keyOf(model);
-        const switched = chosenKey !== curKey;
+        const modelChanged = chosenKey !== curKey;
+        const effortChanged = !modelChanged && chosen.id !== curEntryId && chosen.thinking !== curThinking;
+        lastChosen.set(chosenKey, chosen.id);
+        const changeKind = modelChanged ? "model" : effortChanged ? "effort" : "none";
+        if (changeKind !== "none") switchAttempts[changeKind]++;
         const newState = {
           blockedUntilCall: d.blockedUntilCall,
-          lastSwitch: switched ? { from: curKey, to: chosenKey, atCall: call } : state.lastSwitch
+          lastSwitch: changeKind !== "none" ? { from: curKey, to: chosenKey, fromThinking: curThinking, toThinking: chosen.thinking, atCall: call } : state.lastSwitch
         };
         const stateChanged = JSON.stringify(newState) !== JSON.stringify(state) || request.state === void 0;
-        if (request.reason !== "retry" || !d.rules.includes("failed_switch_revert")) compactedSinceLastCall = false;
+        if (!d.rules.some((r) => r.startsWith("failed_switch_revert"))) compactedSinceLastCall = false;
         pending = {
           type: "decision",
+          level: "call",
           id: ++decisionSeq,
           t: (/* @__PURE__ */ new Date()).toISOString(),
           session: ctx.sessionManager?.getSessionId?.(),
@@ -8055,22 +8298,22 @@ function router_default(pi) {
           engine_input: features,
           engine_output: advice,
           rules,
-          current: { model: curKey, tier: currentTier },
-          chosen: { model: chosenKey, tier: d.tier, thinking: chosen.thinking },
-          switched,
+          current: { model: curKey, tier: currentTier, thinking: curThinking, reported_thinking: prevThinking ?? null },
+          chosen: { model: chosenKey, tier: d.tier, thinking: chosen.thinking, entry: chosen.id },
+          switched: changeKind !== "none",
+          change_kind: changeKind,
           cache,
           estimate: d.estimate ?? null,
           // stay/switch estimates for every usable tier, so a policy change can be replayed over the trace
           estimates_by_tier: Object.fromEntries(
-            ["cheap", "mid", "strong"].filter((t) => p.tiers[t].length > 0).map((t) => {
-              const a = pricesOf(ctx, curKey);
-              const b = pricesOf(ctx, modelForTier(p, t).model);
-              return [t, a && b ? estimateSwitch(prefix, out, a, b, cache.warm, p.no_switch.horizon_calls) : null];
-            })
+            ["cheap", "mid", "strong"].filter((t) => p.tiers[t].length > 0).map((t) => [t, estimateTo(t) ?? null])
           ),
           floors_touched: features.floors_touched,
           signature_unsafe_by_tier: Object.fromEntries(
             ["cheap", "mid", "strong"].filter((t) => p.tiers[t].length > 0).map((t) => [t, sigUnsafe(modelForTier(p, t).model)])
+          ),
+          latency_median_s_by_tier: Object.fromEntries(
+            ["cheap", "mid", "strong"].filter((t) => p.tiers[t].length > 0).map((t) => [t, latencyOf(t)])
           ),
           signature_bridge_on: !!p.signature_bridge,
           blocked_until_call: state.blockedUntilCall,
@@ -8087,7 +8330,109 @@ function router_default(pi) {
       }
     }
   });
-  pi.on("before_provider_request", (e) => {
+  pi.registerTool({
+    name: "subtask",
+    label: "Sub-task",
+    description: [
+      "Hand one self-contained piece of work to a fresh worker that does not see this conversation,",
+      "for example: reproduce a failure and report the traceback, find where a behaviour is implemented,",
+      "or write a focused test. Write a complete spec: the task, the files to start from, and when it is done.",
+      "The worker reports back what it found or changed. A routing policy picks the worker's model."
+    ].join(" "),
+    parameters: Type.Object({
+      task: Type.String({ description: "What the worker must do, with every fact it needs" }),
+      files: Type.Optional(Type.Array(Type.String(), { description: "Files or directories to start from" })),
+      done_when: Type.Optional(Type.String({ description: "How the worker knows it is finished" })),
+      difficulty: Type.Optional(Type.Union([Type.Literal("routine"), Type.Literal("hard")], { description: "Your estimate; the policy may still choose otherwise" }))
+    }),
+    async execute(_id, params, signal, _onUpdate, ctx) {
+      const started = Date.now();
+      if (!policy) return { content: [{ type: "text", text: "Sub-task not run: routing policy not loaded." }], isError: true };
+      const p = policy;
+      const spec = writeSpec({ task: String(params.task ?? ""), files: params.files, done_when: params.done_when });
+      const pseudo = [{ role: "user", content: spec }];
+      const { features } = analyse(pseudo, { window: p.step_up.window_turns, editLimit: p.same_file_edit_limit, enabled: p.signals, floorPrefixes: p.floors.map((f) => f.path_prefix) });
+      const startTier = p.start_tier;
+      const advice = params.difficulty === "hard" ? { tier: "strong", confidence: 0.6, reason: "caller marked the sub-task hard" } : safeAdvise(engine, { features, currentTier: startTier, stepUpSignalsNeeded: p.step_up.signals_needed, stepDownProgressNeeded: p.step_down.progress_turns_needed });
+      const parentSpent = spentSoFar(ctx.sessionManager?.getBranch?.()?.filter((x) => x?.type === "message").map((x) => x.message) ?? []) + subtasks.cost_usd;
+      const cold = { warm: false, idle_seconds: null, lifetime_seconds: p.cache_lifetime_seconds_default, reason: "start_of_subtask" };
+      const specTokens = Math.ceil(spec.length / 4);
+      const estimateTo = (t) => {
+        const b = pricesOf(ctx, modelForTier(p, t).model);
+        return b ? estimateSwitch(specTokens, 0, b, b, false, 1) : void 0;
+      };
+      const d = decide({
+        policy: p,
+        reason: "user",
+        currentTier: startTier,
+        advice,
+        features,
+        cache: cold,
+        spentUsd: parentSpent,
+        call: 0,
+        blockedUntilCall: 0,
+        startOfSubtask: true,
+        estimate: estimateTo,
+        signatureUnsafe: () => false
+      });
+      const chosen = modelForTier(p, d.tier);
+      const rec = {
+        type: "decision",
+        level: "subtask",
+        id: ++decisionSeq,
+        t: (/* @__PURE__ */ new Date()).toISOString(),
+        session: ctx.sessionManager?.getSessionId?.(),
+        plugin: PLUGIN_VERSION,
+        policy_version: p.version,
+        reason: "subtask",
+        engine: engine.name,
+        engine_input: features,
+        engine_output: advice,
+        rules: d.rules,
+        chosen: { model: chosen.model, tier: d.tier, thinking: chosen.thinking, entry: chosen.id },
+        context: { receives: "written spec only (no parent history)", spec_chars: spec.length, spec },
+        cache: cold,
+        estimate: estimateTo(d.tier) ?? null,
+        spent_usd_so_far: parentSpent
+      };
+      const r = await runSubtask(spec, { model: chosen.model, thinking: chosen.thinking, cwd: ctx.cwd ?? process.cwd(), timeoutSeconds: p.subtask.timeout_seconds, signal });
+      subtasks.count++;
+      subtasks.cost_usd += r.usage.cost;
+      const bm = subtasks.by_model[r.model ?? chosen.model] ??= { count: 0, cost_usd: 0 };
+      bm.count++;
+      bm.cost_usd += r.usage.cost;
+      rec.outcome = {
+        answered_by: r.model ?? null,
+        ok: r.ok,
+        turns: r.turns,
+        stop_reason: r.stopReason ?? null,
+        error: r.error ?? null,
+        usage: { input: r.usage.input, cache_read: r.usage.cacheRead, cache_write: r.usage.cacheWrite, output: r.usage.output },
+        cost_usd: r.usage.cost,
+        duration_ms: r.durationMs,
+        result_chars: r.text.length
+      };
+      rec.route_ms = Date.now() - started - r.durationMs;
+      writeRecord(rec);
+      recent.push(rec);
+      const head = `[sub-task on ${r.model ?? chosen.model} (${chosen.thinking}), ${r.turns} turns, $${r.usage.cost.toFixed(4)}${r.ok ? "" : `, FAILED: ${r.error}`}]`;
+      const body = r.text.length > p.subtask.max_result_chars ? r.text.slice(0, p.subtask.max_result_chars) + "\n[report truncated]" : r.text;
+      return { content: [{ type: "text", text: `${head}
+${body || "(no report)"}` }], details: { decision: rec.id }, isError: !r.ok };
+    }
+  });
+  pi.on("before_provider_request", async (e) => {
+    try {
+      const model = payloadModel(e?.payload);
+      if (model && pacer.limitFor(model)) {
+        lastPace = await pacer.wait(model, estimateTokens(e?.payload));
+        if (lastPace.wait_ms > 0) writeRecord({ type: "pace", t: (/* @__PURE__ */ new Date()).toISOString(), share: paceShare, ...lastPace });
+      } else {
+        lastPace = void 0;
+      }
+    } catch (err) {
+      writeRecord({ type: "router_error", t: (/* @__PURE__ */ new Date()).toISOString(), where: "pacer", error: String(err?.message ?? err) });
+    }
     if (!policy?.signature_bridge) return void 0;
     try {
       const { payload, added } = bridgeSignatures(e?.payload);
@@ -8102,8 +8447,24 @@ function router_default(pi) {
   });
   pi.on("message_end", async (e) => {
     const m = e?.message;
-    if (m?.role !== "assistant" || !pending) return;
+    if (m?.role !== "assistant") return;
     const u = m.usage ?? {};
+    const pace = lastPace;
+    lastPace = void 0;
+    writeRecord({
+      type: "call",
+      t: (/* @__PURE__ */ new Date()).toISOString(),
+      model: `${m.provider}/${m.model}`,
+      stop_reason: m.stopReason,
+      error: m.stopReason === "error" ? String(m.errorMessage ?? "").slice(0, 300) : null,
+      duration_ms: m.durationMs ?? null,
+      pace_wait_ms: pace?.wait_ms ?? 0,
+      pace_reason: pace?.reason ?? null,
+      est_tokens: pace?.est_tokens ?? null,
+      usage: { input: u.input, cache_read: u.cacheRead, cache_write: u.cacheWrite, output: u.output },
+      cost_usd: u.cost?.total ?? null
+    });
+    if (!pending) return;
     flush({
       answered_by: `${m.provider}/${m.model}`,
       stop_reason: m.stopReason,
@@ -8112,7 +8473,8 @@ function router_default(pi) {
       usage: { input: u.input, cache_read: u.cacheRead, cache_write: u.cacheWrite, output: u.output, reasoning: u.reasoning ?? null },
       cost_usd: u.cost?.total ?? null,
       cost_is_provider_billed: !!u.cost?.totalFromProvider,
-      duration_ms: m.durationMs ?? null
+      duration_ms: m.durationMs ?? null,
+      pace_wait_ms: pace?.wait_ms ?? 0
     });
   });
   pi.on("session_compact", async () => {
@@ -8142,6 +8504,9 @@ function router_default(pi) {
         pinnedModel: policy.baseline_model,
         pinnedPrices: pricesOf(ctx, policy.baseline_model)
       });
+      lastReceipt.switch_attempts = { ...switchAttempts };
+      lastReceipt.subtasks = { count: subtasks.count, cost_usd: subtasks.cost_usd, by_model: subtasks.by_model };
+      lastReceipt.total_cost_usd = lastReceipt.cost_usd + subtasks.cost_usd;
       writeRecord(lastReceipt);
       if (ctx.hasUI) ctx.ui.notify(receiptText(lastReceipt), "info");
       else console.error(receiptText(lastReceipt));
@@ -8215,12 +8580,16 @@ ${policyError}`);
   });
 }
 function explain(r) {
-  if (r.rules?.includes("off_switch")) return `Call ${r.call}: routing off, used ${r.chosen}.`;
-  const verb = r.switched ? `switched ${r.current.model} -> ${r.chosen.model}` : `stayed on ${r.chosen.model}`;
+  if (r.rules?.includes("off_switch")) return `Call ${r.call}: routing off, used ${r.chosen?.model ?? r.chosen}.`;
+  if (r.level === "subtask") {
+    const o = r.outcome ?? {};
+    return `Sub-task: sent a ${r.context?.spec_chars}-character spec (no history) to ${r.chosen.model} (${r.chosen.thinking}) [${r.chosen.tier}]. Engine ${r.engine} advised ${r.engine_output.tier} (${r.engine_output.reason}). Rules: ${r.rules.filter((x) => !x.startsWith("engine_advice")).join(", ") || "none"}. ${o.ok ? "Done" : "Failed"} in ${o.turns ?? "?"} turns, $${(o.cost_usd ?? 0).toFixed(4)}.`;
+  }
+  const what = r.change_kind === "model" ? `switched model ${r.current.model} -> ${r.chosen.model}` : r.change_kind === "effort" ? `kept ${r.chosen.model}, effort ${r.current.thinking} -> ${r.chosen.thinking}` : `stayed on ${r.chosen.model} (${r.chosen.thinking})`;
   const held = (r.rules ?? []).filter((x) => !x.startsWith("engine_advice")).join(", ") || "none";
-  const est = r.estimate ? ` Est. saving over ${r.estimate.horizon_calls} calls: $${r.estimate.saving_over_horizon_usd.toFixed(5)}.` : "";
-  const got = r.outcome?.answered_by ? ` Answered by ${r.outcome.answered_by}${r.outcome.provider_error ? " (provider error)" : ""}.` : "";
-  return `Call ${r.call} (${r.reason}): ${verb} [${r.chosen.tier}]. Engine ${r.engine} advised ${r.engine_output.tier} (${r.engine_output.reason}). Rules: ${held}. Cache ${r.cache.warm ? "warm" : "cold"}.${est}${got}`;
+  const est = r.estimate ? ` Next call: stay $${r.estimate.stay_next_call_usd.toFixed(5)} vs this choice $${r.estimate.switch_next_call_usd.toFixed(5)}; over ${r.estimate.horizon_calls} calls ${r.estimate.saving_over_horizon_usd >= 0 ? "saves" : "costs"} $${Math.abs(r.estimate.saving_over_horizon_usd).toFixed(5)} (estimate).` : "";
+  const got = r.outcome?.answered_by ? ` Answered by ${r.outcome.answered_by}${r.outcome.provider_error ? " (provider error)" : ""}; cached ${r.outcome.usage?.cache_read ?? 0} of ${(r.outcome.usage?.cache_read ?? 0) + (r.outcome.usage?.input ?? 0)} input tokens.` : "";
+  return `Call ${r.call} (${r.reason}): ${what} [${r.chosen.tier}]. Engine ${r.engine} advised ${r.engine_output.tier} (${r.engine_output.reason}). Rules: ${held}. Cache ${r.cache.warm ? "warm" : "cold"}.${est}${got}`;
 }
 export {
   router_default as default,

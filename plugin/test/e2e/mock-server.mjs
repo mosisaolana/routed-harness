@@ -13,6 +13,10 @@ const script = [
   { tool: "bash", args: { command: "true" } },
   { text: "Done." },
 ];
+if (process.env.MOCK_SCRIPT === "subtask") script.splice(0, script.length,
+  { tool: "subtask", args: { task: "Find where the failing test lives and report the traceback", files: ["app.py"], done_when: "traceback reported" } },
+  { text: "Report: the traceback points at app.py line 1. No files changed." },
+  { text: "Done." });
 if (process.env.MOCK_SCRIPT === "stepdown") script.splice(4, 1,
   { tool: "edit", args: { path: "app3.py", oldText: "a", newText: "b" } },
   { tool: "edit", args: { path: "app4.py", oldText: "a", newText: "b" } },

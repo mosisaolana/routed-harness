@@ -70,10 +70,17 @@ export function cacheState(messages: readonly any[], now: number, lifetimeSecond
 
 const M = 1_000_000;
 
-export function estimateSwitch(prefix: number, out: number, cur: Prices, next: Prices, warm: boolean, horizon: number): SwitchEstimate {
+/**
+ * keepsCache: the change keeps the provider's prompt cache (a change of reasoning effort on the
+ * same model). This is an assumption, checked after the call against the cached tokens the
+ * provider reports (decision record: outcome.usage.cache_read).
+ */
+export function estimateSwitch(prefix: number, out: number, cur: Prices, next: Prices, warm: boolean, horizon: number, keepsCache = false): SwitchEstimate & { keeps_cache_assumed: boolean } {
   const stayFirst = (prefix * (warm ? cur.cacheRead : cur.input) + out * cur.output) / M;
   const stayLater = (prefix * cur.cacheRead + out * cur.output) / M;
-  const switchFirst = (prefix * (next.input + next.cacheWrite) + out * next.output) / M;
+  const switchFirst = keepsCache
+    ? (prefix * (warm ? next.cacheRead : next.input) + out * next.output) / M
+    : (prefix * (next.input + next.cacheWrite) + out * next.output) / M;
   const switchLater = (prefix * next.cacheRead + out * next.output) / M;
   const stayH = stayFirst + (horizon - 1) * stayLater;
   const switchH = switchFirst + (horizon - 1) * switchLater;
@@ -87,6 +94,7 @@ export function estimateSwitch(prefix: number, out: number, cur: Prices, next: P
     switch_horizon_usd: switchH,
     saving_over_horizon_usd: stayH - switchH,
     horizon_calls: horizon,
+    keeps_cache_assumed: keepsCache,
   };
 }
 

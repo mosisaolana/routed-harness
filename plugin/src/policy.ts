@@ -6,8 +6,9 @@ export const TIER_ORDER = ["cheap", "mid", "strong"] as const;
 export type Tier = (typeof TIER_ORDER)[number];
 
 export interface ModelEntry {
+  id: string; // name used in tiers; defaults to the model ("provider/id") when not given
   model: string; // "provider/id"
-  thinking: string;
+  thinking: string; // reasoning effort sent with this entry
 }
 
 export interface Policy {
@@ -18,6 +19,8 @@ export interface Policy {
   start_tier: Tier;
   cost_ceiling_per_task_usd: number | null;
   latency_target_seconds: number | null;
+  subtask: { timeout_seconds: number; max_result_chars: number };
+  pacing?: { limits: Record<string, { tokens_per_minute?: number; requests_per_minute?: number }> };
   floors: { path_prefix: string; minimum_tier: Tier }[];
   signals: string[];
   provider_errors_are_signals: boolean;
@@ -51,7 +54,13 @@ export function checkPolicy(p: any): string[] {
   need(typeof p.version === "string", "version must be a quoted string");
   need(typeof p.tiers === "object" && p.tiers !== null, "tiers missing");
   need(Array.isArray(p.allowed_models) && p.allowed_models.length > 0, "allowed_models is empty");
-  const allowed = new Set<string>((p.allowed_models ?? []).map((m: any) => m?.model));
+  const ids = (p.allowed_models ?? []).map((m: any) => m?.id ?? m?.model);
+  need(new Set(ids).size === ids.length, "allowed_models: every entry needs a unique id (or a unique model when no id is given)");
+  for (const m of p.allowed_models ?? []) {
+    need(typeof m?.model === "string" && m.model.includes("/"), `allowed_models: model must be "provider/id" (${JSON.stringify(m?.model)})`);
+    need(typeof m?.thinking === "string", `allowed_models ${m?.id ?? m?.model}: thinking missing`);
+  }
+  const allowed = new Set<string>(ids);
   for (const t of TIER_ORDER) {
     const list = p.tiers?.[t];
     need(Array.isArray(list), `tiers.${t} must be a list (can be empty)`);
@@ -59,7 +68,18 @@ export function checkPolicy(p: any): string[] {
   }
   const nonEmpty = TIER_ORDER.filter((t) => (p.tiers?.[t] ?? []).length > 0);
   need(nonEmpty.length > 0, "every tier is empty");
-  need(allowed.has(p.baseline_model), "baseline_model is not in allowed_models");
+  need(allowed.has(p.baseline_model) || (p.allowed_models ?? []).some((m: any) => m?.model === p.baseline_model), "baseline_model is not in allowed_models");
+  need(p.latency_target_seconds === null || (typeof p.latency_target_seconds === "number" && p.latency_target_seconds > 0), "latency_target_seconds must be a positive number or null");
+  need(Number.isInteger(p.subtask?.timeout_seconds) && p.subtask.timeout_seconds > 0, "subtask.timeout_seconds must be a positive integer");
+  if (p.pacing !== undefined) {
+    need(typeof p.pacing?.limits === "object" && p.pacing.limits !== null, "pacing.limits must be a mapping of model id to limits");
+    for (const [m, l] of Object.entries<any>(p.pacing?.limits ?? {})) {
+      for (const k of ["tokens_per_minute", "requests_per_minute"]) {
+        if (l?.[k] !== undefined) need(Number.isInteger(l[k]) && l[k] > 0, `pacing.limits.${m}.${k} must be a positive integer`);
+      }
+    }
+  }
+  need(Number.isInteger(p.subtask?.max_result_chars) && p.subtask.max_result_chars > 0, "subtask.max_result_chars must be a positive integer");
   need(isTier(p.start_tier), "start_tier must be cheap, mid or strong");
   for (const f of p.floors ?? []) {
     need(typeof f?.path_prefix === "string", "floor without path_prefix");
@@ -84,6 +104,7 @@ export function loadPolicy(path: string): Policy {
   const raw = parse(readFileSync(path, "utf8"));
   const errs = checkPolicy(raw);
   if (errs.length) throw new Error(`policy ${path} failed checks:\n- ${errs.join("\n- ")}`);
+  for (const m of raw.allowed_models) m.id = m.id ?? m.model;
   return raw as Policy;
 }
 
@@ -111,11 +132,24 @@ export function moveTier(p: Policy, t: Tier, n: number): Tier {
   return u[Math.max(0, Math.min(u.length - 1, i + n))];
 }
 
-export function modelForTier(p: Policy, t: Tier): ModelEntry {
-  const id = p.tiers[snapUp(p, t)][0];
-  return p.allowed_models.find((m) => m.model === id)!;
+export function entryById(p: Policy, id: string): ModelEntry | undefined {
+  return p.allowed_models.find((m) => (m.id ?? m.model) === id);
 }
 
+/** The first entry of the tier (after snapping to a usable tier). */
+export function modelForTier(p: Policy, t: Tier): ModelEntry {
+  const id = p.tiers[snapUp(p, t)][0];
+  const e = entryById(p, id)!;
+  return { ...e, id: e.id ?? e.model };
+}
+
+/** Tier of a physical model at a reasoning effort; with no exact match, the lowest tier using that model. */
+export function tierOf(p: Policy, model: string, thinking?: string): Tier | undefined {
+  const exact = TIER_ORDER.find((t) => p.tiers[t].some((id) => { const e = entryById(p, id); return e?.model === model && (thinking === undefined || e?.thinking === thinking); }));
+  return exact ?? TIER_ORDER.find((t) => p.tiers[t].some((id) => entryById(p, id)?.model === model));
+}
+
+/** Kept for older callers: tier of a model at any effort. */
 export function tierOfModel(p: Policy, model: string): Tier | undefined {
-  return TIER_ORDER.find((t) => p.tiers[t].includes(model));
+  return tierOf(p, model);
 }

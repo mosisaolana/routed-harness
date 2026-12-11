@@ -1,4 +1,4 @@
-# Router plugin (v0.1.2)
+# Router plugin (v0.3.0)
 
 A Pi 1.8.0 extension that routes each model call between tiers of models, under the rules in `policy/policy.yaml`.
 
@@ -10,6 +10,13 @@ Tags: **[observed]** seen in my own runs, **[docs]** from Pi's documentation, **
 - Pi calls its `route(request, ctx)` before every request. The request carries the conversation, the reason (`user`, `continuation`, `retry`, `direct`), the previous model and, on a retry, the failed request. [docs]
 - `route()` returns the physical model and thinking level. Small router state (failed-switch block, last switch) is stored on the session branch and survives compaction. [docs]
 - `/route off` uses `pi.setModel` to put Pi back on a single pinned model. This is the same call tested in `tests/midrun/`. [observed]
+
+## Two levels of routing
+
+| Level | When | What the work receives | Cost of the choice |
+|---|---|---|---|
+| 1. Between calls | Before every LLM call in a task (`route()`) | Pi's full history, untouched; the plugin never rewrites the request | A model change loses the prompt cache (priced before it happens); an effort change on the same model is assumed to keep it (checked against reported cached tokens) |
+| 2. Sub-tasks | When the agent calls the `subtask` tool | Only a written spec: task, files, when it is done, what to report (`src/subtask.ts`) | The child starts with no cache, so any tier costs only its own fresh context; recorded as one `level: "subtask"` decision with the child's usage |
 
 ## The path of one call
 
@@ -99,11 +106,22 @@ End-to-end results on 9 Dec 2026, Pi 1.8.0, Node 22.23.5 [mock]. The mock provid
 
 These runs test the plugin's logic and its wiring into Pi. They do not test any real model. Real runs on Gemini through Harbor are the next step.
 
+## Credits
+
+- The sub-task process handling in `src/subtask.ts` follows Pi's example extension `examples/extensions/subagent/index.ts` (@earendil-works/pi-coding-agent 1.8.0, MIT): a child `pi --mode json -p --no-session` whose `message_end` events carry usage, and the way the `pi` binary is found. Written here: one task per call, model and effort chosen by the routing policy, no extensions in the child, the written spec, and the decision record.
+- Everything else in `plugin/`, `harbor_agent/` and `scripts/` is my own.
+
+## Pacing
+
+`src/pacer.ts` keeps each model under its per-minute token and request budget (policy `pacing`), waiting before a request when needed. Pi 1.8.0 does not retry Gemini's free-tier 429, because the message contains "billing" and "quota exceeded", which Pi lists as permanent limit errors (`pi-ai/dist/utils/retry.js`). The budget is per process and divided by `pace_share` (the number of trials running at once). Sub-task children run without extensions, so they are not paced; a sub-task that hits a limit fails alone and the parent is told.
+
+Every model call writes a `call` record (all configurations), with `duration_ms` and `pace_wait_ms`. Pi's timer starts before the pacing hook, so latency = duration minus wait.
+
 ## Known limits (v0.1.0)
 
 - The test pool has one provider. The brief needs 2+ providers with the priciest at least 3x the cheapest.
-- Level 2 routing (sub-tasks with a written spec) is not wired. `start_of_subtask` is always false.
-- The latency target is not checked (its value is open in the policy).
+- The agent decides when to call `subtask`; in a run where it never does, level 2 is not exercised.
+- After a step up from Gemini to Mistral mid-task, a step back down to Gemini waits for a safe point (signature guard), so a task that climbs to Mistral usually finishes there.
 - Thought signatures: the 400 error after a Gemini-to-Gemini switch has been seen twice (8 Dec, 10 Dec). Its cause was read in Pi's Google provider. The bridge (Google's documented placeholder) is unit-tested but not yet tested against Gemini. Google warns it can lower model quality.
 - Cache lifetime for Gemini is a guess (300 s), because Pi's catalog has no value for it.
 - The `score` engine's weights are hand-set, not fitted.

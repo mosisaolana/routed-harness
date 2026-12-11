@@ -16,12 +16,14 @@ export interface DecideInput {
   spentUsd: number;
   call: number; // index of this routed call in the session (0-based)
   blockedUntilCall: number; // no switching while call < this
-  retry?: { failedIsFirstAfterSwitch: boolean; revertTier?: Tier; errorMessage?: string };
+  retry?: { failedIsFirstAfterSwitch: boolean; revertTier?: Tier; errorMessage?: string; errorKind?: "rejected" | "transient" };
   startOfSubtask: boolean;
   /** Price the switch to a candidate tier; undefined if prices are unknown. */
   estimate: (to: Tier) => SwitchEstimate | undefined;
   /** True if switching to this tier would break the signature rule now. */
   signatureUnsafe: (to: Tier) => boolean;
+  /** Median seconds per call seen for this tier's model in this session, or null if not seen yet. */
+  latencySeconds?: (to: Tier) => number | null;
 }
 
 export interface Decision {
@@ -47,7 +49,7 @@ export function decide(i: DecideInput): Decision {
       blocked = i.call + p.after_failed_switch.block_switching_turns;
       let t = snapUp(p, i.retry.revertTier);
       const f = applyFloors(p, i.features, t, rules);
-      rules.unshift("failed_switch_revert");
+      rules.unshift(`failed_switch_revert:${i.retry.errorKind ?? "unknown"}`);
       return { tier: f, switched: f !== cur, rules, blockedUntilCall: blocked };
     }
     rules.push("retry_stay_on_failed_model");
@@ -102,7 +104,9 @@ export function decide(i: DecideInput): Decision {
       if (!estimate) {
         target = cur;
         rules.push("no_switch:prices_unknown");
-      } else if (estimate.saving_over_horizon_usd <= 0) {
+      } else if (estimate.switch_cost_usd > 0 && estimate.saving_over_horizon_usd <= 0) {
+        // The rule protects a warm cache: it applies only to a change that loses the cache.
+        // An effort change on the same model keeps it (switch_cost_usd 0) and is not held here.
         target = cur;
         rules.push("no_switch:saving_below_switch_cost");
       }
@@ -116,8 +120,15 @@ export function decide(i: DecideInput): Decision {
     rules.push("signature_guard");
   }
 
-  // Rule 3: latency target is not checked yet (value is open in the policy).
-  if (p.latency_target_seconds !== null) rules.push("latency_target_not_implemented");
+  // Rule 3: latency target. A step up onto a model whose calls in this session have been slower
+  // than the target (median) is held. A model not seen yet in the session is not held.
+  if (p.latency_target_seconds !== null && tierIndex(target) > tierIndex(cur) && i.latencySeconds) {
+    const sec = i.latencySeconds(target);
+    if (sec !== null && sec > p.latency_target_seconds) {
+      target = cur;
+      rules.push(`latency_target:${sec.toFixed(1)}s>${p.latency_target_seconds}s`);
+    }
+  }
 
   // Rule 4: floors, last.
   target = applyFloors(p, i.features, target, rules);
