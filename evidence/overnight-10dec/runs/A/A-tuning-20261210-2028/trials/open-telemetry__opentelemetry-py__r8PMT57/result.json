@@ -1,0 +1,140 @@
+{
+    "schema_version": 1,
+    "id": "4af68e7a-c52e-4b53-ae74-75ed0b9d0e93",
+    "task_name": "swe-rebench/open-telemetry__opentelemetry-python-4891",
+    "trial_name": "open-telemetry__opentelemetry-py__r8PMT57",
+    "trial_uri": "file:///home/mosisa/routed-harness/jobs/A-tuning-20261210-2028/open-telemetry__opentelemetry-py__r8PMT57",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "open-telemetry__opentelemetry-python-4891",
+        "ref": "sha256:19ec3cc707536165ad5ae8a33325d1e2d2d72496509fe222d0011e0520b03762"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "a8404d2551f0aa99d649f5b0dd7666966ac9a078951e28f602a2b76ea3140415",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/open-telemetry__opentelemetry-python-4891",
+            "ref": "sha256:19ec3cc707536165ad5ae8a33325d1e2d2d72496509fe222d0011e0520b03762",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "open-telemetry__opentelemetry-py__r8PMT57",
+        "trials_dir": "jobs/A-tuning-20261210-2028",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": 3.0,
+        "agent": {
+            "name": "harbor_agent.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "mistral/mistral-medium-latest",
+            "base_url": null,
+            "model_api_key_name": "MISTRAL_API_KEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "routing": "off"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "6f7b2b3f-dc17-41ce-a63b-a311400b563e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "mistral-medium-latest",
+            "provider": "mistral"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null,
+        "model_usage": {
+            "mistral/mistral-medium-latest": {
+                "n_input_tokens": 0,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 0,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-10T20:43:17.121396Z",
+    "finished_at": "2026-12-10T20:47:15.789385Z",
+    "environment_setup": {
+        "started_at": "2026-12-10T20:43:17.165080Z",
+        "finished_at": "2026-12-10T20:43:36.519837Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-10T20:43:36.519871Z",
+        "finished_at": "2026-12-10T20:46:44.147119Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-10T20:46:44.148014Z",
+        "finished_at": "2026-12-10T20:46:51.756077Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-10T20:46:54.327524Z",
+        "finished_at": "2026-12-10T20:47:01.214570Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,11 @@
+task,classification,reward,why,cost_usd_receipt,cost_usd_parent_only,subtasks,switch_attempts,cost_usd_harbor,pinned_cost_usd_estimate,calls,switches,provider_errors,cache_hit_rate,input_tokens,cache_tokens,output_tokens,call_latency_median_s,call_latency_p90_s,agent_seconds,model_mix,decision_records,call_latencies_s,pace_wait_s,trial
+swe-rebench/aws__bedrock-agentcore-sdk-python-279_interface,pass,1.0,reward 1.0,,,0,{},0.06465874800000002,,,0,,,907478,870144,10543,,,267.221843,{},0,[],0.0,aws__bedrock-agentcore-sdk-pytho__FkpC6J2
+swe-rebench/line__line-bot-sdk-python-981_interface,pass,1.0,reward 1.0,,,0,{},0.18151742399999998,,,0,,,3468030,3409152,34170,,,576.450234,{},0,[],0.0,line__line-bot-sdk-python-981_in__8D3cKDB
+swe-rebench/modelcontextprotocol__python-sdk-1864,pass,1.0,reward 1.0,,,0,{},0.098385892,,,0,,,1914357,1862656,11760,,,363.627067,{},0,[],0.0,modelcontextprotocol__python-sdk__QNuoVcn
+swe-rebench/olofk__fusesoc-776_interface,pass,1.0,reward 1.0,,,0,{},0.133761232,,,0,,,2779709,2724736,18957,,,408.372872,{},0,[],0.0,olofk__fusesoc-776_interface__qJbsB3v
+swe-rebench/open-telemetry__opentelemetry-python-4891,pass,1.0,reward 1.0,,,0,{},0.09667433599999999,,,0,,,1664415,1616768,14979,,,235.848457,{},0,[],0.0,open-telemetry__opentelemetry-py__Seg2eMS
+swe-rebench/researchobject__ro-crate-py-248,pass,1.0,reward 1.0,,,0,{},0.12278446399999997,,,0,,,2235953,2187392,21521,,,376.173857,{},0,[],0.0,researchobject__ro-crate-py-248__zA3N5qp
+swe-rebench/scipp__plopp-513,fail,0.0,reward 0.0,,,0,{},0.12266830399999996,,,0,,,2363453,2310272,18557,,,545.427296,{},0,[],0.0,scipp__plopp-513__VdrZwt3
+swe-rebench/sigstore__sigstore-python-1652,fail,0.0,reward 0.0,,,0,{},0.179573372,,,0,,,4114219,4050176,24344,,,394.01136,{},0,[],0.0,sigstore__sigstore-python-1652__KwjY7eR
+swe-rebench/tox-dev__sphinx-autodoc-typehints-607,harness_error,,VerifierTimeoutError: Verifier execution timed out after 3000.0 seconds,,,0,{},0.24866243599999993,,,0,,,5447359,5374208,41490,,,853.940904,{},0,[],0.0,tox-dev__sphinx-autodoc-typehint__BYjamkM
+swe-rebench/tox-dev__tox-3683,fail,0.0,reward 0.0,,,0,{},0.12964217200000006,,,0,,,2620004,2561536,17525,,,408.913964,{},0,[],0.0,tox-dev__tox-3683__fQ8n9VL

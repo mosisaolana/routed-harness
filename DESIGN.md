@@ -31,16 +31,39 @@ Before each call (`plugin/src/pricing.ts`), with prices per million tokens from 
 - **Switch, next call** = prefix x (new input price + new cache-write price) + output x new output price. This is where the cache-write premium enters.
 - **Over N calls** (N = 5): stay and switch totals, where later calls on either model read their own cache. Saving = stay - switch.
 
-The no-switch rule holds a step down that changes the model when the cache is warm and the saving over 5 calls is not positive. An effort-only change keeps the cache **[assumed]**, so the rule does not apply to it.
+The no-switch rule holds a step down that changes the model when the cache is warm and the saving over 5 calls is not positive. An effort-only change keeps the cache **[assumed]**, so the rule does not apply to it. The measurement below shows this is false for Gemini (KNOWN_GAPS.md 11).
 
 After the call, the record gets the provider's reported input, cached, cache-write and output tokens and cost, so every estimate can be checked against what happened.
+
+### Checked against what the providers reported
+
+`scripts/switch_check.py` compares, for every call decision, the estimate logged before the call with the cost of the provider-reported usage after it. On D's tuning run (`runs/D/D-tuning-20261211-0803/switch_check.md`, 600 decisions) **[observed]**:
+
+| Decision | n | Reported / estimated cost (median) | Why they differ |
+|---|---|---|---|
+| Model switch, Gemini to DeepSeek | 9 | 0.70x (IQR 0.42-0.82) | The prefix estimate is close (+6% median), but DeepSeek served 2,048 to 2,304 tokens from cache on the very first call after the switch: the system prompt and tool definitions, cached from earlier sessions of the same account. The model assumes a fully cold cache, so it over-estimates a switch's cost |
+| Effort change, Flash-Lite low to high | 9 | 6.1x | Gemini reported **0 cached tokens on all 9** first calls at the new effort, with the cache warm by time. The model assumes an effort change keeps the cache. That assumption is false for Gemini |
+| Stay on the same model and effort | 582 | 1.48x (DeepSeek 1.25x, Flash-Lite 2.26x) | Each call adds an uncached suffix (the new tool result) and its output size varies (reasoning); the estimate uses recent medians. Gemini's implicit cache covered a median 83% of the prompt, DeepSeek's 99% |
+
+Worked example (tox-3683, call 5): the agent had 2 failure signals in its last 3 turns; the rules engine advised strong; the step-up rule moved mid (Flash-Lite, high) to strong (DeepSeek). Estimated next call: stay $0.00020, switch $0.00485 (3,563-token prefix, all at full input price). Reported: $0.00309, with 2,176 of 4,190 prompt tokens cached.
+
+**When a switch pays.** A step up is never a saving; it is made for the task. A step down from DeepSeek to Flash-Lite pays only if the task continues long enough for the cheaper warm calls to repay the cold first call (catalog prices, 124 output tokens per call, the median reported):
+
+| Prefix (tokens) | Saving per warm call | One-off cost of the cold first call | Calls to pay back |
+|---|---|---|---|
+| 5,000 | $0.00025 | $0.00135 | 5.4 |
+| 20,000 | $0.00046 | $0.00540 | 11.7 |
+| 50,000 | $0.00088 | $0.01350 | 15.3 |
+| 100,000 | $0.00158 | $0.02700 | 17.1 |
+
+With a 5-call horizon, the no-switch rule holds a step down once the prefix passes about 5,000 tokens, which in these tasks happens within the first ten calls; after that a step down is only made at a cheap moment (cold cache).
 
 ## 4. What each switch loses
 
 | Switch | Loses | Evidence |
 |---|---|---|
-| Effort only, same model (cheap to mid, mid to cheap) | Nothing expected: same model, same prefix, the thought signatures stay valid | Pi keeps signatures when provider and model match **[read]**: pi-ai `dist/api/google-shared.js`, tool-call branch. Cache kept: **[assumed]**, checked against `cache_read` in the records |
-| Gemini to DeepSeek (mid to strong) | The prompt cache (the first DeepSeek call pays full input price). Gemini's thinking is not carried over: Pi sends an empty `reasoning_content` on the earlier messages, which DeepSeek expects | Cache loss **[read]** (virtual-model docs: switching loses the prompt cache). Empty reasoning content **[read]**: pi-ai `dist/api/openai-completions.js`, `requiresReasoningContentOnAssistantMessages`. Accepted by DeepSeek: **[observed]**, smoke run D-smoke-20261211-0520 (sigstore-python-1652): 7 Flash-Lite calls, then 45 v4-pro calls after the step up, 0 provider errors |
+| Effort only, same model (cheap to mid, mid to cheap) | Nothing expected: same model, same prefix, the thought signatures stay valid | Pi keeps signatures when provider and model match **[read]**: pi-ai `dist/api/google-shared.js`, tool-call branch. Cache kept: **[assumed]**, and **false for Gemini [observed]**: on all 9 first calls after a low-to-high effort change, Gemini reported 0 cached tokens (`runs/D/D-tuning-20261211-0803/switch_check.md`). So an effort change on Gemini also costs a cold prompt |
+| Gemini to DeepSeek (mid to strong) | The prompt cache (the first DeepSeek call pays full input price). Gemini's thinking is not carried over: Pi sends an empty `reasoning_content` on the earlier messages, which DeepSeek expects | Cache loss **[read]** (virtual-model docs: switching loses the prompt cache), but **partial [observed]**: DeepSeek served about 2,200 tokens (system prompt and tools) from cache on the first call after each of 9 switches. Empty reasoning content **[read]**: pi-ai `dist/api/openai-completions.js`, `requiresReasoningContentOnAssistantMessages`. Accepted by DeepSeek: **[observed]**, smoke run D-smoke-20261211-0520 (sigstore-python-1652): 7 Flash-Lite calls, then 45 v4-pro calls after the step up, 0 provider errors |
 | DeepSeek or another model back to Gemini, mid-task | The thought signatures of every tool call written by the other model: Pi drops them, and Gemini 3 rejects the next request (HTTP 400) | **[observed]** twice: `tests/midrun/` (8 Dec) and Harbor run `smoke-routed-pyjwt` call 7 (10 Dec). Cause **[read]** in `google-shared.js`. Policy: the signature guard holds this switch until a safe point |
 | Any switch into a sub-task | The child gets no history, only the spec | By construction (section 2) |
 
@@ -54,7 +77,7 @@ Gemini's free tier answers a request over its per-minute input-token limit with 
 
 ## 7. Compaction
 
-A compaction summary is a `direct` request: the router returns the previous model and makes no decision. After a `session_compact` event, the next call is treated as a cold cache (a cheap moment for a switch). Router state (failed-switch block, last switch) is returned from `route()` and stored on the session branch, so it survives compaction **[read]**: Pi docs, virtual models.
+A compaction summary is a `direct` request: the router returns the previous model and makes no decision. After a `session_compact` event, the next call is treated as a cold cache (a cheap moment for a switch). Router state (failed-switch block, last switch) is returned from `route()` and stored on the session branch, so it survives compaction **[read]**: Pi docs, virtual models. In the graded runs no compaction happened: of 942 call decisions in `traces/`, none has cache reason `after_compaction` **[observed]**; the path is covered by a unit test only.
 
 ## 8. The mid-run model-change finding (Requirement 9)
 
@@ -64,3 +87,29 @@ A compaction summary is a `direct` request: the router returns the previous mode
 ## 9. Off-switch
 
 `/route off` puts Pi on the baseline model with `pi.setModel`, and `ROUTER_OFF=1` does the same for non-interactive runs. Configuration A runs with routing off: the plugin loads only to write the receipt.
+
+## 10. Why routing saved nothing with this pool
+
+The pool meets the brief's price rule on the list: DeepSeek v4-pro costs 4.4x Flash-Lite per input token. What an agent pays is mostly cached input, and the two providers cache very differently **[observed]**, on the tuning runs' graded trials:
+
+| | A (DeepSeek, pinned) | B (Flash-Lite, pinned) |
+|---|---|---|
+| Prompt tokens served from cache | 97.5% | 86.4% |
+| Prompt tokens per graded trial (mean) | 1.51 M | 1.74 M |
+| Effective cost per million prompt tokens (all costs / all prompt tokens) | $0.119 | $0.086 |
+
+The effective gap is 1.4x, not 4.4x, and Flash-Lite used more tokens per task. On the four tasks both graded, B cost $0.08-0.19 per task against A's $0.09-0.21. Routing can only save the difference between tiers, so with this pool there was little to save, and D, which also paid for cold caches at each switch, cost about what A did. Source: `runs/A/`, `runs/B/` summaries; computed in RESULTS.md.
+
+## 11. Findings outside the brief (Ownership)
+
+Each was found while building or running the plugin and is backed by a file or a trace:
+
+1. **Pi drops Gemini thought signatures written by another model**, so a mid-task switch onto Gemini fails with HTTP 400 (`pi-ai/dist/api/google-shared.js`, tool-call branch; smoke run `smoke-routed-pyjwt` call 7). Section 4.
+2. **Pi treats Gemini's free-tier 429 as permanent** because its text contains "quota exceeded" (`pi-ai/dist/utils/retry.js`), so a rate limit ends the run instead of waiting (overnight runs, 10 Dec). Section 6.
+3. **Pi's call timer starts before the request hook** (`google-generative-ai.js`), so pacing waits inflate `durationMs`. Section 6.
+4. **Pi turns its default "medium" effort into "high" on deepseek-v4-pro** (`models.js`, `clampThinkingLevel`), so "default effort" for configuration A is high.
+5. **Pi sends an empty `reasoning_content` for other models' messages to DeepSeek** (`openai-completions.js`), and DeepSeek accepts it (9 switches, 0 refusals).
+6. **Gemini does not keep the prompt cache across an effort change** on the same model: 0 cached tokens on 9 of 9 first calls (section 3). The policy assumed it would.
+7. **DeepSeek caches the shared prefix across sessions**: about 2,200 tokens cached on the first call after a switch (section 3), and 99.7% of a 20,407-token prompt cached after an idle gap the plugin judged cold.
+8. **Mistral's free plan returned HTTP 402 `billing_no_api_budget_configured` on every request** (10 Dec), so the pool moved to DeepSeek (POLICY.md v0.7).
+9. **Gemini Flash-Lite's free tier is 500 requests per day per project**, and Pi's retries of 503 answers count against it (quota id in the 429 responses, 11 Dec).

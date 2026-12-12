@@ -1,0 +1,11 @@
+# The first 10 tuning tasks: configuration F (harness comparison).
+swe-rebench/sigstore__sigstore-python-1652
+swe-rebench/researchobject__ro-crate-py-248
+swe-rebench/open-telemetry__opentelemetry-python-4891
+swe-rebench/aws__bedrock-agentcore-sdk-python-279_interface
+swe-rebench/line__line-bot-sdk-python-981_interface
+swe-rebench/modelcontextprotocol__python-sdk-1864
+swe-rebench/olofk__fusesoc-776_interface
+swe-rebench/tox-dev__tox-3683
+swe-rebench/tox-dev__sphinx-autodoc-typehints-607
+swe-rebench/scipp__plopp-513

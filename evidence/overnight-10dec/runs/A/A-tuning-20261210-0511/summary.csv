@@ -1,0 +1,2 @@
+task,classification,reward,why,cost_usd_receipt,cost_usd_parent_only,subtasks,switch_attempts,cost_usd_harbor,pinned_cost_usd_estimate,calls,switches,provider_errors,cache_hit_rate,input_tokens,cache_tokens,output_tokens,call_latency_median_s,call_latency_p90_s,agent_seconds,model_mix,decision_records,call_latencies_s,pace_wait_s,trial
+swe-rebench/aws__bedrock-agentcore-sdk-python-279_interface,harness_error,,EnvironmentStartTimeoutError: Environment start timed out after 1800.0 seconds,,,0,{},,,,0,,,,,,,,,{},0,[],0.0,aws__bedrock-agentcore-sdk-pytho__WpiCt26

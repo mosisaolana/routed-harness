@@ -4,7 +4,7 @@ A routing plugin for the Pi coding agent (Pi 1.8.0). Before every model call it 
 
 Author: Mosisa Olana
 
-Frozen tag for the held-out runs: `final-frozen` (see HELDOUT.md for the task draw made after the tag).
+Frozen tag for the held-out runs: `final-frozen` (commit `3d3a490`, 11 Dec 08:53 EAT). The held-out list arrived at 14:35 EAT; nothing under `plugin/` or `policy/` changed after the tag (see HELDOUT.md).
 
 ## Install
 
@@ -88,3 +88,33 @@ node plugin/replay.ts --policy <changed-policy.yaml> traces/D/*/*.jsonl   # poli
 | `TUNING.md`, `tuning_tasks*.txt` | How the tuning tasks were picked (fixed rule and seed) |
 | `traces/`, `runs/` | JSONL decision traces with task outcomes, and per-job summaries |
 | `RESULTS.md`, `CLAIMS.md`, `REPLAY.md`, `MEMO.md`, `FAILURES.md`, `PREDICTIONS.md`, `KNOWN_GAPS.md` | Findings and their evidence |
+
+## What I built, and what comes from elsewhere
+
+**Written for this project (Mosisa Olana):**
+
+- The routing plugin (`plugin/`): the virtual model `router/auto`, failure signals, two engines behind one interface, switch pricing from prefix size, cache state and catalog prices, the decision order with floors last, the signature guard, the pacer for provider limits, sub-task routing with a written spec, decision records and receipts, `/route`, the off-switch, and 34 unit tests plus an end-to-end test against a mock provider.
+- The policy (`policy/policy.yaml`, `POLICY.md`) and its version history, each change tied to the run that caused it.
+- The Harbor agent that installs Pi with the plugin in each task container (`harbor_agent/routed_pi.py`) and the one-command runner for every configuration (`scripts/run_config.sh`).
+- The evaluation: tuning-set selection rule (`TUNING.md`, `scripts/select_tuning.py`), trace collection with a key scan (`scripts/collect_job.py`), the analysis (`scripts/analyze.py`), the policy replay (`scripts/replay.ts`), the estimate-versus-bill check (`scripts/switch_check.py`) and `/route explain` from traces (`scripts/route_explain.ts`).
+- The findings in DESIGN.md §10–11 and every report file.
+
+**Used, not copied into this repository:**
+
+- **Pi** (`@earendil-works/pi-coding-agent` 1.8.0) is installed with npm and loads the plugin. No Pi source is in this repository. The sub-task process handling follows the pattern of Pi's example extension `examples/extensions/subagent` (credited in `plugin/README.md`); the code is written for this plugin.
+- **Harbor** 0.28.0 runs the tasks; **SWE-rebench** supplies them.
+- **`yaml`** (npm) is bundled into `plugin/dist/router.js`; **esbuild** builds it.
+- Model providers: Google Gemini (Flash-Lite) and DeepSeek (v4-pro).
+
+## Reproduce
+
+```bash
+scripts/install.sh                                   # build + 34 tests
+scripts/run_config.sh O heldout_tasks.txt            # oracle: tasks pass in your environment
+scripts/run_config.sh D heldout_tasks.txt 1 heldout  # any of A B D E F I O
+python3 scripts/collect_job.py jobs/<job> --config D --key-env GEMINI_API_KEY DEEPSEEK_API_KEY
+python3 scripts/analyze.py --set heldout             # the RESULTS.md tables
+node scripts/replay.ts --policy replay/policy-v0.8.yaml traces/D/D-tuning-20261211-0803/*.jsonl
+python3 scripts/switch_check.py traces/D/D-tuning-20261211-0803/*.jsonl
+node --no-warnings scripts/route_explain.ts --sample 5 traces/D/<held-out job>/*.jsonl
+```

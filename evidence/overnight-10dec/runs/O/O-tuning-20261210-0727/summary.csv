@@ -1,0 +1,13 @@
+task,classification,reward,why,cost_usd_receipt,cost_usd_parent_only,subtasks,switch_attempts,cost_usd_harbor,pinned_cost_usd_estimate,calls,switches,provider_errors,cache_hit_rate,input_tokens,cache_tokens,output_tokens,call_latency_median_s,call_latency_p90_s,agent_seconds,model_mix,decision_records,call_latencies_s,pace_wait_s,trial
+swe-rebench/aws__bedrock-agentcore-sdk-python-279_interface,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,2.330151,{},0,[],0.0,aws__bedrock-agentcore-sdk-pytho__Mjtz7tT
+swe-rebench/gammapy__gammapy-6409,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,21.676053,{},0,[],0.0,gammapy__gammapy-6409__f7KpK6D
+swe-rebench/line__line-bot-sdk-python-981_interface,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,3.355006,{},0,[],0.0,line__line-bot-sdk-python-981_in__x8kuD6W
+swe-rebench/modelcontextprotocol__python-sdk-1864,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,2.420253,{},0,[],0.0,modelcontextprotocol__python-sdk__rL9UPUH
+swe-rebench/oemof__tespy-921,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,6.430695,{},0,[],0.0,oemof__tespy-921__dg5XbqL
+swe-rebench/olofk__fusesoc-776_interface,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,20.26089,{},0,[],0.0,olofk__fusesoc-776_interface__iW5UnqL
+swe-rebench/open-telemetry__opentelemetry-python-4891,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,3.329741,{},0,[],0.0,open-telemetry__opentelemetry-py__5V2wCx2
+swe-rebench/researchobject__ro-crate-py-248,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,2.903052,{},0,[],0.0,researchobject__ro-crate-py-248__RDD7uyL
+swe-rebench/scipp__plopp-513,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,20.329563,{},0,[],0.0,scipp__plopp-513__ZU3Macc
+swe-rebench/sigstore__sigstore-python-1652,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,11.878693,{},0,[],0.0,sigstore__sigstore-python-1652__L4uEEWP
+swe-rebench/tox-dev__sphinx-autodoc-typehints-607,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,2.315382,{},0,[],0.0,tox-dev__sphinx-autodoc-typehint__RPBPfGJ
+swe-rebench/tox-dev__tox-3683,pass,1.0,reward 1.0,,,0,{},,,,0,,,,,,,,6.600058,{},0,[],0.0,tox-dev__tox-3683__FWTAFms

@@ -1,0 +1,6 @@
+task,classification,reward,why,cost_usd_receipt,cost_usd_parent_only,subtasks,switch_attempts,cost_usd_harbor,pinned_cost_usd_estimate,calls,switches,provider_errors,cache_hit_rate,input_tokens,cache_tokens,output_tokens,call_latency_median_s,call_latency_p90_s,agent_seconds,model_mix,decision_records,call_latencies_s,pace_wait_s,trial
+swe-rebench/aws__bedrock-agentcore-sdk-python-279_interface,harness_error,,AgentSetupTimeoutError: Agent setup timed out after 1080.0 seconds,,,0,{},,,,0,,,,,,,,,{},0,[],0.0,aws__bedrock-agentcore-sdk-pytho__XR3pVCm
+swe-rebench/line__line-bot-sdk-python-981_interface,harness_error,,AgentSetupTimeoutError: Agent setup timed out after 1080.0 seconds,,,0,{},,,,0,,,,,,,,,{},0,[],0.0,line__line-bot-sdk-python-981_in__tUEAC8B
+swe-rebench/open-telemetry__opentelemetry-python-4891,harness_error,,AgentSetupTimeoutError: Agent setup timed out after 1080.0 seconds,,,0,{},,,,0,,,,,,,,,{},0,[],0.0,open-telemetry__opentelemetry-py__UfNiPv6
+swe-rebench/researchobject__ro-crate-py-248,harness_error,,AgentSetupTimeoutError: Agent setup timed out after 1080.0 seconds,,,0,{},,,,0,,,,,,,,,{},0,[],0.0,researchobject__ro-crate-py-248__NfU6tPQ
+swe-rebench/sigstore__sigstore-python-1652,harness_error,,AgentSetupTimeoutError: Agent setup timed out after 1080.0 seconds,,,0,{},,,,0,,,,,,,,,{},0,[],0.0,sigstore__sigstore-python-1652__gwPzSPL

@@ -1,0 +1,8 @@
+swe-rebench/sigstore__sigstore-python-1652
+swe-rebench/open-telemetry__opentelemetry-python-4891
+swe-rebench/line__line-bot-sdk-python-981_interface
+swe-rebench/olofk__fusesoc-776_interface
+swe-rebench/tox-dev__sphinx-autodoc-typehints-607
+swe-rebench/scipp__plopp-513
+swe-rebench/oemof__tespy-921
+swe-rebench/gammapy__gammapy-6409
