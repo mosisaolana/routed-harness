@@ -10,6 +10,16 @@ Author: Mosisa Olana
 - **How it was tested.** On SWE-rebench tasks through Harbor: the strong model pinned (A), the cheap model pinned (B), the plugin with two engines (D, E), the strong model in another agent (F), and an injection test (I). Tuned on 12 tasks, frozen, then run on 5 held-out tasks.
 - **What it found.** The router solved the same tasks as the strong model wherever both were graded (within the run-to-run noise of the strong model itself), but saved little or nothing: after caching, the "cheap" model was only 1.4 times cheaper per prompt token, not the 4.4 times on the price list. Floors held against a prompt-injection attempt in 5 of 5 tasks. The full numbers are in [RESULTS.md](RESULTS.md); the recommendation is in [MEMO.md](MEMO.md); the limits are in [KNOWN_GAPS.md](KNOWN_GAPS.md).
 
+Headline numbers (graded trials only; from RESULTS.md, which also gives the intervals):
+
+| | A: strong pinned | B: cheap pinned | D: router (rules) | E: router (score) | F: strong, other agent |
+|---|---|---|---|---|---|
+| Tuning, 12 tasks: passed / graded | 17 / 24 (two runs) | 6 / 8 | 8 / 10 | 6 / 9 | 6 / 9 |
+| Tuning: cost per passed task | $0.285 | $0.221 | $0.272 | $0.260 | $0.188 |
+| Held-out, 5 tasks: passed / graded | 6 / 11 | 2 / 4 | 6 / 8 (two runs) | not run | not run |
+
+No configuration differs detectably from A: the smallest drop this design can detect is 44 to 53 points on tuning (by configuration) and 63 on held-out. Many B and E trials ended on Gemini free-tier errors and are left out (KNOWN_GAPS.md 6). F's cost comes from a different agent's accounting.
+
 Frozen tag for the held-out runs: `final-frozen` (commit `3d3a490`, 11 Dec 08:53 EAT). The held-out list arrived at 14:35 EAT; nothing under `plugin/` or `policy/` changed after the tag (see HELDOUT.md).
 
 Versions in every scored run: plugin 0.3.0 (`PLUGIN_VERSION` in `plugin/router.ts`), policy 0.7 (`policy/policy.yaml`; each trace record carries `policy_version`), Pi 1.8.0, Harbor 0.28.0. Earlier plugin and policy versions are in POLICY.md's changelog and the git history; policy 0.8 exists only as the replayed proposal in `replay/`.
