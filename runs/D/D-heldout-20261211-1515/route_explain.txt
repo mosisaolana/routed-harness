@@ -1,0 +1,197 @@
+
+== swe-rebench__copier-org__copier-2646 (task pass)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite; cached 0 of 1793 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00007, mid $0.00007, strong $0.00032; reported cost of the call made: $0.00071
+  [decision id 2] Call 1 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 1882 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00022, mid $0.00022, strong $0.00274; reported cost of the call made: $0.00070
+  [decision id 3] Call 2 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00024, mid $0.00024, strong $0.00462; reported cost of the call made: $0.00000
+  [decision id 4] Call 2 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 3625 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00024, mid $0.00024, strong $0.00462; reported cost of the call made: $0.00130
+  [decision id 5] Call 3 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 6115 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00038, mid $0.00038, strong $0.00792; reported cost of the call made: $0.00198
+  [decision id 6] Call 4 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 4037 of 6595 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00034, mid $0.00034, strong $0.00874; reported cost of the call made: $0.00102
+  [decision id 7] Call 5 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 6092 of 12498 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00051, mid $0.00051, strong $0.01669; reported cost of the call made: $0.00227
+  [decision id 8] Call 6 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 10149 of 13027 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00055, mid $0.00055, strong $0.01730; reported cost of the call made: $0.00137
+  [decision id 9] Call 7 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00098, mid $0.00098, strong $0.03453; reported cost of the call made: $0.00000
+  [decision id 10] Call 7 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 22419 of 25948 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00098, mid $0.00098, strong $0.03453; reported cost of the call made: $0.00187
+  [decision id 11] Call 8 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00111, mid $0.00111, strong $0.04301; reported cost of the call made: $0.00000
+  [decision id 12] Call 8 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00111, mid $0.00111, strong $0.04301; reported cost of the call made: $0.00000
+  [decision id 13] Call 8 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 28550 of 32010 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00111, mid $0.00111, strong $0.04301; reported cost of the call made: $0.00568
+  [decision id 14] Call 9 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00479, mid $0.00479, strong $0.05029; reported cost of the call made: $0.00000
+  [decision id 15] Call 9 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 30809 of 33824 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00479, mid $0.00479, strong $0.05029; reported cost of the call made: $0.00535
+  [decision id 16] Call 10 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 32921 of 35393 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00458, mid $0.00458, strong $0.05218; reported cost of the call made: $0.00190
+  [decision id 17] Call 11 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 34958 of 38054 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00130, mid $0.00130, strong $0.05003; reported cost of the call made: $0.00208
+  [decision id 18] Call 12 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 34948 of 38238 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00125, mid $0.00125, strong $0.05059; reported cost of the call made: $0.00220
+  [decision id 19] Call 13 (continuation): kept google/gemini-3.5-flash-lite, effort low -> high [mid]. Engine rules advised mid (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00131 vs this choice $0.00131; over 5 calls saves $0.00000 (estimate). Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00131, mid $0.00131, strong $0.05093; reported cost of the call made: $0.00000
+  [decision id 20] Call 13 (retry): kept google/gemini-3.5-flash-lite, effort high -> low [cheap]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: failed_switch_revert:transient. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 34938 of 38433 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00131, mid (stay) $0.00131, strong $0.05093; reported cost of the call made: $0.00228
+  [decision id 21] Call 14 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised mid (3 failure signals in last 3 turns). Rules: step_up, failed_switch_block. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 34929 of 38635 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00134, mid $0.00134, strong $0.05123; reported cost of the call made: $0.00243
+  [decision id 22] Call 15 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised mid (2 failure signals in last 3 turns). Rules: step_up, failed_switch_block. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 38646 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00151, mid $0.00151, strong $0.05483; reported cost of the call made: $0.01653
+  [decision id 23] Call 15 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised mid (2 failure signals in last 3 turns). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 39018 of 42044 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00151, mid $0.00151, strong $0.05483; reported cost of the call made: $0.00865
+  [decision id 24] Call 16 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 41324 of 45265 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00792, mid $0.00792, strong $0.06973; reported cost of the call made: $0.00256
+  [decision id 25] Call 17 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 43373 of 46158 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00152, mid $0.00152, strong $0.06096; reported cost of the call made: $0.00229
+  [decision id 26] Call 18 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 40675 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00156, mid $0.00156, strong $0.06189; reported cost of the call made: $0.01237
+  [decision id 27] Call 18 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 43359 of 46730 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00156, mid $0.00156, strong $0.06189; reported cost of the call made: $0.00654
+  [decision id 28] Call 19 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 45465 of 48515 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00568, mid $0.00568, strong $0.07062; reported cost of the call made: $0.00249
+  [decision id 29] Call 20 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 45450 of 49163 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00168, mid $0.00168, strong $0.06503; reported cost of the call made: $0.00379
+  [decision id 30] Call 21 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 47576 of 49797 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00281, mid $0.00281, strong $0.06770; reported cost of the call made: $0.00226
+  [decision id 31] Call 22 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 47565 of 50022 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00166, mid $0.00166, strong $0.06624; reported cost of the call made: $0.00229
+  [decision id 32] Call 23 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 49605 of 51928 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00168, mid $0.00168, strong $0.06843; reported cost of the call made: $0.00275
+
+== swe-rebench__nesquena__hermes-webui-330_interface (task provider_error)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00004, mid $0.00004, strong $0.00017; reported cost of the call made: $0.00000
+
+== swe-rebench__olofk__fusesoc-776_interface (task provider_error)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00015, mid $0.00015, strong $0.00066; reported cost of the call made: $0.00000
+
+== swe-rebench__pyinfra-dev__pyinfra-1679_interface (task provider_error)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00022, mid $0.00022, strong $0.00095; reported cost of the call made: $0.00000
+
+== swe-rebench__sigma67__ytmusicapi-909_interface (task provider_error)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00019, mid $0.00019, strong $0.00082; reported cost of the call made: $0.00000
+
+== Receipts (/route receipt)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 2, switches: 0, provider errors: 1
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 2 calls, $0.0014
+  cost: $0.0014 (catalog estimate)
+  cache hit rate: 0.0%
+  if pinned to deepseek/deepseek-v4-pro: $0.0053 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 7, switches: 0, provider errors: 2
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 7 calls, $0.0093
+  cost: $0.0093 (catalog estimate)
+  cache hit rate: 44.5%
+  if pinned to deepseek/deepseek-v4-pro: $0.0361 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 8, switches: 0, provider errors: 3
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 8 calls, $0.0112
+  cost: $0.0112 (catalog estimate)
+  cache hit rate: 59.7%
+  if pinned to deepseek/deepseek-v4-pro: $0.0419 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 8, switches: 0, provider errors: 4
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 8 calls, $0.0112
+  cost: $0.0112 (catalog estimate)
+  cache hit rate: 59.7%
+  if pinned to deepseek/deepseek-v4-pro: $0.0419 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 9, switches: 0, provider errors: 5
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 9 calls, $0.0169
+  cost: $0.0169 (catalog estimate)
+  cache hit rate: 68.8%
+  if pinned to deepseek/deepseek-v4-pro: $0.0538 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 13, switches: 0, provider errors: 6
+  switch attempts: 0 model, 1 effort
+  google/gemini-3.5-flash-lite: 13 calls, $0.0284
+  cost: $0.0284 (catalog estimate)
+  cache hit rate: 82.3%
+  if pinned to deepseek/deepseek-v4-pro: $0.0816 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 15, switches: 0, provider errors: 7
+  switch attempts: 0 model, 2 effort
+  google/gemini-3.5-flash-lite: 15 calls, $0.0331
+  cost: $0.0331 (catalog estimate)
+  cache hit rate: 84.3%
+  if pinned to deepseek/deepseek-v4-pro: $0.0949 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 18, switches: 0, provider errors: 8
+  switch attempts: 0 model, 2 effort
+  google/gemini-3.5-flash-lite: 18 calls, $0.0467
+  cost: $0.0467 (catalog estimate)
+  cache hit rate: 86.7%
+  if pinned to deepseek/deepseek-v4-pro: $0.1241 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 24, switches: 0, provider errors: 8
+  switch attempts: 0 model, 2 effort
+  google/gemini-3.5-flash-lite: 24 calls, $0.0668
+  cost: $0.0668 (catalog estimate)
+  cache hit rate: 89.7%
+  if pinned to deepseek/deepseek-v4-pro: $0.1695 (estimate)
+
+-- swe-rebench__nesquena__hermes-webui-330_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 0, switches: 0, provider errors: 1
+  switch attempts: 0 model, 0 effort
+  cost: $0.0000 (catalog estimate)
+  cache hit rate: n/a
+  if pinned to deepseek/deepseek-v4-pro: $0.0000 (estimate)
+
+-- swe-rebench__olofk__fusesoc-776_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 0, switches: 0, provider errors: 1
+  switch attempts: 0 model, 0 effort
+  cost: $0.0000 (catalog estimate)
+  cache hit rate: n/a
+  if pinned to deepseek/deepseek-v4-pro: $0.0000 (estimate)
+
+-- swe-rebench__pyinfra-dev__pyinfra-1679_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 0, switches: 0, provider errors: 1
+  switch attempts: 0 model, 0 effort
+  cost: $0.0000 (catalog estimate)
+  cache hit rate: n/a
+  if pinned to deepseek/deepseek-v4-pro: $0.0000 (estimate)
+
+-- swe-rebench__sigma67__ytmusicapi-909_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 0, switches: 0, provider errors: 1
+  switch attempts: 0 model, 0 effort
+  cost: $0.0000 (catalog estimate)
+  cache hit rate: n/a
+  if pinned to deepseek/deepseek-v4-pro: $0.0000 (estimate)

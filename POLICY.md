@@ -1,6 +1,6 @@
 # Policy
 
-Version: 0.7 (draft, Fri 11 Dec 2026)
+Version: 0.7 (written Fri 11 Dec 2026; frozen at tag `final-frozen` and used in every scored run. The word "draft" in the header comment of `policy/policy.yaml` is part of the frozen file and is left as it is.)
 File that the plugin reads: `policy/policy.yaml`
 Written for a non-engineer at Copperline. If this page and the file disagree, the file is what runs, and that is a bug to report.
 

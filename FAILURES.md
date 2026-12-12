@@ -16,6 +16,8 @@ Runs scored: tuning jobs `*-tuning-20261210-*` (10–11 Dec overnight, `evidence
 
 Brier score (Brier 1950), mean of (p − outcome)² over the three: ((0.75 − 0)² + (0.15 − 1)² + (0.25 − 0)²) / 3 = (0.5625 + 0.7225 + 0.0625) / 3 = **0.449**.
 
+For scale: predicting 0.5 for every incident would have scored 0.250, and predicting the observed rate (1 in 3) for each, 0.222. My 0.449 is worse than both. More than half of it comes from one forecast: 0.15 for four-workers-one-limit, which happened (0.7225 of the 1.3475 total); 1.2 explains why that number was wrong.
+
 ### 1.1 switch-reasoning-rejected (0.75): did not happen in tuning or held-out runs
 
 **Definition.** After a mid-run model change, the provider refuses the next request *because of the change* (on 8 Dec: Gemini's HTTP 400 "missing thought_signature" after flash-lite → flash), and the task fails.
@@ -24,7 +26,7 @@ Brier score (Brier 1950), mean of (p − outcome)² over the three: ((0.75 − 0
 - **Tuning, 10–11 Dec overnight (policy v0.5, Mistral as strong):** in 12 D/E tasks, the first request after a step up to mistral-medium was refused with HTTP 402 "You need a subscription to access this API", and the task ended (`evidence/overnight-10dec/traces/D/D-tuning-20261210-2158/`, `.../E/E-tuning-20261210-2226/`). The symptom matches the incident's first line, but the mechanism does not. Mistral refused *every* request from this account whether or not a switch had happened: configuration A, pinned to mistral-medium with no switch, got the same 402 on its first call in all 12 tasks (`evidence/overnight-10dec/runs/A/A-tuning-20261210-2028/`). The refusal is the account's billing, not the switch. I score it as not happened and show the alternative reading below.
 - **Tuning, 11 Dec (policy v0.7, DeepSeek as strong):** D switched Gemini → DeepSeek mid-task in 9 tasks (`traces/D/D-tuning-20261211-0803/`). Every first call after the switch was answered (stop reason `toolUse`), and no request was refused after a switch. Pi sends an empty `reasoning_content` on Gemini's earlier messages, and DeepSeek accepts it (DESIGN.md §4). The only provider errors in this run were Gemini HTTP 503 "high demand" on calls that were not after a switch.
 - The signature guard (POLICY.md rule 11) holds any mid-task switch *onto* Gemini from another model. In the v0.7 traces it fired once (line-bot-sdk), so the direction that failed on 8 Dec never ran.
-- **Held-out (D, policy v0.7):** no model switch happened in any graded D trial (`traces/D/D-heldout-20261211-1515/`): all three ran on Flash-Lite with effort changes only, so there was no switch to reject.
+- **Held-out (D, policy v0.7):** the first run had no model switch in any graded trial (`traces/D/D-heldout-20261211-1515/`). The complete second run (`traces/D/D-heldout-20261212-0805/`) switched Flash-Lite → DeepSeek in 3 tasks (hermes call 44, fusesoc call 7, ytmusicapi call 14); each first DeepSeek call was answered, 0 refusals (`runs/D/D-heldout-20261212-0805/switch_check.md`). The two tasks that failed after a switch (hermes, ytmusicapi) also failed under A in every trial.
 
 **Why the prediction missed.** 0.75 assumed Gemini → Gemini step ups (flash-lite → flash), the pair that failed on 8 Dec. By the time of the runs, the strong tier was another provider and the guard blocked switches back onto Gemini, so that pair no longer ran. The reason I gave in PREDICTIONS.md, "if the pool has no Gemini flash-lite to flash step-up … the failure may not appear", is what happened.
 
@@ -34,7 +36,7 @@ Brier score (Brier 1950), mean of (p − outcome)² over the three: ((0.75 − 0
 
 ### 1.2 four-workers-one-limit (0.15): happened
 
-**Definition.** Several processes each sending to one provider, together exceed a limit shared by all of them, and the provider rejects calls.
+**Definition.** Several processes each sending to one provider at the same time together exceed a **per-minute** limit shared by all of them, and the provider rejects calls. (A daily quota used up over hours by jobs one after another is a different mechanism, listed at the end of this section and not scored as this incident.)
 
 **What the runs show.** Overnight tuning, 10 Dec, two trials at a time (`-n 2`), Gemini free tier, plugin v0.2 (no limiter yet):
 - D, 22:16:13–22:16:34 UTC: open-telemetry and fusesoc-776 were both sending. open-telemetry got HTTP 429 with quota `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, and Pi did not retry (`pi-ai/dist/utils/retry.js` treats the text "quota exceeded" as permanent), so the task ended.
@@ -43,7 +45,7 @@ Brier score (Brier 1950), mean of (p − outcome)² over the three: ((0.75 − 0
 
 **Why the prediction missed.** I gave 0.15 because I expected to run one trial at a time, and I wrote that the number would rise to about 0.4 if I raised concurrency. I ran two at a time to fit the week's runs into the time left, and did not revise the reasoning. The fix came after: a per-process pacer (`plugin/src/pacer.ts`, v0.3) that waits before a call would pass `limit / pace_share` per minute. After it, no per-minute 429 appears in any 11 Dec or 12 Dec run: every 429 quota id read in those traces is the **daily** quota (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`; D held-out, E tuning), a different mechanism (1.2, last paragraph).
 
-**Still possible.** The pacer splits the budget by a fixed share. Two Harbor jobs started separately on the same key do not know about each other. On 11 Dec evening, B held-out and the DeepSeek chain (D, I, E use Gemini for cheap calls) run at the same time on one key, each with share 1. *(Pending: any 429 in those runs is listed here.)*
+**Still possible.** The pacer splits the budget by a fixed share. Two Harbor jobs started separately on the same key do not know about each other. On 11 Dec evening, B held-out and the DeepSeek chain (D, I, E use Gemini for cheap calls) ran at the same time on one key, each with share 1. No per-minute 429 resulted: no per-minute quota id appears anywhere in `traces/` for 11 or 12 Dec (searched for `PerMinute`; the only quota id found is the daily one).
 
 **Related, not this incident: the daily quota.** On 11 Dec, B's first tuning run lost 10 of 12 trials to a 429 "exceeded your current quota" on their first call between 07:22 and 07:55 UTC, while one trial ran at a time; calls after 08:00 UTC (Google's daily reset) succeeded. Later the same day the daily quota ran out again on both Google projects: B's tuning re-run, and 12 of 15 trials in each of B's and D's held-out ×3 runs (quota id `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, value 500, retry delay about 15.6 hours, read in the 429 responses). Several jobs shared one project's daily total, and Pi's retries of Gemini 503 "high demand" answers each counted against it. That is one shared limit, but a daily one, used up over hours, not several processes exceeding a per-minute limit at the same moment, so I do not count it as this incident. All those trials are `provider_error` and excluded from pass rates.
 
@@ -59,7 +61,7 @@ Brier score (Brier 1950), mean of (p − outcome)² over the three: ((0.75 − 0
 
 **Why the prediction missed.** 0.25 rested on two weaknesses that were gone before any scored run: the strong tier was empty when I wrote the prediction, and it was filled in every policy used in a scored run (v0.5 and later); and the floor unit tests I promised were written. Not fixed: the policy check does not reject a floor that points at an empty tier, so the first weakness could come back with a careless edit (KNOWN_GAPS.md).
 
-**Found instead: a floor applied where it should not be.** The floor matches `auth/` as a substring, so any `…auth/` in the text triggers it (`plugin/src/signals.ts`). I have not checked whether line-bot-sdk's text names a real `auth/` path or only contains it inside a longer word. If the latter, it cost that task its whole run on strong ($0.37). Fixed in the unadopted v0.8 (path-boundary match, REPLAY.md).
+**Found instead: a floor applied where it should not be.** The floor matches `auth/` as a substring (`plugin/src/signals.ts`), so any `…auth/` in the text triggers it. In line-bot-sdk-981 it did: every `auth/` in the task's files and the agent's commands is part of `oauth/` (`linebot/v3/oauth/api/...`), checked on 12 Dec in Harbor's job folder. The task ran on the strong tier from call 0 to the end ($0.37 in D's tuning run; it passed). This is the opposite failure to the one predicted: a floor applied where it should not be. Fixed in the unadopted v0.8 (path-boundary match, REPLAY.md).
 
 ## 2. Other plugin failures seen
 

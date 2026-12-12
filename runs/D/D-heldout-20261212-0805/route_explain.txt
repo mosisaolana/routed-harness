@@ -1,0 +1,643 @@
+
+== swe-rebench__copier-org__copier-2646 (task pass)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite; cached 0 of 1793 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00007, mid $0.00007, strong $0.00032; reported cost of the call made: $0.00071
+  [decision id 2] Call 1 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 1885 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00023, mid $0.00023, strong $0.00276; reported cost of the call made: $0.00066
+  [decision id 3] Call 2 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 3609 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00019, mid $0.00019, strong $0.00452; reported cost of the call made: $0.00131
+  [decision id 4] Call 3 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 9550 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00052, mid $0.00052, strong $0.01295; reported cost of the call made: $0.00303
+  [decision id 5] Call 4 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 6086 of 10079 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00046, mid $0.00046, strong $0.01341; reported cost of the call made: $0.00155
+  [decision id 6] Call 5 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 8154 of 22988 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00086, mid $0.00086, strong $0.03058; reported cost of the call made: $0.00484
+  [decision id 7] Call 6 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 22438 of 29050 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00103, mid $0.00103, strong $0.03910; reported cost of the call made: $0.00715
+  [decision id 8] Call 7 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 28884 of 31224 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00542, mid $0.00542, strong $0.04786; reported cost of the call made: $0.00171
+  [decision id 9] Call 8 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 28872 of 31720 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00109, mid $0.00109, strong $0.04194; reported cost of the call made: $0.00215
+  [decision id 10] Call 9 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 30915 of 33176 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00141, mid $0.00141, strong $0.04390; reported cost of the call made: $0.00182
+  [decision id 11] Call 10 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 30900 of 34314 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00123, mid $0.00123, strong $0.04526; reported cost of the call made: $0.00212
+  [decision id 12] Call 11 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 32938 of 36658 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00126, mid $0.00126, strong $0.04790; reported cost of the call made: $0.00954
+  [decision id 13] Call 12 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 35492 of 42670 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00868, mid $0.00868, strong $0.06678; reported cost of the call made: $0.00543
+  [decision id 14] Call 13 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 41924 of 44072 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00352, mid $0.00352, strong $0.06126; reported cost of the call made: $0.00205
+  [decision id 15] Call 14 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 41904 of 44559 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00149, mid $0.00149, strong $0.05901; reported cost of the call made: $0.00502
+  [decision id 16] Call 15 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 42082 of 46035 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00434, mid $0.00434, strong $0.06512; reported cost of the call made: $0.00457
+  [decision id 17] Call 16 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 44256 of 47517 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00354, mid $0.00354, strong $0.06578; reported cost of the call made: $0.00322
+  [decision id 18] Call 17 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 44277 of 48450 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00237, mid $0.00237, strong $0.06529; reported cost of the call made: $0.00489
+  [decision id 19] Call 18 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 46502 of 49725 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00379, mid $0.00379, strong $0.06905; reported cost of the call made: $0.00835
+  [decision id 20] Call 19 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 48715 of 52340 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00755, mid $0.00755, strong $0.07829; reported cost of the call made: $0.00266
+  [decision id 21] Call 20 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 48697 of 52605 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00169, mid $0.00169, strong $0.06958; reported cost of the call made: $0.00291
+  [decision id 22] Call 21 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 50786 of 53149 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00187, mid $0.00187, strong $0.07044; reported cost of the call made: $0.00370
+  [decision id 23] Call 22 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 50832 of 53843 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00308, mid $0.00308, strong $0.07327; reported cost of the call made: $0.00258
+  [decision id 24] Call 23 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 50805 of 54384 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00178, mid $0.00178, strong $0.07195; reported cost of the call made: $0.00314
+  [decision id 25] Call 24 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 50788 of 54631 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00218, mid $0.00218, strong $0.07296; reported cost of the call made: $0.00282
+  [decision id 26] Call 25 (continuation): kept google/gemini-3.5-flash-lite, effort low -> high [mid]. Engine rules advised mid (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00179 vs this choice $0.00179; over 5 calls saves $0.00000 (estimate). Answered by google/gemini-3.5-flash-lite; cached 0 of 54826 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00179, mid $0.00179, strong $0.07256; reported cost of the call made: $0.01657
+  [decision id 27] Call 26 (continuation): stayed on google/gemini-3.5-flash-lite (high) [mid]. Engine rules advised mid (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 52818 of 56770 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00182, mid (stay) $0.00182, strong $0.07480; reported cost of the call made: $0.00290
+  [decision id 28] Call 27 (continuation): stayed on google/gemini-3.5-flash-lite (high) [mid]. Engine rules advised mid (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 54913 of 57045 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00184, mid (stay) $0.00184, strong $0.07547; reported cost of the call made: $0.00241
+  [decision id 29] Call 28 (continuation): stayed on google/gemini-3.5-flash-lite (high) [mid]. Engine rules advised mid (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00184, mid (stay) $0.00184, strong $0.07566; reported cost of the call made: $0.00000
+  [decision id 30] Call 28 (retry): stayed on google/gemini-3.5-flash-lite (high) [mid]. Engine rules advised mid (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 46469 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00184, mid (stay) $0.00184, strong $0.07566; reported cost of the call made: $0.01442
+  [decision id 31] Call 28 (retry): stayed on google/gemini-3.5-flash-lite (high) [mid]. Engine rules advised mid (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 54898 of 57200 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00184, mid (stay) $0.00184, strong $0.07566; reported cost of the call made: $0.00329
+
+== swe-rebench__nesquena__hermes-webui-330_interface (task fail)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite; cached 0 of 2230 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00004, mid $0.00004, strong $0.00017; reported cost of the call made: $0.00112
+  [decision id 2] Call 1 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 2431 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00052, mid $0.00052, strong $0.00391; reported cost of the call made: $0.00087
+  [decision id 3] Call 2 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 3433 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00023, mid $0.00023, strong $0.00425; reported cost of the call made: $0.00111
+  [decision id 4] Call 3 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 5398 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00024, mid $0.00024, strong $0.00709; reported cost of the call made: $0.00189
+  [decision id 5] Call 4 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 4057 of 10117 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00056, mid $0.00056, strong $0.01306; reported cost of the call made: $0.00219
+  [decision id 6] Call 5 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 8124 of 12790 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00062, mid $0.00062, strong $0.01675; reported cost of the call made: $0.00191
+  [decision id 7] Call 6 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 12202 of 16492 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00074, mid $0.00074, strong $0.02155; reported cost of the call made: $0.00230
+  [decision id 8] Call 7 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 14275 of 17332 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00116, mid $0.00116, strong $0.02362; reported cost of the call made: $0.00189
+  [decision id 9] Call 8 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 14269 of 17753 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00108, mid $0.00108, strong $0.02424; reported cost of the call made: $0.00307
+  [decision id 10] Call 9 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 16409 of 18546 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00214, mid $0.00214, strong $0.02682; reported cost of the call made: $0.00128
+  [decision id 11] Call 10 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 16400 of 19147 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00071, mid $0.00071, strong $0.02532; reported cost of the call made: $0.00149
+  [decision id 12] Call 11 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 18437 of 30162 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00098, mid $0.00098, strong $0.03591; reported cost of the call made: $0.00525
+  [decision id 13] Call 12 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 28722 of 32567 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00215, mid $0.00215, strong $0.04456; reported cost of the call made: $0.00218
+  [decision id 14] Call 13 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00137, mid $0.00137, strong $0.05360; reported cost of the call made: $0.00000
+  [decision id 15] Call 13 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 30753 of 43578 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00137, mid $0.00137, strong $0.05360; reported cost of the call made: $0.00727
+  [decision id 16] Call 14 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 43195 of 46016 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00386, mid $0.00386, strong $0.06395; reported cost of the call made: $0.00241
+  [decision id 17] Call 15 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 43181 of 47180 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00168, mid $0.00168, strong $0.06285; reported cost of the call made: $0.00268
+  [decision id 18] Call 16 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 43172 of 47285 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00161, mid $0.00161, strong $0.06269; reported cost of the call made: $0.00267
+  [decision id 19] Call 17 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 45215 of 48319 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00159, mid $0.00159, strong $0.06382; reported cost of the call made: $0.00328
+  [decision id 20] Call 18 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 47299 of 49457 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00246, mid $0.00246, strong $0.06643; reported cost of the call made: $0.00225
+  [decision id 21] Call 19 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 47285 of 50585 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00170, mid $0.00170, strong $0.06697; reported cost of the call made: $0.00632
+  [decision id 22] Call 20 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 49640 of 52687 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00548, mid $0.00548, strong $0.07520; reported cost of the call made: $0.00260
+  [decision id 23] Call 21 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 49624 of 53356 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00179, mid $0.00179, strong $0.07075; reported cost of the call made: $0.00310
+  [decision id 24] Call 22 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 51676 of 53984 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00211, mid $0.00211, strong $0.07193; reported cost of the call made: $0.00245
+  [decision id 25] Call 23 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 51664 of 54278 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00183, mid $0.00183, strong $0.07187; reported cost of the call made: $0.00247
+  [decision id 26] Call 24 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 51647 of 55138 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00179, mid $0.00179, strong $0.07287; reported cost of the call made: $0.00346
+  [decision id 27] Call 25 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 53738 of 56517 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00255, mid $0.00255, strong $0.07556; reported cost of the call made: $0.00276
+  [decision id 28] Call 26 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 53727 of 56665 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00202, mid $0.00202, strong $0.07528; reported cost of the call made: $0.00349
+  [decision id 29] Call 27 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 55825 of 59556 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00276, mid $0.00276, strong $0.07903; reported cost of the call made: $0.00349
+  [decision id 30] Call 28 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 57932 of 60407 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00250, mid $0.00250, strong $0.08068; reported cost of the call made: $0.00885
+  [decision id 31] Call 29 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 60443 of 63887 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00827, mid $0.00827, strong $0.09373; reported cost of the call made: $0.00542
+  [decision id 32] Call 30 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 62699 of 65179 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00452, mid $0.00452, strong $0.08982; reported cost of the call made: $0.00279
+  [decision id 33] Call 31 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 62684 of 65434 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00213, mid $0.00213, strong $0.08650; reported cost of the call made: $0.00296
+  [decision id 34] Call 32 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 62654 of 66474 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00224, mid $0.00224, strong $0.08778; reported cost of the call made: $0.00867
+  [decision id 35] Call 33 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 65092 of 70041 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00773, mid $0.00773, strong $0.10067; reported cost of the call made: $0.00363
+  [decision id 36] Call 34 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 67163 of 70831 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00231, mid $0.00231, strong $0.09364; reported cost of the call made: $0.00328
+  [decision id 37] Call 35 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 67142 of 71307 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00231, mid $0.00231, strong $0.09432; reported cost of the call made: $0.00472
+  [decision id 38] Call 36 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 69279 of 71981 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00361, mid $0.00361, strong $0.09721; reported cost of the call made: $0.00305
+  [decision id 39] Call 37 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 69264 of 72214 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00233, mid $0.00233, strong $0.09556; reported cost of the call made: $0.00329
+  [decision id 40] Call 38 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 69245 of 72596 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00251, mid $0.00251, strong $0.09628; reported cost of the call made: $0.00529
+  [decision id 41] Call 39 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 71378 of 73577 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00441, mid $0.00441, strong $0.10050; reported cost of the call made: $0.00290
+  [decision id 42] Call 40 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 71336 of 74932 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00233, mid $0.00233, strong $0.09863; reported cost of the call made: $0.00335
+  [decision id 43] Call 41 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 73393 of 76255 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00242, mid $0.00242, strong $0.10067; reported cost of the call made: $0.00351
+  [decision id 44] Call 42 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 73377 of 76503 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00274, mid $0.00274, strong $0.10165; reported cost of the call made: $0.00334
+  [decision id 45] Call 43 (continuation): kept google/gemini-3.5-flash-lite, effort low -> high [mid]. Engine rules advised mid (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00250 vs this choice $0.00250; over 5 calls saves $0.00000 (estimate). Answered by google/gemini-3.5-flash-lite; cached 0 of 76756 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00250, mid $0.00250, strong $0.10150; reported cost of the call made: $0.02321
+  [decision id 46] Call 44 (continuation): switched model google/gemini-3.5-flash-lite -> deepseek/deepseek-v4-pro [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00249 vs this choice $0.10176; over 5 calls costs $0.10401 (estimate). Answered by deepseek/deepseek-v4-pro; cached 2432 of 55269 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00249, mid (stay) $0.00249, strong $0.10176; reported cost of the call made: $0.07022
+  [decision id 47] Call 45 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (3 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 55296 of 55603 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01688, mid $0.01688, strong (stay) $0.00281; reported cost of the call made: $0.00335
+  [decision id 48] Call 46 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 55680 of 56013 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01710, mid $0.01710, strong (stay) $0.00298; reported cost of the call made: $0.00319
+  [decision id 49] Call 47 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56064 of 56121 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01702, mid $0.01702, strong (stay) $0.00277; reported cost of the call made: $0.00320
+  [decision id 50] Call 48 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56192 of 56438 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01732, mid $0.01732, strong (stay) $0.00313; reported cost of the call made: $0.00334
+  [decision id 51] Call 49 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56576 of 56648 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01733, mid $0.01733, strong (stay) $0.00304; reported cost of the call made: $0.00293
+  [decision id 52] Call 50 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56704 of 56858 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01728, mid $0.01728, strong (stay) $0.00285; reported cost of the call made: $0.00421
+  [decision id 53] Call 51 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 57216 of 57934 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01834, mid $0.01834, strong (stay) $0.00406; reported cost of the call made: $0.00701
+  [decision id 54] Call 52 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 58752 of 58854 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01989, mid $0.01989, strong (stay) $0.00613; reported cost of the call made: $0.00345
+  [decision id 55] Call 53 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 59008 of 60273 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01857, mid $0.01857, strong (stay) $0.00339; reported cost of the call made: $0.01115
+  [decision id 56] Call 54 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 61952 of 62134 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02299, mid $0.02299, strong (stay) $0.00962; reported cost of the call made: $0.00686
+  [decision id 57] Call 55 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 63104 of 63146 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02140, mid $0.02140, strong (stay) $0.00667; reported cost of the call made: $0.00310
+  [decision id 58] Call 56 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 63104 of 63626 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01926, mid $0.01926, strong (stay) $0.00307; reported cost of the call made: $0.00637
+  [decision id 59] Call 57 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 64256 of 65864 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02157, mid $0.02157, strong (stay) $0.00580; reported cost of the call made: $0.00534
+  [decision id 60] Call 58 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 65920 of 66713 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02033, mid $0.02033, strong (stay) $0.00334; reported cost of the call made: $0.00455
+  [decision id 61] Call 59 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 66816 of 66878 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02044, mid $0.02044, strong (stay) $0.00354; reported cost of the call made: $0.00341
+  [decision id 62] Call 60 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 66944 of 66989 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02034, mid $0.02034, strong (stay) $0.00333; reported cost of the call made: $0.00852
+  [decision id 63] Call 61 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 68352 of 68599 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02405, mid $0.02405, strong (stay) $0.00853; reported cost of the call made: $0.00459
+  [decision id 64] Call 62 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 68864 of 68944 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02147, mid $0.02147, strong (stay) $0.00429; reported cost of the call made: $0.00340
+  [decision id 65] Call 63 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 68992 of 69565 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02104, mid $0.02104, strong (stay) $0.00333; reported cost of the call made: $0.00873
+  [decision id 66] Call 64 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70784 of 71000 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02441, mid $0.02441, strong (stay) $0.00807; reported cost of the call made: $0.00371
+  [decision id 67] Call 65 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 71040 of 71672 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02170, mid $0.02170, strong (stay) $0.00346; reported cost of the call made: $0.00561
+  [decision id 68] Call 66 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 72064 of 72117 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02267, mid $0.02267, strong (stay) $0.00482; reported cost of the call made: $0.00351
+  [decision id 69] Call 67 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 72064 of 72345 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02187, mid $0.02187, strong (stay) $0.00345; reported cost of the call made: $0.00383
+  [decision id 70] Call 68 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 72320 of 73270 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02224, mid $0.02224, strong (stay) $0.00352; reported cost of the call made: $0.00573
+  [decision id 71] Call 69 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 73472 of 74079 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02302, mid $0.02302, strong (stay) $0.00455; reported cost of the call made: $0.00435
+  [decision id 72] Call 70 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 74112 of 74554 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02255, mid $0.02255, strong (stay) $0.00359; reported cost of the call made: $0.00583
+  [decision id 73] Call 71 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 75008 of 76682 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02420, mid $0.02420, strong (stay) $0.00535; reported cost of the call made: $0.00721
+  [decision id 74] Call 72 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 77056 of 77140 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02421, mid $0.02421, strong (stay) $0.00510; reported cost of the call made: $0.00377
+  [decision id 75] Call 73 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 77184 of 77368 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02338, mid $0.02338, strong (stay) $0.00367; reported cost of the call made: $0.00392
+  [decision id 76] Call 74 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 77312 of 78291 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02374, mid $0.02374, strong (stay) $0.00373; reported cost of the call made: $0.00753
+
+== swe-rebench__olofk__fusesoc-776_interface (task pass)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite; cached 0 of 1992 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00015, mid $0.00015, strong $0.00066; reported cost of the call made: $0.00139
+  [decision id 2] Call 1 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 2335 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00086, mid $0.00086, strong $0.00433; reported cost of the call made: $0.00083
+  [decision id 3] Call 2 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 2937 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00021, mid $0.00021, strong $0.00378; reported cost of the call made: $0.00108
+  [decision id 4] Call 3 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 4665 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00034, mid $0.00034, strong $0.00633; reported cost of the call made: $0.00155
+  [decision id 5] Call 4 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 4058 of 10359 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00047, mid $0.00047, strong $0.01405; reported cost of the call made: $0.00274
+  [decision id 6] Call 5 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 8154 of 10933 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00105, mid $0.00105, strong $0.01551; reported cost of the call made: $0.00124
+  [decision id 7] Call 6 (continuation): kept google/gemini-3.5-flash-lite, effort low -> high [mid]. Engine rules advised mid (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00057 vs this choice $0.00057; over 5 calls saves $0.00000 (estimate). Answered by google/gemini-3.5-flash-lite; cached 0 of 14126 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00057, mid $0.00057, strong $0.01811; reported cost of the call made: $0.00439
+  [decision id 8] Call 7 (continuation): switched model google/gemini-3.5-flash-lite -> deepseek/deepseek-v4-pro [strong]. Engine rules advised strong (3 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00065 vs this choice $0.02229; over 5 calls costs $0.02292 (estimate). Answered by deepseek/deepseek-v4-pro; cached 2176 of 15167 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00065, mid (stay) $0.00065, strong $0.02229; reported cost of the call made: $0.01777
+  [decision id 9] Call 8 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00498, mid $0.00498, strong (stay) $0.00121; reported cost of the call made: $0.00000
+  [decision id 10] Call 8 (retry): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: retry_stay_on_failed_model. Cache cold. Answered by deepseek/deepseek-v4-pro; cached 15232 of 15497 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00498, mid $0.00498, strong (stay) $0.02097; reported cost of the call made: $0.00135
+  [decision id 11] Call 9 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 15488 of 16126 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00506, mid $0.00506, strong (stay) $0.00104; reported cost of the call made: $0.00184
+  [decision id 12] Call 10 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 16128 of 16312 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00509, mid $0.00509, strong (stay) $0.00103; reported cost of the call made: $0.00128
+  [decision id 13] Call 11 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 16384 of 21703 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00693, mid $0.00693, strong (stay) $0.00132; reported cost of the call made: $0.00817
+  [decision id 14] Call 12 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 21760 of 28184 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00872, mid $0.00872, strong (stay) $0.00166; reported cost of the call made: $0.00986
+  [decision id 15] Call 13 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 28288 of 28361 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00877, mid $0.00877, strong (stay) $0.00167; reported cost of the call made: $0.00166
+  [decision id 16] Call 14 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 28416 of 34345 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01031, mid $0.01031, strong (stay) $0.00180; reported cost of the call made: $0.01199
+  [decision id 17] Call 15 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 35072 of 35356 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01242, mid $0.01242, strong (stay) $0.00446; reported cost of the call made: $0.00233
+  [decision id 18] Call 16 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 35456 of 35913 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01101, mid $0.01101, strong (stay) $0.00199; reported cost of the call made: $0.00824
+  [decision id 19] Call 17 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 37376 of 38251 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01524, mid $0.01524, strong (stay) $0.00775; reported cost of the call made: $0.00321
+  [decision id 20] Call 18 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 38272 of 38373 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01177, mid $0.01177, strong (stay) $0.00210; reported cost of the call made: $0.00241
+  [decision id 21] Call 19 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 38400 of 38769 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01198, mid $0.01198, strong (stay) $0.00229; reported cost of the call made: $0.00249
+  [decision id 22] Call 20 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 38784 of 39432 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01201, mid $0.01201, strong (stay) $0.00205; reported cost of the call made: $0.00361
+  [decision id 23] Call 21 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 39680 of 41049 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01295, mid $0.01295, strong (stay) $0.00285; reported cost of the call made: $0.00909
+  [decision id 24] Call 22 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 42368 of 42586 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01626, mid $0.01626, strong (stay) $0.00741; reported cost of the call made: $0.00452
+  [decision id 25] Call 23 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 43136 of 43210 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01445, mid $0.01445, strong (stay) $0.00426; reported cost of the call made: $0.00305
+  [decision id 26] Call 24 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 43392 of 43504 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01371, mid $0.01371, strong (stay) $0.00297; reported cost of the call made: $0.00302
+  [decision id 27] Call 25 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised mid (3 progress turns in a row). Rules: step_down, no_switch:saving_below_switch_cost. Cache warm. Next call: stay $0.00289 vs this choice $0.01374; over 5 calls costs $0.00698 (estimate). Answered by deepseek/deepseek-v4-pro; cached 43648 of 43773 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01374, mid $0.01374, strong (stay) $0.00289; reported cost of the call made: $0.00310
+  [decision id 28] Call 26 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 43904 of 44199 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01389, mid $0.01389, strong (stay) $0.00296; reported cost of the call made: $0.00305
+  [decision id 29] Call 27 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 44288 of 44437 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01379, mid $0.01379, strong (stay) $0.00268; reported cost of the call made: $0.00258
+  [decision id 30] Call 28 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 44544 of 44573 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01364, mid $0.01364, strong (stay) $0.00240; reported cost of the call made: $0.00284
+  [decision id 31] Call 29 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 44672 of 45064 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01404, mid $0.01404, strong (stay) $0.00282; reported cost of the call made: $0.00350
+  [decision id 32] Call 30 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 45312 of 45418 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01426, mid $0.01426, strong (stay) $0.00301; reported cost of the call made: $0.00310
+  [decision id 33] Call 31 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 45568 of 45760 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01433, mid $0.01433, strong (stay) $0.00297; reported cost of the call made: $0.00345
+  [decision id 34] Call 32 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 45952 of 46224 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01461, mid $0.01461, strong (stay) $0.00323; reported cost of the call made: $0.00313
+  [decision id 35] Call 33 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 46336 of 46440 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01440, mid $0.01440, strong (stay) $0.00279; reported cost of the call made: $0.00255
+  [decision id 36] Call 34 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 46464 of 46567 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01420, mid $0.01420, strong (stay) $0.00242; reported cost of the call made: $0.00558
+  [decision id 37] Call 35 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 47360 of 47440 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01638, mid $0.01638, strong (stay) $0.00549; reported cost of the call made: $0.00498
+  [decision id 38] Call 36 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 48128 of 48239 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01623, mid $0.01623, strong (stay) $0.00491; reported cost of the call made: $0.00258
+  [decision id 39] Call 37 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 48256 of 49259 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01494, mid $0.01494, strong (stay) $0.00248; reported cost of the call made: $0.00484
+  [decision id 40] Call 38 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 49536 of 51630 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01633, mid $0.01633, strong (stay) $0.00366; reported cost of the call made: $0.00875
+  [decision id 41] Call 39 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 52480 of 52620 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01819, mid $0.01819, strong (stay) $0.00612; reported cost of the call made: $0.00291
+  [decision id 42] Call 40 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 52608 of 52753 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01609, mid $0.01609, strong (stay) $0.00274; reported cost of the call made: $0.00283
+  [decision id 43] Call 41 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 52736 of 53499 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01625, mid $0.01625, strong (stay) $0.00268; reported cost of the call made: $0.01487
+  [decision id 44] Call 42 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56320 of 56437 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02422, mid $0.02422, strong (stay) $0.01403; reported cost of the call made: $0.00298
+  [decision id 45] Call 43 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56448 of 56552 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01718, mid $0.01718, strong (stay) $0.00283; reported cost of the call made: $0.00384
+  [decision id 46] Call 44 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56832 of 57025 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01787, mid $0.01787, strong (stay) $0.00372; reported cost of the call made: $0.00307
+  [decision id 47] Call 45 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 57088 of 57884 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01762, mid $0.01762, strong (stay) $0.00287; reported cost of the call made: $0.00740
+  [decision id 48] Call 46 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 58752 of 58881 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02009, mid $0.02009, strong (stay) $0.00643; reported cost of the call made: $0.00624
+  [decision id 49] Call 47 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 59648 of 59822 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02014, mid $0.02014, strong (stay) $0.00612; reported cost of the call made: $0.00324
+  [decision id 50] Call 48 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 59904 of 59965 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01823, mid $0.01823, strong (stay) $0.00303; reported cost of the call made: $0.00645
+
+== swe-rebench__pyinfra-dev__pyinfra-1679_interface (task pass)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite; cached 0 of 2426 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00022, mid $0.00022, strong $0.00095; reported cost of the call made: $0.00132
+  [decision id 2] Call 1 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 2688 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00067, mid $0.00067, strong $0.00447; reported cost of the call made: $0.00092
+  [decision id 3] Call 2 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 3399 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00021, mid $0.00021, strong $0.00436; reported cost of the call made: $0.00125
+  [decision id 4] Call 3 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 4924 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00037, mid $0.00037, strong $0.00674; reported cost of the call made: $0.00204
+  [decision id 5] Call 4 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 2010 of 5190 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00072, mid $0.00072, strong $0.00772; reported cost of the call made: $0.00187
+  [decision id 6] Call 5 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 4058 of 6198 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00103, mid $0.00103, strong $0.00925; reported cost of the call made: $0.00099
+  [decision id 7] Call 6 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 4059 of 7532 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00045, mid $0.00045, strong $0.01008; reported cost of the call made: $0.00134
+  [decision id 8] Call 7 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 6094 of 9448 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00045, mid $0.00045, strong $0.01259; reported cost of the call made: $0.00147
+  [decision id 9] Call 8 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 8126 of 10868 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00060, mid $0.00060, strong $0.01466; reported cost of the call made: $0.00248
+  [decision id 10] Call 9 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 10216 of 12902 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00179, mid $0.00179, strong $0.01897; reported cost of the call made: $0.01456
+  [decision id 11] Call 10 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 13043 of 19472 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.01400, mid $0.01400, strong $0.04545; reported cost of the call made: $0.00279
+  [decision id 12] Call 11 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 17368 of 19727 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00106, mid $0.00106, strong $0.02675; reported cost of the call made: $0.00455
+  [decision id 13] Call 12 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 17498 of 21730 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00396, mid $0.00396, strong $0.03339; reported cost of the call made: $0.00198
+  [decision id 14] Call 13 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 19606 of 22928 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00087, mid $0.00087, strong $0.03024; reported cost of the call made: $0.01047
+  [decision id 15] Call 14 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 22194 of 27260 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00969, mid $0.00969, strong $0.04907; reported cost of the call made: $0.00231
+  [decision id 16] Call 15 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 24317 of 28482 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00098, mid $0.00098, strong $0.03784; reported cost of the call made: $0.00700
+  [decision id 17] Call 16 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 26658 of 31132 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00594, mid $0.00594, strong $0.04853; reported cost of the call made: $0.00232
+  [decision id 18] Call 17 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 28819 of 31790 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00113, mid $0.00113, strong $0.04218; reported cost of the call made: $0.00502
+  [decision id 19] Call 18 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 31083 of 34355 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00429, mid $0.00429, strong $0.05011; reported cost of the call made: $0.00207
+  [decision id 20] Call 19 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 31043 of 34749 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00120, mid $0.00120, strong $0.04605; reported cost of the call made: $0.00542
+  [decision id 21] Call 20 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00446, mid $0.00446, strong $0.05302; reported cost of the call made: $0.00000
+  [decision id 22] Call 20 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 33313 of 36317 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00446, mid $0.00446, strong $0.05302; reported cost of the call made: $0.00203
+  [decision id 23] Call 21 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 35402 of 37861 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00125, mid $0.00125, strong $0.04965; reported cost of the call made: $0.00333
+  [decision id 24] Call 22 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 35356 of 39181 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00270, mid $0.00270, strong $0.05384; reported cost of the call made: $0.00244
+  [decision id 25] Call 23 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 35333 of 39357 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00141, mid $0.00141, strong $0.05227; reported cost of the call made: $0.00243
+  [decision id 26] Call 24 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite (provider error); cached 0 of 0 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00135, mid $0.00135, strong $0.05269; reported cost of the call made: $0.00000
+  [decision id 27] Call 24 (retry): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: retry_stay_on_failed_model. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 37495 of 39854 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00135, mid $0.00135, strong $0.05269; reported cost of the call made: $0.00441
+  [decision id 28] Call 25 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 37461 of 40976 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00380, mid $0.00380, strong $0.05808; reported cost of the call made: $0.00232
+  [decision id 29] Call 26 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 37438 of 41172 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00137, mid $0.00137, strong $0.05452; reported cost of the call made: $0.00238
+  [decision id 30] Call 27 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 39544 of 42400 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00141, mid $0.00141, strong $0.05624; reported cost of the call made: $0.00216
+  [decision id 31] Call 28 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 41621 of 43996 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00143, mid $0.00143, strong $0.05773; reported cost of the call made: $0.00276
+
+== swe-rebench__sigma67__ytmusicapi-909_interface (task fail)
+  [decision id 1] Call 0 (user): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache cold. Answered by google/gemini-3.5-flash-lite; cached 0 of 2192 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00019, mid $0.00019, strong $0.00082; reported cost of the call made: $0.00122
+  [decision id 2] Call 1 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 2491 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00064, mid $0.00064, strong $0.00411; reported cost of the call made: $0.00086
+  [decision id 3] Call 2 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 0 of 4127 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00022, mid $0.00022, strong $0.00490; reported cost of the call made: $0.00142
+  [decision id 4] Call 3 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 4079 of 9461 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00046, mid $0.00046, strong $0.01287; reported cost of the call made: $0.00196
+  [decision id 5] Call 4 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 8152 of 10194 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00053, mid $0.00053, strong $0.01363; reported cost of the call made: $0.00107
+  [decision id 6] Call 5 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 8152 of 12056 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00058, mid $0.00058, strong $0.01609; reported cost of the call made: $0.00163
+  [decision id 7] Call 6 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 10193 of 15283 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00066, mid $0.00066, strong $0.02022; reported cost of the call made: $0.00232
+  [decision id 8] Call 7 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 14273 of 18083 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00101, mid $0.00101, strong $0.02406; reported cost of the call made: $0.00337
+  [decision id 9] Call 8 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 16406 of 19042 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00236, mid $0.00236, strong $0.02778; reported cost of the call made: $0.00146
+  [decision id 10] Call 9 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 16397 of 19341 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00075, mid $0.00075, strong $0.02568; reported cost of the call made: $0.00162
+  [decision id 11] Call 10 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 18435 of 33076 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00109, mid $0.00109, strong $0.03777; reported cost of the call made: $0.00635
+  [decision id 12] Call 11 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 30771 of 33826 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00241, mid $0.00241, strong $0.04673; reported cost of the call made: $0.00504
+  [decision id 13] Call 12 (continuation): stayed on google/gemini-3.5-flash-lite (low) [cheap]. Engine rules advised cheap (no rule fired). Rules: none. Cache warm. Answered by google/gemini-3.5-flash-lite; cached 32996 of 35907 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00426, mid $0.00426, strong $0.05197; reported cost of the call made: $0.00210
+  [decision id 14] Call 13 (continuation): kept google/gemini-3.5-flash-lite, effort low -> high [mid]. Engine rules advised mid (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00133 vs this choice $0.00133; over 5 calls saves $0.00000 (estimate). Answered by google/gemini-3.5-flash-lite; cached 0 of 36926 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap (stay) $0.00133, mid $0.00133, strong $0.04858; reported cost of the call made: $0.01649
+  [decision id 15] Call 14 (continuation): switched model google/gemini-3.5-flash-lite -> deepseek/deepseek-v4-pro [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Next call: stay $0.00658 vs this choice $0.06021; over 5 calls costs $0.06846 (estimate). Answered by deepseek/deepseek-v4-pro; cached 2432 of 33561 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.00658, mid (stay) $0.00658, strong $0.06021; reported cost of the call made: $0.04146
+  [decision id 16] Call 15 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 33536 of 33958 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01034, mid $0.01034, strong (stay) $0.00175; reported cost of the call made: $0.00231
+  [decision id 17] Call 16 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 33920 of 34257 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01043, mid $0.01043, strong (stay) $0.00178; reported cost of the call made: $0.00233
+  [decision id 18] Call 17 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 34304 of 35326 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01079, mid $0.01079, strong (stay) $0.00194; reported cost of the call made: $0.00318
+  [decision id 19] Call 18 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 35328 of 35662 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01088, mid $0.01088, strong (stay) $0.00189; reported cost of the call made: $0.00403
+  [decision id 20] Call 19 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 36096 of 56491 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01599, mid $0.01599, strong (stay) $0.00420; reported cost of the call made: $0.03024
+  [decision id 21] Call 20 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 56832 of 57491 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01832, mid $0.01832, strong (stay) $0.00426; reported cost of the call made: $0.00360
+  [decision id 22] Call 21 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 57472 of 57709 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01745, mid $0.01745, strong (stay) $0.00277; reported cost of the call made: $0.00415
+  [decision id 23] Call 22 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 57984 of 58056 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01824, mid $0.01824, strong (stay) $0.00386; reported cost of the call made: $0.00317
+  [decision id 24] Call 23 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 58112 of 58209 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01779, mid $0.01779, strong (stay) $0.00308; reported cost of the call made: $0.00310
+  [decision id 25] Call 24 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 58240 of 58381 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01777, mid $0.01777, strong (stay) $0.00299; reported cost of the call made: $0.00611
+  [decision id 26] Call 25 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 59136 of 59254 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01989, mid $0.01989, strong (stay) $0.00597; reported cost of the call made: $0.00313
+  [decision id 27] Call 26 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 59264 of 59376 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01804, mid $0.01804, strong (stay) $0.00299; reported cost of the call made: $0.00371
+  [decision id 28] Call 27 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 59520 of 59858 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01855, mid $0.01855, strong (stay) $0.00358; reported cost of the call made: $0.00345
+  [decision id 29] Call 28 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 59904 of 60457 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01835, mid $0.01835, strong (stay) $0.00304; reported cost of the call made: $0.00372
+  [decision id 30] Call 29 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 60544 of 61430 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01863, mid $0.01863, strong (stay) $0.00305; reported cost of the call made: $0.00711
+  [decision id 31] Call 30 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 62208 of 62327 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02076, mid $0.02076, strong (stay) $0.00602; reported cost of the call made: $0.00362
+  [decision id 32] Call 31 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 62464 of 62661 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.01923, mid $0.01923, strong (stay) $0.00348; reported cost of the call made: $0.00517
+  [decision id 33] Call 32 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 63104 of 63595 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02043, mid $0.02043, strong (stay) $0.00496; reported cost of the call made: $0.00924
+  [decision id 34] Call 33 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 65024 of 65779 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02326, mid $0.02326, strong (stay) $0.00869; reported cost of the call made: $0.00437
+  [decision id 35] Call 34 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 65792 of 66019 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02011, mid $0.02011, strong (stay) $0.00341; reported cost of the call made: $0.00367
+  [decision id 36] Call 35 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 66048 of 66170 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02014, mid $0.02014, strong (stay) $0.00338; reported cost of the call made: $0.00359
+  [decision id 37] Call 36 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 66176 of 66512 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02027, mid $0.02027, strong (stay) $0.00344; reported cost of the call made: $0.00370
+  [decision id 38] Call 37 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 66560 of 67037 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02030, mid $0.02030, strong (stay) $0.00329; reported cost of the call made: $0.00426
+  [decision id 39] Call 38 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 67200 of 68865 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02112, mid $0.02112, strong (stay) $0.00373; reported cost of the call made: $0.00879
+  [decision id 40] Call 39 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 69760 of 69813 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02324, mid $0.02324, strong (stay) $0.00671; reported cost of the call made: $0.00361
+  [decision id 41] Call 40 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 69888 of 69951 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02128, mid $0.02128, strong (stay) $0.00355; reported cost of the call made: $0.00366
+  [decision id 42] Call 41 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70016 of 70099 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02134, mid $0.02134, strong (stay) $0.00359; reported cost of the call made: $0.00374
+  [decision id 43] Call 42 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (3 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70144 of 70269 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02143, mid $0.02143, strong (stay) $0.00365; reported cost of the call made: $0.00381
+  [decision id 44] Call 43 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (2 failure signals in last 3 turns). Rules: step_up. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70400 of 70426 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02148, mid $0.02148, strong (stay) $0.00366; reported cost of the call made: $0.00374
+  [decision id 45] Call 44 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70528 of 70595 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02156, mid $0.02156, strong (stay) $0.00372; reported cost of the call made: $0.00347
+  [decision id 46] Call 45 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70656 of 70745 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02140, mid $0.02140, strong (stay) $0.00339; reported cost of the call made: $0.00372
+  [decision id 47] Call 46 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70784 of 70924 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02158, mid $0.02158, strong (stay) $0.00361; reported cost of the call made: $0.00363
+  [decision id 48] Call 47 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 70912 of 71048 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02152, mid $0.02152, strong (stay) $0.00346; reported cost of the call made: $0.00376
+  [decision id 49] Call 48 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 71040 of 71203 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02164, mid $0.02164, strong (stay) $0.00359; reported cost of the call made: $0.00373
+  [decision id 50] Call 49 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 71296 of 71381 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02165, mid $0.02165, strong (stay) $0.00352; reported cost of the call made: $0.00359
+  [decision id 51] Call 50 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 71424 of 71915 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02179, mid $0.02179, strong (stay) $0.00350; reported cost of the call made: $0.00413
+  [decision id 52] Call 51 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 71936 of 72550 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02198, mid $0.02198, strong (stay) $0.00353; reported cost of the call made: $0.00472
+  [decision id 53] Call 52 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 72704 of 72768 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02229, mid $0.02229, strong (stay) $0.00394; reported cost of the call made: $0.00374
+  [decision id 54] Call 53 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 72832 of 74107 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02254, mid $0.02254, strong (stay) $0.00372; reported cost of the call made: $0.00553
+  [decision id 55] Call 54 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 74240 of 75977 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02323, mid $0.02323, strong (stay) $0.00399; reported cost of the call made: $0.00752
+  [decision id 56] Call 55 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 76416 of 76555 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02420, mid $0.02420, strong (stay) $0.00533; reported cost of the call made: $0.00448
+  [decision id 57] Call 56 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 76672 of 78999 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02421, mid $0.02421, strong (stay) $0.00440; reported cost of the call made: $0.01130
+  [decision id 58] Call 57 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 80128 of 80255 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02714, mid $0.02714, strong (stay) $0.00839; reported cost of the call made: $0.00425
+  [decision id 59] Call 58 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 80384 of 80426 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02448, mid $0.02448, strong (stay) $0.00410; reported cost of the call made: $0.00574
+  [decision id 60] Call 59 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised mid (3 progress turns in a row). Rules: step_down, no_switch:saving_below_switch_cost. Cache warm. Next call: stay $0.00571 vs this choice $0.02565; over 5 calls costs $0.01224 (estimate). Answered by deepseek/deepseek-v4-pro; cached 80896 of 81000 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02565, mid $0.02565, strong (stay) $0.00571; reported cost of the call made: $0.00443
+  [decision id 61] Call 60 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 81152 of 82917 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02534, mid $0.02534, strong (stay) $0.00439; reported cost of the call made: $0.00637
+  [decision id 62] Call 61 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 82944 of 83066 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02521, mid $0.02521, strong (stay) $0.00412; reported cost of the call made: $0.00414
+  [decision id 63] Call 62 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 83072 of 97980 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.02800, mid $0.02800, strong (stay) $0.00441; reported cost of the call made: $0.02452
+  [decision id 64] Call 63 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 98176 of 98344 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03024, mid $0.03024, strong (stay) $0.00551; reported cost of the call made: $0.00496
+  [decision id 65] Call 64 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 98432 of 99517 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03010, mid $0.03010, strong (stay) $0.00479; reported cost of the call made: $0.00628
+  [decision id 66] Call 65 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 99584 of 99672 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03022, mid $0.03022, strong (stay) $0.00490; reported cost of the call made: $0.00489
+  [decision id 67] Call 66 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 99712 of 99796 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03018, mid $0.03018, strong (stay) $0.00479; reported cost of the call made: $0.00498
+  [decision id 68] Call 67 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 99840 of 99974 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03029, mid $0.03029, strong (stay) $0.00488; reported cost of the call made: $0.00498
+  [decision id 69] Call 68 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 99968 of 100195 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03030, mid $0.03030, strong (stay) $0.00481; reported cost of the call made: $0.00550
+  [decision id 70] Call 69 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 100352 of 100622 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03069, mid $0.03069, strong (stay) $0.00523; reported cost of the call made: $0.00615
+  [decision id 71] Call 70 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 100864 of 101130 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03120, mid $0.03120, strong (stay) $0.00583; reported cost of the call made: $0.00680
+  [decision id 72] Call 71 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 101632 of 101705 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03177, mid $0.03177, strong (stay) $0.00648; reported cost of the call made: $0.00632
+  [decision id 73] Call 72 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 102144 of 102168 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03175, mid $0.03175, strong (stay) $0.00625; reported cost of the call made: $0.00543
+  [decision id 74] Call 73 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 102272 of 103607 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03160, mid $0.03160, strong (stay) $0.00545; reported cost of the call made: $0.00779
+  [decision id 75] Call 74 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 103936 of 104007 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03216, mid $0.03216, strong (stay) $0.00610; reported cost of the call made: $0.00511
+  [decision id 76] Call 75 (continuation): stayed on deepseek/deepseek-v4-pro (high) [strong]. Engine rules advised strong (no rule fired). Rules: none. Cache warm. Answered by deepseek/deepseek-v4-pro; cached 104064 of 104526 input tokens.
+      record: next-call estimate by tier, logged before the call: cheap $0.03162, mid $0.03162, strong (stay) $0.00504; reported cost of the call made: $0.00751
+
+== Receipts (/route receipt)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 28, switches: 0, provider errors: 1
+  switch attempts: 0 model, 1 effort
+  google/gemini-3.5-flash-lite: 28 calls, $0.1098
+  cost: $0.1098 (catalog estimate)
+  cache hit rate: 84.4%
+  if pinned to deepseek/deepseek-v4-pro: $0.3099 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 28, switches: 0, provider errors: 2
+  switch attempts: 0 model, 1 effort
+  google/gemini-3.5-flash-lite: 28 calls, $0.1098
+  cost: $0.1098 (catalog estimate)
+  cache hit rate: 84.4%
+  if pinned to deepseek/deepseek-v4-pro: $0.3099 (estimate)
+
+-- swe-rebench__copier-org__copier-2646
+Routing receipt (policy 0.7, engine rules)
+  calls: 29, switches: 0, provider errors: 2
+  switch attempts: 0 model, 1 effort
+  google/gemini-3.5-flash-lite: 29 calls, $0.1131
+  cost: $0.1131 (catalog estimate)
+  cache hit rate: 85.0%
+  if pinned to deepseek/deepseek-v4-pro: $0.3169 (estimate)
+
+-- swe-rebench__nesquena__hermes-webui-330_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 13, switches: 0, provider errors: 1
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 13 calls, $0.0265
+  cost: $0.0265 (catalog estimate)
+  cache hit rate: 70.5%
+  if pinned to deepseek/deepseek-v4-pro: $0.0884 (estimate)
+
+-- swe-rebench__nesquena__hermes-webui-330_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 75, switches: 1, provider errors: 1
+  switch attempts: 1 model, 1 effort
+  google/gemini-3.5-flash-lite: 44 calls, $0.1655
+  deepseek/deepseek-v4-pro: 31 calls, $0.2219
+  cost: $0.3874 (catalog estimate)
+  cache hit rate: 92.7%
+  if pinned to deepseek/deepseek-v4-pro: $0.6784 (estimate)
+
+-- swe-rebench__olofk__fusesoc-776_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 8, switches: 1, provider errors: 1
+  switch attempts: 1 model, 1 effort
+  google/gemini-3.5-flash-lite: 7 calls, $0.0132
+  deepseek/deepseek-v4-pro: 1 calls, $0.0178
+  cost: $0.0310 (catalog estimate)
+  cache hit rate: 23.0%
+  if pinned to deepseek/deepseek-v4-pro: $0.0684 (estimate)
+
+-- swe-rebench__olofk__fusesoc-776_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 49, switches: 1, provider errors: 1
+  switch attempts: 1 model, 1 effort
+  google/gemini-3.5-flash-lite: 7 calls, $0.0132
+  deepseek/deepseek-v4-pro: 42 calls, $0.2038
+  cost: $0.2170 (catalog estimate)
+  cache hit rate: 95.7%
+  if pinned to deepseek/deepseek-v4-pro: $0.2543 (estimate)
+
+-- swe-rebench__pyinfra-dev__pyinfra-1679_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 20, switches: 0, provider errors: 1
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 20 calls, $0.0722
+  cost: $0.0722 (catalog estimate)
+  cache hit rate: 78.9%
+  if pinned to deepseek/deepseek-v4-pro: $0.1734 (estimate)
+
+-- swe-rebench__pyinfra-dev__pyinfra-1679_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 24, switches: 0, provider errors: 2
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 24 calls, $0.0824
+  cost: $0.0824 (catalog estimate)
+  cache hit rate: 82.8%
+  if pinned to deepseek/deepseek-v4-pro: $0.2003 (estimate)
+
+-- swe-rebench__pyinfra-dev__pyinfra-1679_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 29, switches: 0, provider errors: 2
+  switch attempts: 0 model, 0 effort
+  google/gemini-3.5-flash-lite: 29 calls, $0.0964
+  cost: $0.0964 (catalog estimate)
+  cache hit rate: 85.8%
+  if pinned to deepseek/deepseek-v4-pro: $0.2344 (estimate)
+
+-- swe-rebench__sigma67__ytmusicapi-909_interface
+Routing receipt (policy 0.7, engine rules)
+  calls: 76, switches: 1, provider errors: 0
+  switch attempts: 1 model, 1 effort
+  google/gemini-3.5-flash-lite: 14 calls, $0.0469
+  deepseek/deepseek-v4-pro: 62 calls, $0.3792
+  cost: $0.4261 (catalog estimate)
+  cache hit rate: 96.2%
+  if pinned to deepseek/deepseek-v4-pro: $0.5308 (estimate)

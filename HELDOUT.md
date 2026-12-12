@@ -21,7 +21,7 @@ Dataset: `swe-rebench/swe-rebench-leaderboard` on Harbor.
 
 ## Timing
 
-The list arrived before this repository's frozen tag was pushed. The tag `final-frozen` points to the last commit made before 11:35 UTC (its commit time is earlier than the list's arrival), so the plugin and policy that run on these tasks were fixed before the draw. Nothing under `plugin/` or `policy/` changes after that commit. Held-out runs start after this file is committed.
+The list arrived before this repository's frozen tag was pushed. The tag `final-frozen` points to the last commit made before 11:35 UTC (its commit time is earlier than the list's arrival), so the plugin and policy that run on these tasks were fixed before the draw. Nothing under `plugin/` or `policy/` changes after that commit. Held-out runs start after this file is committed. Job IDs end in the start time in UTC: the first held-out job, `O-heldout-20261211-1150`, started 11:50 UTC (14:50 EAT), 15 minutes after the list arrived.
 
 Best configuration for the held-out runs: **D** (plugin, engine 1, rules). E had not been run on the tuning set when the list arrived, so the selection rule in RESULTS.md could only be applied to D. See KNOWN_GAPS.md.
 

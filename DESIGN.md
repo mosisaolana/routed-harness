@@ -77,7 +77,17 @@ Gemini's free tier answers a request over its per-minute input-token limit with 
 
 ## 7. Compaction
 
-A compaction summary is a `direct` request: the router returns the previous model and makes no decision. After a `session_compact` event, the next call is treated as a cold cache (a cheap moment for a switch). Router state (failed-switch block, last switch) is returned from `route()` and stored on the session branch, so it survives compaction **[read]**: Pi docs, virtual models. In the graded runs no compaction happened: of 942 call decisions in `traces/`, none has cache reason `after_compaction` **[observed]**; the path is covered by a unit test only.
+A compaction summary is a `direct` request: the router returns the previous model and makes no decision. After a `session_compact` event, the next call is treated as a cold cache (a cheap moment for a switch). Router state (failed-switch block, last switch) is returned from `route()` and stored on the session branch, so it survives compaction **[read]**: Pi docs, virtual models. In the graded runs no compaction happened: of the 1,704 call decisions in the router's traces (D, E, I), none has cache reason `after_compaction` **[observed]**. In the demonstration session below, `/compact` was refused by Pi twice ("Nothing to compact (session too small)"), the second time after 23 calls and about 33,000 prompt tokens. Pi decides when a session is worth compacting; the plugin cannot cause one. The path is covered by a unit test only.
+
+### Demonstration session, 12 Dec (not a graded run)
+
+To show both routing levels with real providers, one interactive session was run in the `pi-dev` container with the frozen build (`router.js` hash 85c3bbd45ed6, the same as the tag), the rules engine and policy 0.7, on a two-function file with a planted bug (`runs/demo/context-integrity-20261212/`: `decisions.jsonl`, the final `calc.py` and `test_calc.py`). Three prompts: fix `add()` using the sub-task tool marked hard; add `sub()`; add docstrings and pytest tests and run them. What the log shows **[observed]**:
+
+- **Level 2.** The sub-task decision (`level: "subtask"`) chose strong (DeepSeek, high) because the caller marked it hard, with `context.receives: "written spec only (no parent history)"` and the 596-character spec recorded in full. The child process's cost ($0.0063) is reported separately in the receipt. The parent stayed on Flash-Lite.
+- **Level 1.** Calls 0–10 stayed on cheap. The tests the agent wrote failed; with 2 failure signals in 3 turns the step-up rule moved cheap → mid at call 11 (an effort change, estimated free because the cache was assumed kept; §4 shows that assumption is false on Gemini), and with a third signal mid → strong at call 12. The plugin priced that switch before making it ($0.0040 one-off; −$0.0044 over 5 calls) and made it anyway, because a step up is for the task's sake, not a saving (§3). Calls 13–22 stayed on DeepSeek; it served 4,480 of 4,602 prompt tokens from cache by call 18.
+- `/route explain 5` printed the plain-language lines for calls 18–22 from the same records.
+
+The final receipt reported 16 calls where the trace holds 23 answered calls; KNOWN_GAPS 27.
 
 ## 8. The mid-run model-change finding (Requirement 9)
 
@@ -90,15 +100,15 @@ A compaction summary is a `direct` request: the router returns the previous mode
 
 ## 10. Why routing saved nothing with this pool
 
-The pool meets the brief's price rule on the list: DeepSeek v4-pro costs 4.4x Flash-Lite per input token. What an agent pays is mostly cached input, and the two providers cache very differently **[observed]**, on the tuning runs' graded trials:
+The pool meets the brief's price rule on the list: DeepSeek v4-pro costs 4.4x Flash-Lite per input token. What an agent pays is mostly cached input, and the two providers cache very differently **[observed]**, on every graded tuning trial of the two pinned configurations (A: both runs, 24 trials; B: all runs, 8 trials):
 
 | | A (DeepSeek, pinned) | B (Flash-Lite, pinned) |
 |---|---|---|
-| Prompt tokens served from cache | 97.5% | 86.4% |
-| Prompt tokens per graded trial (mean) | 1.51 M | 1.74 M |
-| Effective cost per million prompt tokens (all costs / all prompt tokens) | $0.119 | $0.086 |
+| Prompt tokens served from cache | 97.9% | 84.7% |
+| Prompt tokens per graded trial (mean) | 1.81 M | 2.14 M |
+| Effective cost per million prompt tokens (all costs / all prompt tokens) | $0.111 | $0.077 |
 
-The effective gap is 1.4x, not 4.4x, and Flash-Lite used more tokens per task. On the four tasks both graded, B cost $0.08-0.19 per task against A's $0.09-0.21. Routing can only save the difference between tiers, so with this pool there was little to save, and D, which also paid for cold caches at each switch, cost about what A did. Source: `runs/A/`, `runs/B/` summaries; computed in RESULTS.md.
+The effective gap is 1.4x, not 4.4x, and Flash-Lite used more tokens per task. On the 7 tasks both graded, B averaged $0.17 per graded trial and A $0.18. Routing can only save the difference between tiers, so with this pool there was little to save, and D, which also paid for cold caches at each switch, cost about what A did. Source: `runs/A/`, `runs/B/` summaries; computed in RESULTS.md.
 
 ## 11. Findings outside the brief (Ownership)
 

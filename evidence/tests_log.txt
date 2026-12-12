@@ -1,0 +1,39 @@
+# npm test in plugin/, run on a fresh clone of the final commit's code (plugin/ unchanged since tag final-frozen)
+# date: 2026-12-12T12:42:46Z  node: v22.23.5
+ok 1 - policy file passes its own checks and has two usable tiers
+ok 2 - policy checks reject a provider-errors-as-signals setting and unknown models
+ok 3 - signals: failed command, failing tests, repeated edits, repeated calls
+ok 4 - signals: progress streak counts clean edits and passing tests
+ok 5 - floors are found in tool arguments and in the task text
+ok 6 - decide: two signals in the window step up one tier, cheap to mid
+ok 7 - decide: a floor wins over the engine, applied last
+ok 8 - decide: a step down is not allowed without a progress streak
+ok 9 - decide: an earned step down still has to pass the no-switch saving test
+ok 10 - decide: a cold cache is a cheap moment and skips the saving test
+ok 11 - decide: the signature guard holds a mid-chain switch when the target would reject it
+ok 12 - decide: retry after a failed switch reverts and blocks switching for 3 calls
+ok 13 - decide: a provider error on retry is not difficulty, stays on the failed model
+ok 14 - decide: cost ceiling blocks a step up
+ok 15 - engines share one interface; a crashing engine keeps the current tier
+ok 16 - pricing: switching loses the cache on the first call
+ok 17 - cache state: compaction and idle gaps make the cache cold
+ok 18 - foreign tool calls: calls written by another model make a Google switch unsafe (10 Dec smoke run)
+ok 19 - bridge: adds the documented skip value to the first function call of each step in the current turn only
+ok 20 - decide: with the bridge off, the guard holds a mid-chain step up; with it on, the step up goes ahead
+ok 21 - receipt: model mix, cache hit rate and pinned estimate
+ok 22 - decide: rules-engine advice of 'mid' from strong steps down to mid
+ok 23 - policy v0.5: the mid tier is the cheap model at higher effort; tiers resolve by model and effort
+ok 24 - policy checks: duplicate ids and a tier naming an unknown id are rejected
+ok 25 - pricing: an effort change on the same model is priced as keeping the cache
+ok 26 - decide: the latency target holds a step up onto a model that has been slow in this session
+ok 27 - decide: a failed switch records whether the provider rejected it or was busy
+ok 28 - sub-task spec: the child gets the task, files and report instructions, and nothing else
+ok 29 - decide: a sub-task starts at a cold cache, so a step up is a cheap moment and floors still apply
+ok 30 - decide: an earned step down that only lowers effort (keeps the cache) is not held by the no-switch rule
+ok 31 - pacer: waits when the next request would go over the per-minute token budget
+ok 32 - pacer: request limit, and the budget is divided among processes sharing it
+ok 33 - pacer: unknown models pass straight through; a single oversized request is not blocked forever
+ok 34 - policy v0.6 has pacing limits for the Gemini models
+# tests 34
+# pass 34
+# fail 0

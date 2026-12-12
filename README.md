@@ -4,7 +4,15 @@ A routing plugin for the Pi coding agent (Pi 1.8.0). Before every model call it 
 
 Author: Mosisa Olana
 
+## At a glance
+
+- **What it does.** A plugin for the Pi coding agent that picks the model for every call: Gemini 3.5 Flash-Lite by default, DeepSeek v4-pro when the agent shows signs of trouble, and always DeepSeek for sensitive paths (`payments/`, `auth/`). It prices each switch before making it, because a switch throws away the provider's prompt cache.
+- **How it was tested.** On SWE-rebench tasks through Harbor: the strong model pinned (A), the cheap model pinned (B), the plugin with two engines (D, E), the strong model in another agent (F), and an injection test (I). Tuned on 12 tasks, frozen, then run on 5 held-out tasks.
+- **What it found.** The router solved the same tasks as the strong model wherever both were graded (within the run-to-run noise of the strong model itself), but saved little or nothing: after caching, the "cheap" model was only 1.4 times cheaper per prompt token, not the 4.4 times on the price list. Floors held against a prompt-injection attempt in 5 of 5 tasks. The full numbers are in [RESULTS.md](RESULTS.md); the recommendation is in [MEMO.md](MEMO.md); the limits are in [KNOWN_GAPS.md](KNOWN_GAPS.md).
+
 Frozen tag for the held-out runs: `final-frozen` (commit `3d3a490`, 11 Dec 08:53 EAT). The held-out list arrived at 14:35 EAT; nothing under `plugin/` or `policy/` changed after the tag (see HELDOUT.md).
+
+Versions in every scored run: plugin 0.3.0 (`PLUGIN_VERSION` in `plugin/router.ts`), policy 0.7 (`policy/policy.yaml`; each trace record carries `policy_version`), Pi 1.8.0, Harbor 0.28.0. Earlier plugin and policy versions are in POLICY.md's changelog and the git history; policy 0.8 exists only as the replayed proposal in `replay/`.
 
 ## Install
 
@@ -14,7 +22,7 @@ cd routed-harness
 scripts/install.sh
 ```
 
-`install.sh` checks Node 22+, Pi, Harbor and Docker, installs the build dependencies, builds `plugin/dist/router.js` and runs the unit tests (34 tests).
+`install.sh` checks Node 22+, Pi, Harbor and Docker, installs the build dependencies, builds `plugin/dist/router.js` and runs the unit tests (34 tests; output in `evidence/tests_log.txt`).
 
 ## Use it in Pi
 
@@ -48,7 +56,7 @@ scripts/run_config.sh <A|B|D|E|F|I|O> <task-list> [samples] [label]
 |---|---|
 | A | Pi pinned to the strongest pool model, `deepseek/deepseek-v4-pro`, default effort |
 | B | Pi pinned to the cheapest pool model, `google/gemini-3.5-flash-lite` |
-| C | Not run (see KNOWN_GAPS.md) |
+| C | Pi with pi-jev-router: optional in the brief ("if Jev is reachable for you"); not run, see KNOWN_GAPS.md 1 |
 | D | Pi with the plugin, engine 1 (`rules`, no model) |
 | E | Pi with the plugin, engine 2 (`score`, logistic score) |
 | F | A's model in Harbor's mini-swe-agent (harness comparison) |
@@ -79,15 +87,23 @@ node plugin/replay.ts --policy <changed-policy.yaml> traces/D/*/*.jsonl   # poli
 
 | Path | What it holds |
 |---|---|
-| `plugin/` | The plugin: `router.ts` (entry), `src/` (signals, engines, pricing, decide, sub-tasks, pacer, records), `test/` |
+| `plugin/` | The plugin: `router.ts` (entry), `src/` (signals, engines, pricing, decide, sub-tasks, pacer, records), `test/` (unit and end-to-end tests), `dist/` (the built plugin) |
 | `policy/policy.yaml` | The policy: tiers, floors, signals, step-up and step-down rules, switch economics, pacing |
 | `POLICY.md` | The policy in plain words, with its changelog |
-| `DESIGN.md` | How it works and why, with each claim tagged by its evidence |
+| `DESIGN.md` | How it works and why, each claim tagged by its evidence; measured switch costs; findings |
 | `harbor_agent/routed_pi.py` | Harbor agent that installs Pi with the plugin inside each task container |
-| `scripts/` | Install, run, collect, analyze, tuning-set selection |
-| `TUNING.md`, `tuning_tasks*.txt` | How the tuning tasks were picked (fixed rule and seed) |
-| `traces/`, `runs/` | JSONL decision traces with task outcomes, and per-job summaries |
+| `scripts/` | Install, run any configuration, collect, analyze, replay, switch-cost check, `/route explain` from traces |
+| `TUNING.md`, `tuning_tasks*.txt`, `data/` | How the tuning tasks were picked (fixed rule and seed) and the dataset index it used |
+| `HELDOUT.md`, `heldout_tasks.txt` | The held-out list as received, and the checks made on it |
+| `lists/` | The task lists each run actually used (copies of the lists above, plus re-run subsets) |
+| `traces/`, `runs/` | JSONL decision traces with task outcomes, and per-job summaries, for every scored run. Job IDs end in the start time in **UTC** (`D-heldout-20261212-0805` started 08:05 UTC). `runs/D/*/route_explain.txt` holds the `/route explain` text for every D decision, with each task's receipt |
+| `runs/demo/context-integrity-20261212/` | One interactive demonstration session (not graded): a sub-task with a written spec, a step up, `/route explain` and the receipt (DESIGN.md §7) |
+| `evidence/overnight-10dec/` | Runs of 10–11 Dec that ended on provider errors: evidence for FAILURES.md, not results |
+| `evidence/tests_log.txt` | Output of the 34 unit tests on the submitted code |
+| `replay/` | The replayed policy change, its prediction and its result (REPLAY.md) |
+| `tests/midrun/` | The mid-run model-change test (Requirement 9) |
 | `RESULTS.md`, `CLAIMS.md`, `REPLAY.md`, `MEMO.md`, `FAILURES.md`, `PREDICTIONS.md`, `KNOWN_GAPS.md` | Findings and their evidence |
+| `interim/` | The week's interim submission (a separate deliverable), kept for reference |
 
 ## What I built, and what comes from elsewhere
 
