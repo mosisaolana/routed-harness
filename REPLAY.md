@@ -11,7 +11,7 @@ One policy change, the prediction written before it was replayed, and the result
 
 Policy file replayed: `replay/policy-v0.8.yaml`. Everything else in it is identical to `policy/policy.yaml`.
 
-**Why this change.** In D's tuning run under v0.7 (`runs/D/D-tuning-20261211-0803`), D passed 8 of 10 graded tasks for $2.23, against A's 10 of 12 for $2.16, so routing saved nothing. The traces show why. Nine tasks moved to strong. One was a floor. Of the eight moved by failure signals, six stepped up between calls 3 and 10, before the agent had edited any file (their first edits came at calls 11 to 59). At that stage the agent is reading code and running the failing tests to reproduce the bug, so failing tests are expected. Once on strong, the signature guard (POLICY.md rule 11) keeps a task off Gemini for the rest of the turn, so those six tasks never came back down.
+**Why this change.** In D's tuning run under v0.7 (`runs/D/D-tuning-20261211-0803`), D passed 8 of 10 graded tasks for $2.23 over all 12 trials, against A's first run, 10 of 12 for $2.16, so routing saved nothing (per passed task on graded trials only: D $0.272, A $0.285 over both its runs; RESULTS.md). The traces show why. Nine tasks moved to strong. One was a floor. Of the eight moved by failure signals, six stepped up between calls 3 and 10, before the agent had edited any file (their first edits came at calls 11 to 59). At that stage the agent is reading code and running the failing tests to reproduce the bug, so failing tests are expected. Once on strong, the signature guard (POLICY.md rule 11) keeps a task off Gemini for the rest of the turn, so those six tasks never came back down.
 
 **Why it was not adopted.** The held-out list arrived (11 Dec, 14:35 EAT) before v0.8 had been run on any task. The plugin and policy are frozen at the last commit before the list arrived. The held-out runs use v0.7, and v0.8 exists only as this replay.
 
@@ -53,7 +53,7 @@ Under v0.8: **634 decisions in 12 traces, 13 changed, all down.**
 Next-call cost summed over all 634 decisions: live $1.910, v0.8 $1.843 (estimate; per decision, from the same state).
 
 **Against the prediction:**
-1. **Held.** Exactly the six pre-edit step-ups were undone (each a cheap→mid and a mid→strong decision), plus sigstore's pre-edit step to mid. The two post-edit step-ups stayed.
+1. **Held.** The pre-edit step ups of exactly the six predicted tasks were undone (12 decisions: a cheap→mid and a mid→strong in each), plus sigstore's pre-edit step to mid (1 decision; that task's provider error came before any step to strong), 13 in all. The two post-edit step-ups stayed.
 2. **Held**, but the difference is small ($0.07). That is expected, because after the changed decision the replay still prices later calls at the live tier.
 3. **Not tested.** No task was run under v0.8.
 

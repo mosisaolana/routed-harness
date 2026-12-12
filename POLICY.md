@@ -15,10 +15,10 @@ Work is grouped into three tiers. A tier is a model **and** a reasoning effort:
 | Tier | Model | Effort | Note |
 |---|---|---|---|
 | cheap | gemini-3.5-flash-lite (Google) | low | Where every task starts |
-| mid | gemini-3.5-flash-lite (Google) | high | The first step up changes only the effort, so the model's cache and its "thought signatures" are kept |
+| mid | gemini-3.5-flash-lite (Google) | high | The first step up changes only the effort, so the model's cache and its "thought signatures" are kept. *(Measured after the freeze: on Gemini the cache is not kept: 0 cached tokens on the first call after every effort change; KNOWN_GAPS 11.)* |
 | strong | deepseek-v4-pro (DeepSeek) | high | Configuration A, the baseline every result is compared with. "high" is what Pi's default effort becomes on this model |
 
-The strong model costs 4.4 times the cheap one per input token, which is most of an agent's bill, and 1.6 times per output token (Pi's catalog prices). The cheap model runs on Gemini's free tier; DeepSeek is pay-as-you-go with a $10 prepaid cap. Mistral was tried first: its free plan does not include the API.
+The strong model costs 4.4 times the cheap one per input token, which is most of an agent's bill, and 1.6 times per output token (Pi's catalog prices). The cheap model runs on Gemini's free tier; DeepSeek is pay-as-you-go with a $10 prepaid cap (topped up once more on 11 Dec, about $15 in total; KNOWN_GAPS 7). Mistral was tried first: its free plan does not include the API.
 
 When a tier is empty, a step moves to the next tier that has a model.
 
@@ -64,6 +64,9 @@ Every change gets a new version number and a line here saying what changed and w
 | 0.2 | 9 Dec | Test pool filled (one provider); `baseline_model`, `start_tier`, `same_file_edit_limit`, `cache_lifetime_seconds_default`; rule 7 limited to step downs; rule 11 signature guard added; floors also read from the task text; off-switch env var | 8 Dec mid-run finding; plugin unit and mock tests. No tuning-set runs yet |
 
 ## Open items
+
+These were open when version 0.7 was written. Nothing in the policy changed after the frozen tag; what the runs later showed about each is in KNOWN_GAPS.md (2, 11, 13, 17, 20).
+
 
 - Second provider and final tier membership
 - Cost ceiling and latency target values

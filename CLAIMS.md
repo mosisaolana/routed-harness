@@ -26,12 +26,12 @@ Evidence: `tests/midrun/MIDRUN_FINDING.md` (8 Dec, both directions); in the same
 
 **C5. DeepSeek accepts a conversation started on Gemini.**
 Confidence: high.
-Evidence: 9 mid-task Gemini → DeepSeek switches in `traces/D/D-tuning-20261211-0803`, each first DeepSeek call answered with `toolUse`, 0 refusals; plus 3 in the held-out run `D-heldout-20261212-0805` (hermes call 44, fusesoc call 7, ytmusicapi call 14), each answered, and the smoke run `D-smoke-20261211-0520` (DESIGN.md §4).
+Evidence: 9 Gemini → DeepSeek switches in `traces/D/D-tuning-20261211-0803` (8 mid-task, plus line-bot-sdk's at call 0 by the `auth/` floor), each first DeepSeek call answered with `toolUse`, 0 refusals. RESULTS.md's switch column shows 8 because the receipt counts a switch only between two answered calls, and call 0 has none before it; plus 3 in the held-out run `D-heldout-20261212-0805` (hermes call 44, fusesoc call 7, ytmusicapi call 14), each answered, and 2 in `D-heldout-20261211-1515` (fusesoc, pyinfra) that are in the receipts only, both in trials that passed (KNOWN_GAPS 28); and the smoke run `D-smoke-20261211-0520` (DESIGN.md §4).
 
 ## Switch economics
 
 **C6. The plugin's estimate of a switch's cost is too high by about a third, because DeepSeek already holds the shared prefix in its cache.**
-Confidence: medium (21 switches over three runs, a few tasks each).
+Confidence: medium (21 switches with a trace over three runs: 9 in D tuning, 3 in D held-out, 9 in E tuning; a few tasks each).
 Evidence: `runs/D/D-tuning-20261211-0803/switch_check.md`: reported/estimated 0.70x median (IQR 0.42–0.82); prefix estimate +6%; 2,048–2,304 tokens cached on every first call after a switch. Replicated on held-out: `runs/D/D-heldout-20261212-0805/switch_check.md`, 3 switches, 0.69x median, 2,176–2,432 tokens cached. And E's tuning run (`runs/E/E-tuning-20261212-0924/switch_check.md`): 9 switches, 0.78x median.
 
 **C7. On Gemini, an effort change loses the prompt cache, though the policy assumed it would not.**
